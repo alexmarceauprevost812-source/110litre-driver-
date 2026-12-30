@@ -28,6 +28,20 @@ Sur téléphone, tout se fait avec les boutons à l'écran.
 
 Trois modèles (classique, hors-route, long nez), Cummins 600 ou Caterpillar, tes couleurs, tes lumières, ton nom sur la porte. Le moteur change les prix de réparation, le son pis la conduite : gros torque à 1600 tours pour le Cummins, qui monte vite en tours, 1250 pour le Cat, plus gros pis plus lent. Un moteur toffe environ 5 ans.
 
+Le code des injecteurs : d'origine, crinqué ou au boutte. Crinqué pas mal, ça prend le gros radiateur pis la fan 12 pales. L'hiver, 8 pales. Le moteur à l'urée est silencieux, plus fort sur le Jacob, mais plus endormi. Les autres font de la boucane noire.
+
+## Le pyro
+
+En montant, checke ton pyro. Passé 1250 °F, slaque ou baisse une vitesse, même si le moteur serait capable de rester en 5. Trop longtemps passé 1300, le turbo fond. Ce sont des chiffres de jeu, avec la sonde avant le turbo : pour un vrai camion, demande à ton mécano.
+
+## Tes roues et l'inspection
+
+Le chaud et le froid font slaquer les nuts. Aux panneaux « Arrêt, tire, roues » (le carré jaune sur le GPS), arrête-toi, fais le tour, resserre, check ton bois. Si tu passes tout droit, t'as un avis. Si ça wobble, arrête : tu peux faire un flat ou perdre un set de roues.
+
+## La niveleuse
+
+Elle gratte le chemin devant toi. Derrière elle, plus de trous ni de planche à laver. Appelle-la au CB avant de passer, elle se tasse.
+
 ## Mode propriétaire
 
 - Achète une réguine ou un camion plus neuf. Tu commences avec 40 000 $, tu gagnes à 100 000 $.

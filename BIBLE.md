@@ -4,7 +4,9 @@ Prix relevés le 29 décembre 2026, en dollars canadiens avant taxes. Les prix a
 
 ## Conduis doux, la réguine va durer
 
-- Avec un Cat, jamais 2300 tours sur le Jacob : les rockers sautent. Baisse tes tours avant. Le Cummins, lui, est correct à 2300
+- Check ton pyro en montant : passé 1250, slaque ou baisse une vitesse, même si le moteur serait capable de rester en 5
+- Après une grosse côte, laisse-le tourner au ralenti 3 à 5 minutes avant de l'arrêter, le turbo doit refroidir
+- Avec un Cat, jamais 2300 tours sur le Jacob : les rockers sautent. Baisse tes tours avant. Le Cummins l'endure mieux
 - Jacob toujours ouvert, joue avec 2, 4 ou 6 têtes pour ajuster ta descente
 - Pas de on-off sur le fuel à 6 têtes : la driveline mange les contre-coups
 - Petite vitesse, 10 PSI sur la pédale : ça use un peu, ça chauffe pas
@@ -49,7 +51,7 @@ Prix relevés le 29 décembre 2026, en dollars canadiens avant taxes. Les prix a
 
 ## Les moteurs du bois
 
-Cummins 600 ou Caterpillar. Un moteur toffe environ 5 ans dans le bois s'il est bien entretenu. Mal entretenu, ou avec un défaut dans le block, compte 2 ans. Méfie-toi aussi d'un camion parké tout un hiver. Gros torque : 1600 tours pour le Cummins, 1250 pour le Caterpillar. Les prix du tableau sont pour le Cummins. Pour le Caterpillar :
+Cummins 600, Caterpillar, ou un moteur plus récent à l'urée. Un moteur toffe environ 5 ans dans le bois s'il est bien entretenu. Mal entretenu, ou avec un défaut dans le block, compte 2 ans. Méfie-toi aussi d'un camion parké tout un hiver. Gros torque : 1600 tours pour le Cummins, 1250 pour le Caterpillar. Les prix du tableau sont pour le Cummins. Pour le Caterpillar :
 
 - In-frame posé : à partir de 22 942 $. Kit de pièces : 6 437 $ ([Raney's](https://www.raneystruckparts.com/caterpillar-c15-in-frame-overhaul-kit/)). Moteur réusiné : 28 678 $ à 43 017 $. [Diesel Power Group, prix de départ (É.-U.)](https://dieselpowergroup.com/engine-model/cat-c15/)
 - Injecteurs, les 6 : 2 151 $ à 3 298 $. [DTIS Diesel](https://dtisdiesel.com/product/20r1298-c-15-6-injectors-set-2400-00-1200-00-core-free-shipping-in-all-orders/)
@@ -342,19 +344,72 @@ Cummins 600 ou Caterpillar. Un moteur toffe environ 5 ans dans le bois s'il est 
 4. Pose le neuf, contacts propres
 5. Rebranche, essaye-le trois coups
 
+## Le pyro, la fan pis le radiateur
+
+- Le pyromètre lit la chaleur du gaz d'échappement au turbo, pas le métal. Dans le jeu, la sonde est avant le turbo. Après le turbo, ça lit souvent 200 à 300 °F de moins : sache où est la tienne
+- Banks, un fabricant de pièces diesel, donne environ 1250 °F en continu, 1300 °F au maximum, avant le turbo. J'ai trouvé aucune limite chiffrée publiée par Caterpillar ou Cummins : demande à ton mécano
+- Forcer en bas des tours dans une grosse vitesse : beaucoup de fuel, pas assez d'air, ça chauffe. Une vitesse plus bas, le moteur respire plus pis le pyro descend. Rendu haut dans les tours, slaque le fuel à la place
+- Ce qui lâche en premier : le turbo, les soupapes d'échappement, le collecteur, la tête. Sur les vieux moteurs, l'aluminium des pistons aussi. Les dégâts s'additionnent
+- Signes : boucane noire, perte de force, boost plus bas, sifflement. Filtre à air bouché ou fuite de boost, le pyro monte aussi
+- Moteur crinqué pas mal : ça prend le gros radiateur, le kit d'ordi du moteur pis la fan 12 pales pour tirer plus d'air. L'hiver, normalement, 8 pales
+- Caterpillar demande au moins 3 minutes de ralenti après une grosse charge, Cummins 3 à 5
+
+Sources : [Banks Power](https://official.bankspower.com/tech_article/why-egt-is-important/), [ISSPRO](https://www.isspro.com/service-tech-support/tech-corner.html)
+
+## Tes roues pis ton inspection
+
+- Le chaud et le froid font slaquer les nuts. Un chauffeur qui resserre pas ses roues, truck et trailer, c'est mal vu
+- Environ aux 60 km, tu t'arrêtes : fais le tour, regarde tes roues, resserre, check ton bois pis tes chaînes. Sur les chantiers, c'est obligatoire
+- Serre en étoile, à la clé dynamométrique, au torque du fabricant. Après une roue changée, resserre après 80 à 160 km
+- Signes : traces de rouille ou lignes brillantes autour des nuts, trous ovales, roue qui wobble
+- Si tu continues : le pneu tourne sur le rim, casse la valve pis fait un flat, le centre de la roue s'accote pis finit, ou tu perds un set de roues
+- Une jante d'aluminium neuve : 990,56 $ sur amazon.ca
+
+## Ce que tu traînes dans le truck
+
+Pour te dépanner sur le bord du chemin. C'est une liste de départ, ajoute les tiennes :
+
+- Hoses d'air et raccords, clamps de toutes les grandeurs
+- Hoses de radiateur et antigel
+- Belts du moteur
+- Croisillon de driveshaft et ses boulons
+- Filtre à diesel, antigel à air
+- Fuses, lumières, bout de gros fil, unions et crimpeuse
+- Huile à moteur
+- Nuts, studs, clé de roues et barre
+- Chaîne et binder de spare
+- Tape, tie-wraps, lampe, gants secs
+
+## Le feeling pis la fiche
+
+- Dans le jeu, le gros torque est à 1600 tours pour le Cummins et à 1250 pour le Caterpillar : c'est le feeling d'un chauffeur de bois. Sur papier, les deux fiches disent 2 050 lb-pi à 1200 tours
+- Le manuel du Caterpillar C15 dit de jamais dépasser 2100 tours avec le frein moteur, ni 2300 en aucun temps
+- Pour le Cummins, un extrait de manuel dit de pas dépasser les tours gouvernés avec le frein moteur. Des chauffeurs disent qu'il l'endure, mais la compagnie le garantit pas
+- Y a pas deux trucks montés pareils : modèle, gears, code des injecteurs. Un moteur plus crinqué tire plus, chauffe plus pis dure moins
+- Moteur à l'urée : silencieux, pas de boucane noire, le plus fort sur le Jacob. Mais plus endormi au changement de vitesse, pis un peu moins de tire. Le Cummins 600 et le Cat sans urée sont plus primes. Dans le jeu, les prix du moteur à l'urée sont ceux du Cummins
+
+## D'autres prix trouvés
+
+- Radiateur : 1 196 $ [Olson Radiator](https://www.olsonradiator.ca/product-page/2008-2014-kenworth-t800-truck-radiator)
+- Coussin d'air : 268 à 452 $ [OH Canada Supply](https://ohcanadasupply.ca/heavy-duty-fleet/air-springs)
+- Slack adjuster : 173 à 320 $ [OH Canada Supply](https://ohcanadasupply.ca/heavy-duty-fleet/new-slack-adjusters)
+- Jante d'aluminium : 991 $ [Amazon](https://www.amazon.ca/Alcoa-Wheels-22-5x8-25-Polished-10x285mm/dp/B09TL9K5SR)
+- Chaînes à neige doubles : 299 $ [Toronto Trailers](https://torontotrailers.com/product/11x22-5-dual-v-bar-tire-chains/)
+- Huile de transmission synthétique, 18,9 L : 462 $ [Sinto](https://www.sintoexpert.com/en/cd-50-189l-2)
+- Chaîne 3/8 grade 70 : 75 à 90 $ [Princess Auto](https://www.princessauto.com/en/product/PA1000003039)
+
 ## Prix à coter
 
 Pas de prix fiable trouvé pour ça :
 
-- Radiateur
+- Fan 8 ou 12 pales
+- Gros radiateur pour moteur crinqué
 - Filtre à air
 - Antigel
-- Huile de transmission et de différentiel
-- Amortisseurs et coussins d'air
-- Slack adjusters
+- Huile de différentiel
+- Amortisseurs
 - Bearings et seals de roues
-- Jantes et rechapage
-- Chaînes à neige
+- Rechapage
 - Phares et pare-brise
-- Poteaux et chaînes de trailer
+- Poteaux de trailer
 - Réparation de carrosserie après un renversement
