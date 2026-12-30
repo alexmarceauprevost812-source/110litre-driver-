@@ -47,7 +47,7 @@ Prix relevés le 29 décembre 2026, en dollars canadiens avant taxes. Les prix a
 
 ## Les moteurs du bois
 
-Cummins 600 ou Caterpillar. Un moteur toffe environ 5 ans dans le bois. Les prix du tableau sont pour le Cummins. Pour le Caterpillar :
+Cummins 600 ou Caterpillar. Un moteur toffe environ 5 ans dans le bois s'il est bien entretenu. Mal entretenu, ou avec un défaut dans le block, compte 2 ans. Méfie-toi aussi d'un camion parké tout un hiver. Les prix du tableau sont pour le Cummins. Pour le Caterpillar :
 
 - In-frame posé : à partir de 22 942 $. Kit de pièces : 6 437 $ ([Raney's](https://www.raneystruckparts.com/caterpillar-c15-in-frame-overhaul-kit/)). Moteur réusiné : 28 678 $ à 43 017 $. [Diesel Power Group, prix de départ (É.-U.)](https://dieselpowergroup.com/engine-model/cat-c15/)
 - Injecteurs, les 6 : 2 151 $ à 3 298 $. [DTIS Diesel](https://dtisdiesel.com/product/20r1298-c-15-6-injectors-set-2400-00-1200-00-core-free-shipping-in-all-orders/)

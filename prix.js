@@ -10,7 +10,7 @@ const PRIX={
  balance:172000,
  // Girardville : plafond de 20 000 $. Chapais : 14 000 à 16 000 $, fuel moins cher (5 500 $ : estimation)
  secteurs:{g:{n:'Girardville',tour:1667,litres:384},c:{n:'Chapais',tour:1334,litres:235}}, voy:12,heures:94,tour:1667,litres:384,chauf:4600,assurance:15000,plaque:3300,taux:.0795,mois:60,depart:40000,marge:-25000,
- objectif:100000,camions:[{n:'La réguine, 2013',d:'Pas chère. Va falloir que tu connaisses ta mécanique',p:69998,km:1250000,e:[17,58]},
+ objectif:100000,inspect:250,camions:[{n:'La réguine, 2013',d:'Pas chère. Va falloir que tu connaisses ta mécanique',p:69998,km:1250000,e:[17,58]},
   {n:'Le vieux 2013',d:'Pas cher, mais il est magané',p:130000,km:1050000,e:[38,72]},
   {n:'Le 2017',d:'Bon milieu, il a travaillé fort',p:158112,km:700000,e:[55,85]},
   {n:'Le 2020',d:'Encore solide, gros paiements',p:289849,km:450000,e:[76,96]}],trailer:75000};
@@ -18,7 +18,7 @@ const PIECES=[
  {k:'moteur',
   avec:['turbo','inj','eau'],petit:['Courroies et hoses','Antigel','Mounts de moteur'],coup:{turbo:15,eau:8},
   et:['Barre tes roues, débranche les batteries, vide l\'huile et l\'antigel','Débarque le turbo, les lignes, la culasse pis la pan','Sors pistons et liners, passe ton doigt dans les bearings','Mets les liners, pistons et bearings neufs, propres pis huilés','Remplis, laisse monter la pression d\'huile, règle les valves, écoute-le tourner'],
-  n:'Moteur (in-frame)',kit:5448,kh:50,g:'mot',vie:730000,dure:'Environ 5 ans dans le bois, bien entretenu',p:[25810,35848],h:0,pose:1,fatal:1,neuf:[43971,68827],neufH:28,
+  n:'Moteur (in-frame)',kit:5448,kh:50,g:'mot',vie:730000,dure:'Environ 5 ans dans le bois. Mal entretenu ou avec un défaut dans le block, 2 ans',p:[25810,35848],h:0,pose:1,fatal:1,neuf:[43971,68827],neufH:28,
   signe:'Il mange de l\'huile, il fume bleu',cause:'Huile et filtres négligés, moteur poussé en bas de 1600 tours',suite:'Une bielle sort. Là c\'est un moteur réusiné au complet, pas juste un in-frame.',src:['Fleetrabbit et ATL Diesel (estimation É.-U.)','https://fleetrabbit.com/article/truck-engine-rebuild-vs-replace-calculator-2026']},
  {k:'turbo',
   avec:['huile'],petit:['Gaskets et ligne d\'huile du turbo','Filtre à air'],coup:{moteur:8,dpf:20},
@@ -128,6 +128,12 @@ const MOTEURS={
   turbo:{src:['Pas trouvé pour le Cat : c\'est le prix du turbo Cummins','https://highwayandheavyparts.com/product/5459711rx-cummins-isx-turbocharger-remanufactured-5459711/']},
   inj:{p:[2151,3298],src:['DTIS Diesel','https://dtisdiesel.com/product/20r1298-c-15-6-injectors-set-2400-00-1200-00-core-free-shipping-in-all-orders/']}}};
 for(const k of['moteur','turbo','inj'])Object.assign(MOTEURS.cum[k],(({p,kit,neuf,src})=>({p,kit,neuf,src}))(PIECES.find(p=>p.k===k)));
+/* Le passé d'un usagé : c : chances, m : usure du moteur. Un défaut de block part juste avec un autre moteur. */
+const PASSES={
+ bon:{c:.35,m:.85,n:'Ben entretenu, les factures sont là'},
+ normal:{c:.3,m:1,n:'Entretien correct, rien de caché'},
+ parke:{c:.2,m:1.35,n:'Il a été parké tout un hiver : seals secs, batteries faibles, hoses fatiguées'},
+ block:{c:.15,m:2.5,n:'Défaut dans le block : ce moteur-là fera pas plus que 2 ans'}};
 const poseMoteur=m=>{const M=MOTEURS[m]||MOTEURS.cum;for(const k of['moteur','turbo','inj'])Object.assign(PIECES.find(p=>p.k===k),MOTEURS.cum[k],M[k])};
 const ENTRETIEN=[
  {k:'huile',et:['Barre tes roues, moteur tiède, bac en dessous','Ôte le bouchon pis les filtres','Regarde l\'huile : brillante, c\'est du métal. Laiteuse, c\'est de l\'antigel','Filtres neufs, seal huilé, bouchon neuf','Remplis, pars-le, check la pression pis le niveau'],n:'Vidange et filtres à huile et diesel',km:40000,h:500,p:612,hr:1.5,use:['moteur','turbo','inj'],d:'3 seaux de 15W-40 et le kit de filtres. Quantité d\'huile estimée.',src:['Cummins X15, service sévère','https://mart.cummins.com/imagelibrary/data/assetfiles/0064269.pdf']},

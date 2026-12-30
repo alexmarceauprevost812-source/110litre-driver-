@@ -31,6 +31,7 @@ Trois modèles (classique, hors-route, long nez), Cummins 600 ou Caterpillar, te
 ## Mode propriétaire
 
 - Achète une réguine ou un camion plus neuf. Tu commences avec 40 000 $, tu gagnes à 100 000 $.
+- Chaque usagé a un passé caché : ben entretenu, parké un hiver, défaut dans le block. Fais-le inspecter avant d'acheter.
 - La paye rentre. Le diesel, les paiements, l'assurance et les bris sortent.
 - Rouge, c'est cassé. Jaune, ça a mangé le coup ou ça se change en même temps.
 - Fais réparer au garage, ou répare toi-même étape par étape.
