@@ -16,6 +16,11 @@ Ouvre `index.html` dans un navigateur. Garde tous les fichiers dans le même dos
 | 1, 2, 3 | Jacob à 2, 4 ou 6 têtes. 0 le ferme |
 | Souris sur le bras | Changer de vitesse. Tiens-le ferme jusqu'au fond |
 | F | Haute ou basse |
+
+La Low est en bas à gauche sur le bras, sous le reculons. Deux km/h, mais c'est elle qui décolle un voyage dans une côte.
+
+| Touche | Ce que ça fait |
+|---|---|
 | R | Parler au CB |
 | B | Béquilles du trailer |
 | T et G | Auxiliaire : monte ou baisse |

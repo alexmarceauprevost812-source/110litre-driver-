@@ -80,7 +80,7 @@ function fin(over){const box=$('argent');box.hidden=true;$('baff').hidden=true;i
  for(const p of PIECES){const e=s.e[p.k];let f=F[p.g]*(p.g==='trans'?F.choc:1)*e[1]*(s.j[p.k]?1.6:1);for(const m of ENTRETIEN)if(m.use.includes(p.k)){const q=ratio(m);if(q>1)f*=p.k==='moteur'?1+Math.min(1.5,(q-1)*1.5+.2):1+2.2*Math.min(3,q-1)+.3}if(p.k==='moteur')f*=PASSES[s.passe||'normal'].m;
   e[0]=clamp(e[0]-78*km/p.vie*f,0,100)}
  sansU();const cut=(k,v)=>{s.e[k][0]=clamp(s.e[k][0]-v,0,100)};
- cut('trans',P.dents*1.1);if(P.cuit){cut('moteur',Math.min(12,P.cuit*.2));cut('turbo',Math.min(25,P.cuit*.6))}if(P.degF>228)cut('moteur',3);cut('pd',P.hits*2);cut('ch',P.hits*2.5);if(s.b.turbo||s.b.inj)cut('moteur',12*sem);
+ cut('trans',P.dents*1.1);if(P.brT)cut('emb',Math.min(8,P.brT*.5));if(P.cuit){cut('moteur',Math.min(12,P.cuit*.2));cut('turbo',Math.min(25,P.cuit*.6))}if(P.degF>228)cut('moteur',3);cut('pd',P.hits*2);cut('ch',P.hits*2.5);if(s.b.turbo||s.b.inj)cut('moteur',12*sem);
  if(vir){cut('lame',28);cut('pd',22);cut('pr',18);cut('moteur',5);cut('diff',8)}
  if(over==='trans'){s.b.trans=1;s.e.trans[0]=0;choc('trans');t.casse='trans'}
  const cass=[];for(const p of PIECES)if(s.e[p.k][0]<=0&&!s.b[p.k]){s.b[p.k]=1;choc(p.k);cass.push(p)}

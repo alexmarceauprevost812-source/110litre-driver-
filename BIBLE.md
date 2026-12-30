@@ -4,6 +4,7 @@ Prix relevés le 29 décembre 2026, en dollars canadiens avant taxes. Les prix a
 
 ## Conduis doux, la réguine va durer
 
+- Chargé dans une côte, décolle en Low : la clutch force moins pis la driveline mange pas de coup
 - Check ton pyro en montant : passé 1250, slaque ou baisse une vitesse, même si le moteur serait capable de rester en 5
 - Après une grosse côte, laisse-le tourner au ralenti 3 à 5 minutes avant de l'arrêter, le turbo doit refroidir
 - Avec un Cat, jamais 2300 tours sur le Jacob : les rockers sautent. Baisse tes tours avant. Le Cummins l'endure mieux
