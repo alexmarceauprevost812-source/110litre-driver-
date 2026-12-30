@@ -456,19 +456,19 @@ function cb(t,moi){const e=$('cb');e.textContent=(moi?'Toi : ':'CB : ')+t;e.clas
 function annonce(){if(!P||mode!=='play'||P.over)return;const c=W.c;cb(V===CAMION?`Chargé au ${kmTxt(P.s)}, j'm'en viens`:`Pickup au ${kmTxt(P.s)}, j'm'en viens`,1);let n=0;for(const e of W.ents)if(e.kind!=='moose'&&e.kind!=='devant'&&!e.done&&e.s-P.s<520&&e.s>P.s){e.flee=1;n++}
  if(n)setTimeout(()=>{if(mode==='play'&&!P.over)cb("10-4, j'me tasse")},1500)}
 /* Le bois fait 110 000 livres. Fraîchement coupé ou gorgé d'eau, il pèse plus. Camion et trailer vides : 47 800 livres. */
-const TARE=47800,bois=c=>+(c.wet?1.12+Math.random()*.08:c.snow?1+Math.random()*.1:.975+Math.random()*.1).toFixed(3),livres=()=>Math.round(P.logs*191*P.m/100)*100,espace=v=>v.toLocaleString('fr-CA');
+const TARE=47800,LIMP=[144000,158000,172000],amendeDe=ex=>{const t=Math.floor(ex/2204.6);return 2*(300+(t>10?100:75)*Math.max(1,t))},bois=c=>+(c.wet?1.12+Math.random()*.08:c.snow?1+Math.random()*.1:.975+Math.random()*.1).toFixed(3),livres=()=>Math.round(P.logs*191*P.m/100)*100,espace=v=>v.toLocaleString('fr-CA');
 const sorte=()=>P.m>1.11?'du sapin gorgé d\'eau':P.m>1.03?'du bois frais coupé':'du bois sec';
 function reset(){
  const c=W.c;V=c.v;const q=at(W,22,c.main?2.6:0);
- W.scene.remove(pelle);$('bsaute').hidden=$('bfil').hidden=true;P={fil:c.v===CAMION&&Math.random()<.04?c.L*(.25+Math.random()*.5):0,mort:0,pb:0,cc:0,m:c.v===CAMION?bois(c):1,ch:null,x:q.x,z:q.z,H:q.h,v:0,Ht:q.h,s:22,d:0,gear:save.easy?1:0,hi:false,clu:0,dents:0,air:1,bst:0,inf:[],susp:0,neu:0,spd:0,wt:0,grip:1,flo:0,vib:0,hv:0,sh:0,rpm:.3,st:0,tilt:0,tv:0,kL:0,kR:0,over:0,heat:0,logs:LOGS,lose:0,hold:true,t:0,run:false,hits:0,meets:0,cool:0,stall:0,q:null,y:q.y,pitch:q.p,roll:0,yaw:0,ay:0,offT:0,bump:0,spin:0,hint:0};
+ W.scene.remove(pelle);$('bsaute').hidden=$('bfil').hidden=$('bassez').hidden=true;P={bq:2,log0:LOGS,amende:0,fil:c.v===CAMION&&Math.random()<.04?c.L*(.25+Math.random()*.5):0,mort:0,pb:0,cc:0,m:c.v===CAMION?bois(c):1,ch:null,x:q.x,z:q.z,H:q.h,v:0,Ht:q.h,s:22,d:0,gear:save.easy?1:0,hi:false,clu:0,dents:0,air:1,bst:0,inf:[],susp:0,neu:0,spd:0,wt:0,grip:1,flo:0,vib:0,hv:0,sh:0,rpm:.3,st:0,tilt:0,tv:0,kL:0,kR:0,over:0,heat:0,logs:LOGS,lose:0,hold:true,t:0,run:false,hits:0,meets:0,cool:0,stall:0,q:null,y:q.y,pitch:q.p,roll:0,yaw:0,ay:0,offT:0,bump:0,spin:0,hint:0};
  inp.st=inp.stT=inp.gaz=inp.fr=0;inp.clu=0;K.held=false;inp.jk=V===CAMION?3:0;window.jacB&&jacB();
  const isT=V===CAMION;W.scene.remove(truck.g,trailer.g,mypick.g);if(isT)W.scene.add(truck.g,trailer.g);else W.scene.add(mypick.g);
  trailer.mats.forEach((m,i)=>trailer.inst.setMatrixAt(i,m));trailer.inst.instanceMatrix.needsUpdate=true;fall.forEach(f=>{f.on=0;f.m.visible=false});dust.forEach(d=>{d.t=9;d.m.visible=false});nuee.forEach(d=>{d.t=9;d.m.visible=false});
  W.ents.forEach(e=>{e.tp=e.bl=e.met=e.cbT=0;if(e.rond&&e.poli0===undefined)e.poli0=e.poli;e.poli=e.poli0;e.on=e.done=0;e.s=e.s0;e.g.visible=false;e.flee=0;e.cb=0;e.u=7;e.dit=0;if(e.kind==='devant')e.d=e.dd;else if(e.kind==='moose')e.d=c.half*.2;else if(e.rond){e.d=0;e.u=8}else e.d=e.kind==='truck'?-2.7:e.hog?-1:-2.4});W.holes.forEach(h=>h.hit=0);W.lames.forEach(h=>h.hit=0);
- $('rng').hidden=!isT;$('lb').hidden=!isT;hudStatic();drawStick();knob()}
+ $('rng').hidden=!isT;$('bbq').hidden=!isT;window.bqB&&bqB();$('lb').hidden=!isT;hudStatic();drawStick();knob()}
 function loseLogs(n,vx=0){
  n=Math.min(n*3,P.logs);const m=new T.Matrix4(),z=new T.Matrix4().makeScale(0,0,0);trailer.g.updateMatrixWorld();
- for(let i=0;i<n;i++){const id=logOrder[LOGS-P.logs][0];P.logs--;trailer.inst.setMatrixAt(id,z);const f=fall.find(f=>!f.on)||fall[0];m.multiplyMatrices(trailer.g.matrixWorld,trailer.mats[id]);m.decompose(f.m.position,f.m.quaternion,f.m.scale);f.on=6;f.m.visible=true;const sd=vx||((i%2)*2-1);f.v.set(Math.cos(P.Ht)*sd*(1.8+i*.15)+Math.sin(P.Ht)*P.v*.7,1.2+Math.random(),Math.sin(P.Ht)*sd*(1.8+i*.15)-Math.cos(P.Ht)*P.v*.7);f.w=(Math.random()-.5)*3}
+ for(let i=0;i<n;i++){const O=P.ord||logOrder,id=O[O.length-P.logs][0];P.logs--;trailer.inst.setMatrixAt(id,z);const f=fall.find(f=>!f.on)||fall[0];m.multiplyMatrices(trailer.g.matrixWorld,trailer.mats[id]);m.decompose(f.m.position,f.m.quaternion,f.m.scale);f.on=6;f.m.visible=true;const sd=vx||((i%2)*2-1);f.v.set(Math.cos(P.Ht)*sd*(1.8+i*.15)+Math.sin(P.Ht)*P.v*.7,1.2+Math.random(),Math.sin(P.Ht)*sd*(1.8+i*.15)-Math.cos(P.Ht)*P.v*.7);f.w=(Math.random()-.5)*3}
  trailer.inst.instanceMatrix.needsUpdate=true}
 /* ---------- Chargement : la pelle est en face, le bras passe par-dessus la cabine ---------- */
 const pelle=(()=>{
@@ -488,7 +488,9 @@ const pan=[0,1,2].map(b=>{const l=[];for(let i=b*192;i<(b+1)*192;i++)l.push([i,t
 const NCH=12;
 function chargeStart(){P.d=W.c.main?2.6:0;const z=new T.Matrix4().makeScale(0,0,0);for(let i=0;i<LOGS;i++)trailer.inst.setMatrixAt(i,z);trailer.inst.instanceMatrix.needsUpdate=true;P.logs=0;P.gear=0;P.ch={t:0,n:0,out:0,fini:0};knob();W.scene.add(pelle);const q=at(W,P.s+12.6,P.d);pelle.position.set(q.x,q.y+.05,q.z);pelle.rotation.set(0,-q.h+PI,0);P.ch.q=q;$('bsaute').hidden=false;say('La pelle te charge, bouge pas',2.6)}
 function verse(k){const b=pan[k%3],i0=(k/3|0)*48;for(let i=i0;i<i0+48;i++)trailer.inst.setMatrixAt(b[i],trailer.mats[b[i]]);trailer.inst.instanceMatrix.needsUpdate=true;P.logs+=48}
-function chargeFin(){while(P.ch.n<NCH){verse(P.ch.n);P.ch.n++}P.ch.fini=1;P.ch.t=0;$('bsaute').hidden=true;say(`Balance : ${espace(livres()+TARE)} livres, ${sorte()}`,3.2)}
+function chargeFin(){while(P.ch.n<NCH){verse(P.ch.n);P.ch.n++}P.ch.fini=1;P.ch.t=0;$('bsaute').hidden=$('bassez').hidden=true;pese()}
+function chargeStop(){const c=P.ch;if(!c||c.fini||c.n<8)return;const k=c.n+(c.v?1:0);const dedans=new Set();for(let j=0;j<k;j++)for(let i=(j/3|0)*48;i<(j/3|0)*48+48;i++)dedans.add(pan[j%3][i]);P.ord=logOrder.filter(x=>dedans.has(x[0]));P.log0=P.logs;c.n=NCH;c.fini=1;c.t=0;$('bsaute').hidden=$('bassez').hidden=true;pese()}
+const pese=()=>{const t=livres()+TARE;say(`Balance : ${espace(t)} livres, ${sorte()}${t>LIMP[2]?`. ${espace(t-LIMP[2])} de trop pour les ponts !`:''}`,3.6)};
 function charge(dt){
  const c=P.ch;c.t+=dt;P.rpm+=(.29+inp.gaz*.5-P.rpm)*Math.min(1,dt*4);P.bump*=Math.exp(-dt*6);P.vib*=Math.exp(-dt*4);P.st+=((inp.kl||inp.kr?inp.kr-inp.kl:inp.stT)-P.st)*Math.min(1,dt*5);P.ay=0;
  const sg=x=>new T.Vector3(x[0],x[1],x[2]);
@@ -496,7 +498,7 @@ function charge(dt){
  const [pa,pr]=to(pile.x,pile.z),b=[1.6,6.1,10.6][c.n%3],[ta,tr]=to(P.x-Math.sin(P.Ht)*b,P.z+Math.cos(P.Ht)*b),lv=c.n/3|0;
  if(!c.fini){const D=1.75,u=c.t/D;let e,ht,car;const hp=2.7,hh=8.4+lv*.35,hr=3.6+lv*1.2;
   if(u<.42){const k=ss(u/.42);e=k;ht=mix(hp,hh,ss(u/.2));car=true}else if(u<.56){e=1;ht=mix(hh,hr,ss((u-.42)/.14));car=true}
-  else{if(!c.v){c.v=1;verse(c.n);P.bump=.3;shake=Math.max(shake,.3);snd.thud(.8)}car=false;if(u<.66){e=1;ht=mix(hr,hh,ss((u-.56)/.1))}else{e=1-ss((u-.66)/.28);ht=mix(hh,hp,ss((u-.78)/.2))}}
+  else{if(!c.v){c.v=1;verse(c.n);if(c.n>=7&&c.n<NCH-1)$('bassez').hidden=false;P.bump=.3;shake=Math.max(shake,.3);snd.thud(.8)}car=false;if(u<.66){e=1;ht=mix(hr,hh,ss((u-.56)/.1))}else{e=1-ss((u-.66)/.28);ht=mix(hh,hp,ss((u-.78)/.2))}}
   pelle.poser(pa+wrap(ta-pa)*e,mix(pr,tr,e),ht,car);if(u>=1){c.t=0;c.v=0;c.n++;if(c.n>=NCH)chargeFin()}}
  else{const k=ss(c.t/3),q=at(W,P.s+12.6+k*5,P.d-k*(W.c.half+7.5+P.d));pelle.position.set(q.x,mix(P.ch.q.y,groundH(W,q.x,q.z),k)+.05,q.z);pelle.poser(mix(pa,PI*.9,k),mix(pr,9,k),mix(6,5,k),false);if(c.t>3){P.ch=null;P.gear=save.easy?1:0;say(save.easy?'Pèse sur le gaz pour partir':'Pèse la clutch, rentre la 1 au fond, lâche la clutch pis donne du gaz',5);knob()}}
  if(P.ch&&c.t<9)P.y+=(at(W,P.s,P.d).y+.05-P.y)*Math.min(1,dt*6)}
@@ -568,7 +570,7 @@ function step(dt){
  // direction
  let yaw=v*Math.tan(P.st*V.smax*(P.mort?.6:1))/V.L;const lim=V.aMax/Math.max(1,Math.abs(v));yaw=clamp(yaw,-lim,lim);
  // bouette : le devant (5 800 lb) flotte ; le Jacob le recolle, le neutre l'empire
- {const gl=c.snow&&!off&&W.mud.some(([a,b])=>P.s>a&&P.s<b),md=c.wet?(W.mud.some(([a,b])=>P.s>a&&P.s<b)&&!off?1:.18):c.snow?gl?.95:.25:0,fl=md*clamp((Math.abs(v)-6)/9,0,1);let G=1-fl*.62;if(g===0||dec)G-=fl*.3;P.gl=gl?1:0;if(jk)G+=fl*(c.snow?.12:.42)*(.55+.15*jk);if(gl&&isT&&jk>1&&Math.abs(P.st)>.22&&v>7){P.H+=P.st*.1*(jk-1)*dt;if(P.fj<=0){say('Le trailer pousse dans la courbe, mets-le à 2 têtes',1.8);P.fj=5}}P.fj=(P.fj||0)-dt;P.grip+=(clamp(G,.08,1)-P.grip)*Math.min(1,dt*(jk?5:3));P.flo+=(fl*(1-P.grip)-P.flo)*Math.min(1,dt*4);yaw*=P.grip;
+ {const gl=c.snow&&!off&&W.mud.some(([a,b])=>P.s>a&&P.s<b),md=c.wet?(W.mud.some(([a,b])=>P.s>a&&P.s<b)&&!off?1:.18):c.snow?gl?.95:.25:0,fl=md*clamp((Math.abs(v)-6)/9,0,1);let G=1-fl*.62;if(g===0||dec)G-=fl*.3;P.gl=gl?1:0;if(jk)G+=fl*(c.snow?.12:.42)*(.55+.15*jk);if(gl&&isT&&jk>1&&Math.abs(P.st)>.22&&v>7){P.H+=P.st*.1*(jk-1)*dt;if(P.fj<=0){say('Le trailer pousse dans la courbe, mets-le à 2 têtes',1.8);P.fj=5}}P.fj=(P.fj||0)-dt;G+=fl*.07*(2-P.bq);P.grip+=(clamp(G,.08,1)-P.grip)*Math.min(1,dt*(jk?5:3));P.flo+=(fl*(1-P.grip)-P.flo)*Math.min(1,dt*4);yaw*=P.grip;
   if(isT&&P.grip<.55&&P.fm<=0){say(g===0||dec?'Le devant flotte sur le neutre ! Remets-le en vitesse':c.snow?'Plaque de glace ! Doucement sur le volant':jk?'Garde ton Jacob, ça recolle':'Le devant flotte ! Mets ton Jacob',1.8);P.fm=4}P.fm=(P.fm||0)-dt}
  // le 2 % tire vers le fossé
  {const cr=clamp(P.d/1.3,-1,1);if(Math.abs(v)>2)P.H+=cr*(c.wet||c.snow?.25:.2)/Math.max(7,Math.abs(v))*dt;P.crn=cr}
@@ -581,7 +583,7 @@ function step(dt){
  chk(P.H,V.hit);if(isT)chk(P.Ht,[[4,1.25],[8,1.25],[12,1.25]]);
  // règlements
  if(isT){const kh=Math.abs(v)*3.6,pt=W.ponts.find(([a,b])=>P.s>a-2&&P.s<b+2);
-  if(pt){P.pm=Math.max(P.pm||0,kh);if(kh>=37&&!P.susp){P.susp=Math.round(kh);avis(`${P.susp} sur le pont ! 2 semaines off, pas de salaire`,'pont')}else if(kh>31.5&&P.pw<=0){say('30 sur le pont, ralentis !',1.3);P.pw=3}}else{const nx=W.ponts.find(([a])=>a>P.s&&a-P.s<150);if(nx&&kh>34&&P.pw<=0){say('Pont en avant : 30 max',1.6);P.pw=5}}P.pw=(P.pw||0)-dt;
+  if(pt){P.pm=Math.max(P.pm||0,kh);if(P.ptv!==pt[0]){P.ptv=pt[0];const ex=livres()+TARE-LIMP[P.bq];if(ex>0){if(Math.random()<.5){const a=amendeDe(ex);P.amende+=a;avis(`Contrôleur au pont : ${espace(ex)} livres de trop, ${espace(a)} $ d'amende`,'poids')}else say(`${espace(ex)} livres de trop sur le pont. Personne t'a vu, c'te fois-ci`,2.6)}}if(kh>=37&&!P.susp){P.susp=Math.round(kh);avis(`${P.susp} sur le pont ! 2 semaines off, pas de salaire`,'pont')}else if(kh>31.5&&P.pw<=0){say('30 sur le pont, ralentis !',1.3);P.pw=3}}else{const nx=W.ponts.find(([a])=>a>P.s&&a-P.s<150);if(nx&&P.pw<=0){const ex=livres()+TARE-LIMP[P.bq];if(ex>0&&P.bq<2&&livres()+TARE<=LIMP[2]){say('Pont en avant : descends tes béquilles',1.8);P.pw=5}else if(kh>34){say('Pont en avant : 30 max',1.6);P.pw=5}}}P.pw=(P.pw||0)-dt;
   if(c.main&&kh>71.5){P.spd+=dt;if(P.spd>2.5){P.spd=-14;avis('La loi, c\'est 70 sur la gravelle','vitesse')}}else if(P.spd>0)P.spd=0;else P.spd=Math.min(0,P.spd+dt);
   if(P.gear===0&&kh>18){P.neu+=dt;if(P.neu>3.2){P.neu=-9;avis('Jamais de neutre en roulant ! Remets-le en vitesse','neutre')}}else if(P.neu>0)P.neu=0;else P.neu=Math.min(0,P.neu+dt)}
  // charge
@@ -593,7 +595,7 @@ function step(dt){
  if(Math.abs(v)>1)P.H+=kx*(isT?.13:.2)*Math.min(1,Math.abs(v)/6)*dt;
  if(isT&&P.kv>.07&&P.hint2<=0&&!P.over){say(P.kR>P.kL?'Bord mou à droite ! Ramène-le doucement':'Bord mou à gauche ! Ramène-le doucement',1.5);P.hint2=3.5}P.hint2=(P.hint2||0)-dt;
  // équilibre : voyage haut, le centre de gravité monte avec le bois
- if(isT){const cg=.45+.55*P.logs/LOGS,lim=.13,tgt=P.ay*.044*cg*P.m-kx/2.4-(P.crn||0)*.02-(P.wind||0)*.022+(P.pch||0),f=P.tilt;let ac=22*(tgt-f)-5.2*P.tv;if(Math.abs(f)>lim)ac+=Math.sign(f)*(Math.abs(f)-lim)*46;P.tv+=ac*dt;P.tilt+=P.tv*dt;const af=Math.abs(P.tilt);
+ if(isT){const cg=.45+.55*P.logs/LOGS,lim=.13,tgt=P.ay*.044*cg*P.m*(1+.05*(2-P.bq))-kx/2.4-(P.crn||0)*.02-(P.wind||0)*.022+(P.pch||0),f=P.tilt;let ac=22*(tgt-f)-5.2*P.tv;if(Math.abs(f)>lim)ac+=Math.sign(f)*(Math.abs(f)-lim)*46;P.tv+=ac*dt;P.tilt+=P.tv*dt;const af=Math.abs(P.tilt);
   if(af>.1&&P.hint3<=0){say(P.kv>.07?'Il cale, ça penche !':'Ça penche ! Lâche le gaz, redresse',1.2);P.hint3=2.2}P.hint3=(P.hint3||0)-dt;
   if(af>.15&&P.logs){P.lose+=dt*5;if(P.lose>1){P.lose=0;loseLogs(1,-Math.sign(P.tilt))}}
   if(af>.36){P.over=.01;inp.gaz=0;say('Il vire sur le côté !',3);snd.grind()}}
@@ -677,7 +679,7 @@ let hudT=0;
 function hud(dt){
  $('kmh').textContent=Math.round(Math.abs(P.v)*3.6);drawKnob();$('gear').textContent=P.gear<0?'R':P.gear||'N';$('nt').setAttribute('transform',`rotate(${clamp(P.rpm*V.red/(V===CAMION?2600:6000),0,1)*260-130})`);$('ns').setAttribute('transform',`rotate(${clamp(Math.abs(P.v)*3.6/(V===CAMION?100:130),0,1)*260-130})`);$('wheel').style.transform=`rotate(${P.st*130}deg)`;
  hudT-=dt;if(hudT>0)return;if(poste.visible)gpT.needsUpdate=true;hudT=.1;const c=W.c;$('rt').textContent=Math.round(P.rpm*V.red/50)*50;
- if(V===CAMION){const n=$('ndl');n.style.left=clamp(50-P.tilt/.2*50,3,97)+'%';n.style.background=Math.abs(P.tilt)>.1?'#ff5a36':'#fbeee2';$('load').innerHTML=`<b>${espace(livres())}</b> lb${P.dents?` &nbsp; ${P.dents}/8 guilles`:''}${P.inf.length?` &nbsp; ${P.inf.length} avis`:''}`}else $('load').innerHTML=`<b>${P.hits}</b> ${P.hits>1?'accrochages':'accrochage'}`;
+ if(V===CAMION){const n=$('ndl');n.style.left=clamp(50-P.tilt/.2*50,3,97)+'%';n.style.background=Math.abs(P.tilt)>.1?'#ff5a36':'#fbeee2';$('load').innerHTML=`<b>${espace(livres()+TARE)}</b> lb<span style="${livres()+TARE>LIMP[P.bq]?'color:#ff8a66':'opacity:.7'}"> / ${espace(LIMP[P.bq])}</span>${P.dents?` &nbsp; ${P.dents}/8 guilles`:''}${P.inf.length?` &nbsp; ${P.inf.length} avis`:''}`}else $('load').innerHTML=`<b>${P.hits}</b> ${P.hits>1?'accrochages':'accrochage'}`;
  {const m=(i,v)=>$(i).setAttribute('transform',`rotate(${clamp(v,0,1)*180-90})`);m('m1',P.bst);m('m2',P.air);m('m3',.35+P.heat*.6);const s=Math.round(Math.tan(P.pitch)*100);$('lcd').textContent=s>1?`CÔTE ${s} %`:s<-1?`DESC ${-s} %`:'PLAT';if(isT0()&&P.pb)$('lcd').textContent=`FREIN ${Math.round(P.pb*90)} PSI`}
  bar('bb',P.heat,P.heat>.7?'#ff5a36':'#fbeee2');$('prog').innerHTML=`<b>${(Math.max(0,c.L-P.s)/1000).toFixed(1).replace('.',',')}</b> km &nbsp; ${fmt(P.t)}${W.parcs.length?(a=>a?` &nbsp; P dans ${Math.max(0,Math.round((a-P.s)/10)*10)} m`:'')(W.parcs.find(a=>a>P.s-6)):''}`;
  // GPS
@@ -701,9 +703,9 @@ function toMenu(){mode='menu';$('menu').hidden=false;$('hud').hidden=true;snd.ho
 function finish(over){
  mode='fin';snd.horn(0);inp.gaz=0;inp.fr=1;$('hud').hidden=true;$('menu').hidden=false;show('fin');const i=W.ci,isT=V===CAMION,b=save.best[i];
  const better=!P.susp&&!b||!P.susp&&(isT?(P.logs>b.logs||P.logs===b.logs&&P.t<b.t):P.t<b.t);if(better&&!over&&!P.susp){save.best[i]={logs:P.logs,t:P.t};keep()}
- const l=P.logs/LOGS;$('ft').textContent=over==='trans'?'Transmission finie':over?'Viré sur le côté':P.susp?'Deux semaines off':isT?(l===1?'Pas un billot à terre':l>.9?'Beau voyage':l>.6?'Rendu, mais ça a brassé':'Le chemin est plein de bois'):(P.hits?'Rendu au camp':'Rendu sans une égratignure');
+ const l=P.logs/P.log0;$('ft').textContent=over==='trans'?'Transmission finie':over?'Viré sur le côté':P.susp?'Deux semaines off':isT?(l===1?'Pas un billot à terre':l>.9?'Beau voyage':l>.6?'Rendu, mais ça a brassé':'Le chemin est plein de bois'):(P.hits?'Rendu au camp':'Rendu sans une égratignure');
  $('fp').textContent=!over&&P.susp?`Pogné à ${P.susp} sur le pont, la limite c'est 30. Pas de salaire, pis pas de record sur ce voyage-là.`:over==='trans'?'Trop de guilles pétées. Tiens ton bras ferme pis rentre-la au fond.':over?`Un voyage haut de 16 pieds, ça pardonne pas. T'étais rendu à ${(W.c.L-P.s)/1000>1?((W.c.L-P.s)/1000).toFixed(1).replace('.',',')+' km':Math.round(W.c.L-P.s)+' m'} de l'arrivée.`:better&&b?'Nouveau record sur ce chemin.':isT?(P.inf.length?'':'Dossier propre. ')+`Il te reste ${espace(livres())} livres de bois sur le camion.`:'Belle ride.';
- $('fd').innerHTML=(isT?[['Billots',P.logs+'/'+LOGS]]:[['Distance',(W.c.L/1000).toFixed(1).replace('.',',')+' km']]).concat([['Temps',fmt(P.t)],P.dents?['Guilles pétées',P.dents]:['Accrochages',P.hits],...(isT?[['Avis de la compagnie',P.inf.length?P.inf.length:'Aucun']]:[])]).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');window.PROP&&PROP.fin(over)}
+ $('fd').innerHTML=(isT?[['Billots',P.logs+'/'+P.log0]]:[['Distance',(W.c.L/1000).toFixed(1).replace('.',',')+' km']]).concat([['Temps',fmt(P.t)],P.dents?['Guilles pétées',P.dents]:['Accrochages',P.hits],...(isT?[['Avis de la compagnie',P.inf.length?P.inf.length:'Aucun']]:[])]).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');window.PROP&&PROP.fin(over)}
 $('ch').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
 $('bgo').onclick=start;$('bagain').onclick=start;$('bmenu').onclick=$('bq').onclick=toMenu;$('btow').onclick=()=>mode==='play'&&tow();
 $('bcam').onclick=()=>{camI=(camI+1)%V.cams.length;vue();save.cam=camI;keep();cSnap=true;size()};
@@ -726,6 +728,7 @@ $('img').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createO
 $('noimg').onclick=()=>{save.img=null;keep();setImg(null);$('noimg').hidden=true};
 /* ---------- Commandes ---------- */
 const holdB=(id,on)=>{const b=$(id);const f=v=>e=>{e.preventDefault();if(v)try{b.setPointerCapture(e.pointerId)}catch(_){}b.classList.toggle('on',v);on(v?1:0)};b.addEventListener('pointerdown',f(true));for(const t of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,f(false))};
+const bqB=()=>{$('bbq').textContent=['Béquilles en l\'air','1 béquille à terre','2 béquilles à terre'][P?P.bq:2]};$('bbq').onclick=()=>{if(!P||V!==CAMION)return;P.bq=(P.bq+2)%3;bqB();snd.air();say(`${['Les 2 béquilles en l\'air','1 béquille à terre','2 béquilles à terre'][P.bq]} : ${espace(LIMP[P.bq])} livres max sur un pont`,2.2)};window.bqB=bqB;$('bassez').onclick=chargeStop;
 const honk=v=>{snd.horn(v);if(v&&mode==='play')for(const e of W.ents)if(e.on&&!e.done&&e.s-P.s<130)e.flee=1};
 holdB('gaz',v=>inp.gaz=v);holdB('fr',v=>inp.fr=v);$('bfil').onclick=filSuite;$('bsaute').onclick=()=>{if(P.ch&&!P.ch.fini)chargeFin()};holdB('bhorn',honk);const jacB=()=>{$('jac').classList.toggle('on',!!inp.jk);$('jac').innerHTML=inp.jk?`Jacob<br>${inp.jk*2} têtes`:'Jacob<br>fermé'},jac=n=>{if(V!==CAMION)return;inp.jk=typeof n==='number'?n:(inp.jk+3)%4;jacB();snd.clunk()};window.jacB=jacB;$('jac').addEventListener('pointerdown',e=>{e.preventDefault();jac()});$('bcb').onclick=annonce;
 for(const[i,f]of[['up',()=>shift(1)],['dn',()=>shift(-1)],['rng',range]])$(i).addEventListener('pointerdown',e=>{e.preventDefault();f()});
@@ -735,7 +738,7 @@ for(const[i,f]of[['up',()=>shift(1)],['dn',()=>shift(-1)],['rng',range]])$(i).ad
  s.addEventListener('pointerdown',e=>{e.preventDefault();if(e.button===2){range();return}if(!P||mode!=='play'||id!==null)return;id=e.pointerId;s.setPointerCapture(id);const[x,y]=pos(e);ox=K.x-x;oy=K.y-y;if(Math.hypot(ox*36,oy*42)>34)ox=oy=0;K.held=true;K.tx=x+ox;K.ty=y+oy;s.classList.add('on')});
  s.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const[x,y]=pos(e);K.tx=x+ox;K.ty=y+oy});
  for(const t of['pointerup','pointercancel'])s.addEventListener(t,e=>{if(e.pointerId===id){id=null;s.classList.remove('on');leverDrop()}})}
-const KEY={ArrowLeft:v=>inp.kl=v,KeyA:v=>inp.kl=v,ArrowRight:v=>inp.kr=v,KeyD:v=>inp.kr=v,ArrowUp:v=>inp.gaz=v,KeyW:v=>inp.gaz=v,ArrowDown:v=>inp.fr=v,KeyS:v=>setClu(v),Space:v=>{inp.fr=v;$('fr').classList.toggle('on',!!v)},KeyH:honk,KeyE:v=>v&&shift(1),KeyQ:v=>v&&shift(-1),KeyF:v=>v&&range(),KeyX:v=>v&&jac(),KeyJ:v=>v&&jac(),Digit1:v=>v&&jac(1),Digit2:v=>v&&jac(2),Digit3:v=>v&&jac(3),Digit0:v=>v&&jac(0),KeyR:v=>v&&annonce(),KeyC:v=>v&&$('bcam').onclick()};
+const KEY={ArrowLeft:v=>inp.kl=v,KeyA:v=>inp.kl=v,ArrowRight:v=>inp.kr=v,KeyD:v=>inp.kr=v,ArrowUp:v=>inp.gaz=v,KeyW:v=>inp.gaz=v,ArrowDown:v=>inp.fr=v,KeyS:v=>setClu(v),Space:v=>{inp.fr=v;$('fr').classList.toggle('on',!!v)},KeyH:honk,KeyE:v=>v&&shift(1),KeyQ:v=>v&&shift(-1),KeyF:v=>v&&range(),KeyX:v=>v&&jac(),KeyJ:v=>v&&jac(),Digit1:v=>v&&jac(1),Digit2:v=>v&&jac(2),Digit3:v=>v&&jac(3),Digit0:v=>v&&jac(0),KeyB:v=>v&&$('bbq').onclick(),KeyR:v=>v&&annonce(),KeyC:v=>v&&$('bcam').onclick()};
 addEventListener('keydown',e=>{if(mode!=='play'||e.repeat||!KEY[e.code])return;e.preventDefault();KEY[e.code](1)});addEventListener('keyup',e=>{if(KEY[e.code])KEY[e.code](0)});
 addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('blur',()=>{inp.clu=0;leverDrop();inp.gaz=inp.fr=inp.kl=inp.kr=inp.stT=0;snd.horn(0)});

@@ -17,6 +17,7 @@ Ouvre `index.html` dans un navigateur. Garde tous les fichiers dans le même dos
 | Souris sur le bras | Changer de vitesse. Tiens-le ferme jusqu'au fond |
 | F | Haute ou basse |
 | R | Parler au CB |
+| B | Béquilles du trailer |
 | H | Criard |
 | C | Changer de vue |
 
@@ -32,6 +33,10 @@ Sur téléphone, tout se fait avec les boutons à l'écran.
 - Dans « Mes chiffres », mets ta paye par tour, ton fuel et tes chauffeurs.
 
 > Ce sont des chiffres de jeu, pas un revenu garanti. À Girardville, ça s'est déjà dit qu'un camion pouvait aller à 20 000 $ dans une semaine, avec le bon tour pis la balance au tonnage max.
+
+## La loi des ponts
+
+Le pont prend 172 000 livres avec les 2 béquilles à terre, moins si tu les lèves. Arrête la pelle quand c'est assez pesant, sinon le contrôleur peut te pogner. Les limites avec les béquilles levées sont des estimations. L'amende suit l'ordre de grandeur du Code de la sécurité routière du Québec, doublée sur un pont.
 
 ## Le rond de course
 
