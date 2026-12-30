@@ -51,6 +51,18 @@ Au centre du chemin, le camion est solide : il penche et balance, mais il verse 
 
 Elle gratte le chemin devant toi. Derrière elle, plus de trous ni de planche à laver. Appelle-la au CB avant de passer, elle se tasse.
 
+## Carrière
+
+3 tours dans le jeu, c'est une semaine pleine. Tu commences avec un camion de base, pis les morceaux se débarrent avec les semaines.
+
+1. Tu regardes ton camion rouler vide sur le grand chemin.
+2. Au chemin secondaire, tu prends le volant. Là, deux trucks se rencontrent pas.
+3. Dans la cour de la pelle, tu vires ton camion pour avoir le nez du bon bord.
+4. Chargé, tu donnes ton km à la radio. Ceux qui t'entendent se parquent. Y en a qui écoutent pas.
+5. Tu regardes ton voyage descendre au moulin, pis tu vois ta paye.
+
+Ton camion de carrière et ton camion du mode libre sont séparés.
+
 ## Mode propriétaire
 
 - Achète une réguine ou un camion plus neuf. Tu commences avec 40 000 $, tu gagnes à 100 000 $.
@@ -84,4 +96,5 @@ Une seule largeur, des côtes à 13 %, des camions qui s'en viennent. Écoute le
 - `prix.js` : les prix, les pièces et l'entretien. C'est ici qu'on met les prix à jour
 - `garage.js` : les dessins et la mécanique
 - `proprio.js` : l'argent, l'usure, les bris et la bible
+- `carriere.js` : la carrière, les animations et la cour de la pelle
 - `BIBLE.md` : la bible à lire, avec les sources
