@@ -28,7 +28,12 @@ Sur téléphone, tout se fait avec les boutons à l'écran.
 - La paye rentre. Le diesel, les paiements, l'assurance et les bris sortent.
 - Rouge, c'est cassé. Jaune, ça a mangé le coup ou ça se change en même temps.
 - Fais réparer au garage, ou répare toi-même étape par étape.
-- Dans « Mes chiffres », mets ton diesel, ta paye et tes distances.
+- Le bon tour : fais ton chemin assez vite, sans avis, et ta semaine compte 12 tours au lieu de 11.
+- Dans « Mes chiffres », mets ta paye par tour, ton fuel et tes chauffeurs.
+
+## Le rond de course
+
+Une seule largeur, des côtes à 13 %, des camions qui s'en viennent. Écoute le CB, regarde les P sur le GPS et parque-toi à droite juste avant de rencontrer. Pas de place, c'est 3 minutes de perdues.
 
 ## Fichiers
 

@@ -5,9 +5,9 @@
    pose : 1 = prix déjà posé. vie : durée de vie en km (estimation pour le jeu, chemin forestier). */
 const PRIX={
  date:'29 décembre 2026',usd:1.4339,diesel:2.245,taxes:1.14975,garage:140,remorque:240,remKm:5,recup:2643,
- conso:75.6,kmh:45.3,tonnes:49.9,salaire:50,semaine:47,voy:7,assurance:15000,plaque:3300,taux:.0795,mois:60,depart:40000,marge:-25000,
- // $/tonne métrique verte, bois en longueur, carburant en sus (OPBG 2026) : [km aller, $]
- grille:[[30,10.72],[60,13.22],[105,17.01],[150,20.77],[210,25.77],[300,32.91]],
+ tonnes:49.9,
+ // une semaine de camion à 2 chauffeurs : 20 000 $ de paye, 9 000 $ de fuel, 2 300 $ brut par chauffeur
+ voy:12,heures:94,tour:1667,litres:384,chauf:4600,assurance:15000,plaque:3300,taux:.0795,mois:60,depart:40000,marge:-25000,
  objectif:100000,camions:[{n:'La réguine, 2013',d:'Pas chère. Va falloir que tu connaisses ta mécanique',p:69998,km:1250000,e:[17,58]},
   {n:'Le vieux 2013',d:'Pas cher, mais il est magané',p:130000,km:1050000,e:[38,72]},
   {n:'Le 2017',d:'Bon milieu, il a travaillé fort',p:158112,km:700000,e:[55,85]},
