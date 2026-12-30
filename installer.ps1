@@ -33,7 +33,9 @@
 
     $shell = New-Object -ComObject WScript.Shell
     foreach ($place in 'Desktop', 'Programs') {
-      $lnk = $shell.CreateShortcut((Join-Path ([Environment]::GetFolderPath($place)) 'Voyage de bois.lnk'))
+      $ou = [Environment]::GetFolderPath($place)
+      if (-not $ou) { continue }
+      $lnk = $shell.CreateShortcut((Join-Path $ou 'Voyage de bois.lnk'))
       if ($nav) {
         $lnk.TargetPath = $nav
         $lnk.Arguments = '--start-maximized --app="' + ([Uri]$page).AbsoluteUri + '"'
