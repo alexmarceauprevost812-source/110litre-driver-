@@ -2,16 +2,17 @@
    Un tour : tu regardes ton camion rouler vide sur le grand chemin, tu prends le volant au chemin secondaire,
    tu vires ton camion dans la cour de la pelle, tu te fais charger, tu ressors à la radio, pis tu le regardes descendre au moulin. */
 window.CAR=(()=>{
-const CFG=['mod','mot','tune','fan','rad','aux','vit','pr','roue','mk'],TOURS=3;
+const CFG=['mod','mot','tune','fan','rad','aux','vit','pr','roue','mk','at'],TOURS=3;
 // ce qui se débarre avec les semaines faites
 const DEB=[[1,'Gros radiateur et fan 12 pales'],[2,'Auxiliaire et gears de différentiels vites'],[3,'Code d\'injecteurs crinqué'],[4,'Modèles hors-route et long nez'],[5,'Moteurs Caterpillar et à l\'urée'],[6,'Code d\'injecteurs au boutte']];
 // les chemins : le grand pour l'animation, une seule largeur pour conduire
 const LIEUX=[[0,'Chemin de coupe du 42',[[0,1,170],[26,110,90],[-40,85,100],[34,100,90],[-28,120,110],[46,80,90],[-36,95,110],[30,110,100],[-44,85,90],[24,120,100],[20,200,400]]],
  [3,'Chemin du lac, dans la brume',[[0,1,170],[-32,100,90],[44,80,100],[-26,120,90],[-38,90,110],[50,75,80],[-30,110,120],[36,90,90],[-46,80,100],[22,200,400]]],
  [8,'Chemin du nord, au petit jour',[[0,1,170],[30,95,100],[36,85,90],[-48,80,100],[28,115,110],[-34,95,90],[42,85,100],[-26,120,110],[38,90,90],[20,200,400]]],
+ [5,'Chemin d\'hiver, en pleine nuit',[[0,1,170],[30,110,90],[-36,90,100],[28,120,100],[-44,85,100],[38,95,90],[-28,110,110],[42,85,90],[-30,100,100],[22,200,400]],{sky:7,nuit:1}],
  [5,'Chemin d\'hiver, une largeur',[[0,1,170],[-28,110,100],[38,90,90],[-42,85,110],[30,105,90],[34,95,100],[-50,80,90],[26,120,110],[-32,100,90],[20,200,400]]]];
-LIEUX.forEach(([k,nom,script],i)=>{CH['c'+i]=Object.assign({},CH[k],{nom,txt:'Une seule largeur',rond:1,car:1,main:0,suit:0,wet:0,half:3.9,L:2100,slope:.1,win:20,seed:905+i*7,script});
- CH['f'+i]=Object.assign({},CH[k],{film:1,suit:0,seed:300+i});CH['g'+i]=Object.assign({},CH[k],{suit:0,seed:300+i})});
+LIEUX.forEach(([k,nom,script,plus],i)=>{const B=Object.assign({},CH[k],plus);CH['c'+i]=Object.assign({},B,{nom,txt:'Une seule largeur',rond:1,car:1,main:0,suit:0,wet:0,half:3.9,L:2100,slope:.1,win:20,seed:905+i*7,script});
+ CH['f'+i]=Object.assign({},B,{film:1,suit:0,seed:300+i});CH['g'+i]=Object.assign({},B,{suit:0,seed:300+i})});
 const C=()=>save.car,on=()=>!!(C()&&C().on),lieu=()=>C().n%LIEUX.length;
 let F=null,cash0=0;
 /* Trois sortes de virées. Dans la vraie vie, des fois elles sont de la marde */
@@ -19,8 +20,8 @@ const VIR=[{n:'Une belle virée, t\'as de la place',w:4.7,len:27,fl:9,room:46},{
 /* Le camion de carrière et ton camion libre se mélangent pas */
 function echange(vers){const c=C(),prend=o=>{for(const k of CFG)if(save[k]===undefined)delete o[k];else o[k]=save[k]},met=o=>{for(const k of CFG)if(o[k]===undefined)delete save[k];else save[k]=o[k]};
  if(vers){prend(c.libre={});met(c.cfg);c.on=1}else{prend(c.cfg={});met(c.libre);c.on=0}
- keep();modele();truckReady(truck);gears();drawDoor();gm();gmo();gtu();gfr();ga();gv()}
-function neuve(){if(on())echange(0);save.car={on:0,n:0,tour:0,sem:0,net:0,cfg:{mod:0,mot:'cum',tune:0,fan:8,rad:0,aux:0,vit:0},libre:{}};echange(1);PROP.carriere();C().sem0=0;keep();ouvre()}
+ keep();modele();truckReady(truck);if(window.ATL)ATL.monte();gears();drawDoor();gm();gmo();gtu();gfr();ga();gv()}
+function neuve(){if(on())echange(0);save.car={on:0,n:0,tour:0,sem:0,net:0,cfg:{mod:0,mot:'cum',tune:0,fan:8,rad:0,aux:0,vit:0},libre:{}};echange(1);PROP.carriere();C().sem0=0;keep();ouvre();if(window.ATL)ATL.ouvre()}
 function ouvre(){if(mode!=='menu')toMenu();else show('pick');dessine()}
 const $$=v=>Math.round(v).toLocaleString('fr-CA')+' $';
 function dessine(){const c=C(),b=$('cara');if(!b)return;
@@ -30,9 +31,9 @@ function dessine(){const c=C(),b=$('cara');if(!b)return;
  :`<h2>Semaine ${c.sem+1}</h2><div class="trs" role="img" aria-label="Tour ${c.tour+1} sur ${TOURS}">${[0,1,2].map(i=>`<i class="${i<c.tour?'f':i===c.tour?'a':''}">Tour ${i+1}</i>`).join('')}</div>
  <dl><div><dt>Dans la caisse</dt><dd>${$$(s.cash||0)}</dd></div><div><dt>Cette semaine</dt><dd>${c.net<0?'':'+'}${$$(c.net)}</dd></div><div><dt>Prochain chemin</dt><dd>${LIEUX[lieu()][1]}</dd></div></dl>
  ${pro?`<p>Encore ${pro[0]-c.sem} semaine${pro[0]-c.sem>1?'s':''} pour débarrer : ${pro[1].toLowerCase()}.</p>`:'<p>Tout est débarré. Monte ton truck comme tu veux.</p>'}
- <button class="go" data-c="tour" style="width:100%">Commence le tour ${c.tour+1}</button><div class="row" style="margin-top:8px"><button class="alt" data-c="affaire">Au garage</button><button class="alt" data-c="camion">Mon camion</button></div><button class="alt" data-c="libre" style="width:100%;margin-top:8px;min-height:46px">Mode libre</button>`}
+ <button class="go" data-c="tour" style="width:100%">Commence le tour ${c.tour+1}</button><div class="row" style="margin-top:8px"><button class="alt" data-c="affaire">Au garage</button><button class="alt" data-c="camion">Mon camion</button></div><div class="row" style="margin-top:8px"><button class="alt" data-c="atelier">L'atelier</button><button class="alt" data-c="libre">Mode libre</button></div>`}
 $('carriere').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.c;
- if(a==='tour')tour();else if(a==='affaire')PROP.ouvre('caisse');else if(a==='camion'){$('bgar').click();barre()}else if(a==='libre'){echange(0);pick(save.ch,1);show('pick')}else if(a==='neuve')neuve()});
+ if(a==='tour')tour();else if(a==='atelier')ATL.ouvre();else if(a==='affaire')PROP.ouvre('caisse');else if(a==='camion'){$('bgar').click();barre()}else if(a==='libre'){echange(0);pick(save.ch,1);show('pick')}else if(a==='neuve')neuve()});
 $('bcar').onclick=()=>{if(!C())neuve();else{if(!on())echange(1);ouvre()}};
 /* Mon camion : ce qui est encore barré */
 const barreDe=b=>{if(!on())return 0;const p=b.parentElement.id,m=b.dataset;return p==='tune'?(m.t==='2'?6:m.t==='1'?3:0):p==='mods'?(m.m!=='0'?4:0):p==='mots'?(m.m!=='cum'?5:0):p==='fan'?(m.f==='12'?1:0):b.id==='rad'?1:b.id==='ga'||b.id==='gv'?2:0};

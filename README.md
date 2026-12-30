@@ -62,6 +62,8 @@ Elle gratte le chemin devant toi. Derrière elle, plus de trous ni de planche à
 5. Chargé, tu donnes ton km à la radio. Ceux qui t'entendent se parquent. Y en a qui écoutent pas.
 6. Tu regardes ton voyage descendre au moulin, pis tu vois ta paye et ta note de recul sur 10.
 
+Au début, tu passes à l'atelier : l'image de ta compagnie, des stickers, du chrome et des lumières LED blanches. Plus t'en mets, plus tu vois loin la nuit. En carrière ça se paye, en mode libre c'est gratuit.
+
 Ton camion de carrière et ton camion du mode libre sont séparés.
 
 ## Mode propriétaire
@@ -98,4 +100,5 @@ Une seule largeur, des côtes à 13 %, des camions qui s'en viennent. Écoute le
 - `garage.js` : les dessins et la mécanique
 - `proprio.js` : l'argent, l'usure, les bris et la bible
 - `carriere.js` : la carrière, les animations et la cour de la pelle
+- `atelier.js` : les lumières, le chrome et les stickers, avec leurs prix
 - `BIBLE.md` : la bible à lire, avec les sources

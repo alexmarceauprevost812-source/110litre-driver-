@@ -66,8 +66,9 @@ h2{margin:0 0 8px;font-size:28px;line-height:1.05}
 <div id="menu">
  <header><h1>Voyage de bois</h1><p id="sub">110 000 livres, un vrai bras de vitesse, pis des bosses. Tiens-le ferme.</p></header>
  <section class="sheet" id="pick"><button class="go" id="bcar" style="width:100%;margin-bottom:10px">Carrière</button><div id="ch"></div><div class="row"><button class="alt" id="bgar">Mon camion</button><button class="go" id="bgo">Embarque</button></div><button class="alt" id="bprop" style="width:100%;margin-top:8px;min-height:46px">Deviens propriétaire</button><button class="alt" id="bmien" style="width:100%;margin-top:8px;min-height:46px">Copier un de mes trajets</button><p id="keys">W gaz, S clutch, A et D pour tourner, Espace frein, X ou 1, 2, 3 pour les têtes de Jacob, souris sur le bras, F haute ou basse, R au CB, B les béquilles, T et G l'auxiliaire, H criard, C vue</p></section>
+ <section class="sheet" id="atelier" hidden><div id="atl"></div></section>
  <section class="sheet" id="carriere" hidden><div id="cara"></div></section>
- <section class="sheet" id="garage" hidden><h2>Mon camion</h2><p id="gbar" role="status" hidden></p><div class="lb">Modèle</div><div id="mods" class="deux" role="group" aria-label="Modèle du camion"><button data-m="0">Classique</button><button data-m="1">Hors-route</button><button data-m="2">Long nez</button></div>
+ <section class="sheet" id="garage" hidden><h2>Mon camion</h2><p id="gbar" role="status" hidden></p><button class="alt" id="batl" style="width:100%;margin-bottom:12px">L'atelier : lumières, chrome, stickers</button><div class="lb">Modèle</div><div id="mods" class="deux" role="group" aria-label="Modèle du camion"><button data-m="0">Classique</button><button data-m="1">Hors-route</button><button data-m="2">Long nez</button></div>
   <div class="lb">Moteur</div><div id="mots" class="deux" role="group" aria-label="Moteur"></div>
   <div class="lb">Code des injecteurs</div><div id="tune" class="deux" role="group" aria-label="Code des injecteurs"><button data-t="0">D'origine</button><button data-t="1">Crinqué</button><button data-t="2">Au boutte</button></div>
   <p class="pt">Plus crinqué : plus de force dans les côtes, plus de fuel, pis le moteur, le turbo, la clutch et la driveline durent moins longtemps. Surveille ton pyro.</p>
@@ -129,6 +130,10 @@ h2{margin:0 0 8px;font-size:28px;line-height:1.05}
 @media(min-width:900px) and (min-height:560px) and (pointer:fine){.bot{align-self:flex-end;max-width:560px}.ctl{grid-template-columns:110px minmax(0,1fr) 84px 84px;height:270px}#msg{align-self:center}.dash{grid-template-columns:auto 88px 88px minmax(0,1fr) auto}.minis{display:flex;gap:6px}#lcd{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#msg{transition:none}}
 @media(orientation:portrait){#hud.mir #msg{max-width:48vw;font-size:17px;padding:8px 10px;top:max(43%,335px)}}
+#atelier{max-height:56vh}#atelier h3{margin:16px 0 6px;font-size:21px}#atelier label{display:block;margin-bottom:10px;font-size:16px;color:var(--dim)}#atelier select,#atelier input[type=text]{display:block;width:100%;min-height:46px;margin-top:4px;padding:0 10px;border-radius:8px;border:2px solid var(--line);background:#2a1f1c;color:var(--ink);font:600 18px/1 inherit;font-family:inherit}
+.lu{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}.lu span{flex:1}.lu b{min-width:22px;text-align:center;font-size:20px}.lu button{flex:none;width:46px;height:44px;border-radius:9px;background:rgba(251,238,226,.12);font-size:24px;font-weight:700}.lu button:disabled,.pied button:disabled{opacity:.35}
+#atelier .deux small{font-weight:500;font-size:14px}#atelier .ca[aria-pressed=true]{background:var(--ink);color:#241513}#atelier .ca[aria-pressed=true] span{color:#5a4038}
+.pied{position:sticky;bottom:-14px;display:flex;align-items:center;gap:12px;margin:14px -14px -14px;padding:10px 14px;background:#1b1312;border-top:1px solid var(--line)}.pied p{flex:1;margin:0;font-weight:700}.pied button{flex:none;padding:0 18px;min-height:50px}
 </style>
 <div id="hud" hidden>
  <div class="top"><div class="tl"><div class="tag" id="load"></div><div class="tag" id="prog"></div><div class="sm"><button id="bcam">Vue</button><button id="bcb">CB</button><button id="bhorn">Criard</button><button id="btow">Dépanne</button><button id="bq">Menu</button><button id="bbq"></button><button id="bassez" hidden>C'est assez, arrête la pelle</button><button id="bsaute" hidden>Saute le chargement</button><button id="bfil" hidden></button><button id="binsp" hidden></button><button id="brec" hidden>Reculons</button><button id="bpiv" aria-pressed="false" hidden>Lift en pivot</button><button id="bmir" hidden>Étire tes miroirs</button><button id="bvire" hidden>Vire-le pour moi</button></div><div class="tag" id="cb" role="status"></div></div><div id="gps"><canvas id="g" width="260" height="200" aria-label="GPS"></canvas></div></div>
@@ -148,4 +153,5 @@ h2{margin:0 0 8px;font-size:28px;line-height:1.05}
 <script src="garage.js"></script>
 <script src="proprio.js"></script>
 <script src="carriere.js"></script>
+<script src="atelier.js"></script>
 </body></html>
