@@ -14,6 +14,8 @@ LIEUX.forEach(([k,nom,script],i)=>{CH['c'+i]=Object.assign({},CH[k],{nom,txt:'Un
  CH['f'+i]=Object.assign({},CH[k],{film:1,suit:0,seed:300+i});CH['g'+i]=Object.assign({},CH[k],{suit:0,seed:300+i})});
 const C=()=>save.car,on=()=>!!(C()&&C().on),lieu=()=>C().n%LIEUX.length;
 let F=null,cash0=0;
+/* Trois sortes de virées. Dans la vraie vie, des fois elles sont de la marde */
+const VIR=[{n:'Une belle virée, t\'as de la place',w:4.7,len:27,fl:9,room:46},{n:'Une p\'tite virée. Fais ta loupe comme du monde',w:4,len:22,fl:7,room:39},{n:'Une virée de la marde, vraiment trop courte ! Mets ta lift en pivot',w:3.7,len:18,fl:6,room:27}];
 /* Le camion de carrière et ton camion libre se mélangent pas */
 function echange(vers){const c=C(),prend=o=>{for(const k of CFG)if(save[k]===undefined)delete o[k];else o[k]=save[k]},met=o=>{for(const k of CFG)if(o[k]===undefined)delete save[k];else save[k]=o[k]};
  if(vers){prend(c.libre={});met(c.cfg);c.on=1}else{prend(c.cfg={});met(c.libre);c.on=0}
@@ -60,22 +62,32 @@ function filmCam(){const k=Math.floor(F.t/4.5)%5,u=F.t-Math.floor(F.t/4.5)*4.5,H
  cam.up.set(0,1,0);cam.position.set(...c);cam.lookAt(...l)}
 /* Au chemin secondaire : tu rentres vide, tu vires dans la cour, le nez du bon bord */
 let camAv=0;
-function conduire(){build('c'+lieu());reset();vide();mode='play';PROP.debut();const s=250,q=at(W,s,0);Object.assign(P,{s,d:0,x:q.x,z:q.z,y:q.y+.05,H:q.h+PI,Ht:q.h+PI,pitch:-q.p,yt:undefined,vire:1,m:1,fil:0,pal:0});inp.jk=0;window.jacB&&jacB();
+function conduire(){const c=C(),i=c.n<1?0:[1,0,2,1,2][c.n%5],sd=c.n%2?-1:1;CH['c'+lieu()].te=Object.assign({sd,i},VIR[i]);build('c'+lieu());reset();vide();mode='play';PROP.debut();const s=235,q=at(W,s,0);Object.assign(P,{s,d:0,x:q.x,z:q.z,y:q.y+.05,H:q.h+PI,Ht:q.h+PI,pitch:-q.p,yt:undefined,vire:1,m:1,fil:0,pal:0,coups:0,et:0});inp.jk=0;window.jacB&&jacB();
  const E=W.ents.filter(e=>e.rond);E.forEach(e=>e.sourd=Math.random()<.3);if(E.length&&!E.some(e=>e.sourd))E[Math.random()*E.length|0].sourd=1;else if(E.every(e=>e.sourd))E[0].sourd=0;
- camAv=camI;camI=3;$('menu').hidden=true;$('hud').hidden=false;$('bvire').hidden=false;cSnap=true;hudStatic();size();say('Vire ton camion dans la cour de la pelle. Faut le nez du bon bord pour le moulin',5)}
-const COUR=78;
-function place2(){const s=clamp(P.s,58,96);camI=camAv;fondu(()=>{const t=T0(),q=at(W,s,0);reset();mode='play';Object.assign(P,{s,d:0,x:q.x,z:q.z,y:q.y+.05,H:q.h,Ht:q.h,pitch:q.p,yt:undefined,hits:t.hits,appN:0,vir:1});$('bvire').hidden=true;chargeStart();vue();cSnap=true;size()})}
-const T0=()=>({hits:P.hits});
+ $('bpiv').textContent='Lift en pivot';$('bpiv').setAttribute('aria-pressed',false);camAv=camI;camI=3;$('menu').hidden=true;$('hud').hidden=false;$('bvire').hidden=$('brec').hidden=$('bpiv').hidden=false;cSnap=true;hudStatic();size();say('Une p\'tite virée au bout du chemin. Roule pas trop vite, en 4e, pis regarde comment elle est faite',5)}
+function place2(){const s=clamp(P.s,TS0+14,112),co=P.aide?0:Math.max(1,P.coups),h=P.hits,vt=P.vt||0;camI=camAv;fondu(()=>{const q=at(W,s,0);reset();mode='play';Object.assign(P,{s,d:0,x:q.x,z:q.z,y:q.y+.05,H:q.h,Ht:q.h,pitch:q.p,yt:undefined,hits:h,appN:0,virC:co});$('bvire').hidden=$('brec').hidden=$('bpiv').hidden=true;chargeStart();vue();cSnap=true;size()})}
+/* Où est le derrière du trailer */
+const cul=()=>near(W,P.x-Math.sin(P.Ht)*12.5,P.z+Math.cos(P.Ht)*12.5,46);
+/* La vraie passe : de l'air dans la lift, les essieux d'en arrière lèvent, pis la lift devient le point de pivot. Vide, pis tranquille */
+$('bpiv').onclick=()=>{if(!P||P.vire!==1)return;if(Math.abs(P.v)>1.6){say('Arrête-toi avant de jouer avec ta lift',1.6);return}P.pv=P.pv?0:1;snd.air();$('bpiv').textContent=P.pv?'Lift en pivot : oui':'Lift en pivot';$('bpiv').setAttribute('aria-pressed',!!P.pv);say(P.pv?'De l\'air dans ta lift : les essieux d\'en arrière lèvent, ton trailer pivote':'Essieux d\'en arrière à terre',2.4)};
+$('brec').onclick=()=>{if(!P||P.vire!==1)return;if(Math.abs(P.v)>.6){say('Arrête-toi avant',1.2);return}if(P.hi)range();P.gear=P.gear<0?1:-1;P.sh=.3;snd.clunk();knob()};
+ /* étapes : 0 on arrive, 1 on regarde, 3 le trailer est dans le T */
+function viree(dt){if(P.vire>1)return;P.vt=(P.vt||0)+dt;const t=W.te,h=at(W,P.s,0).h,a=Math.abs(wrap(P.H-h)),j=Math.abs(wrap(P.Ht-P.H)),v=Math.abs(P.v),k=cul(),de=k?distT(W,k.s,k.d):99,pr=k?t.sd*k.d-W.c.half:0;
+ $('brec').textContent=P.gear<0?'Avance':'Reculons';if(P.gear<0&&P.v<-.3){if(!P.rec){P.rec=1;P.coups++}}else if(P.gear>0&&P.v>.3)P.rec=0;
+ // le trailer dans le bois, ça force
+ if(k&&de>1.2&&Math.abs(k.d)>W.c.half+1.6){P.v*=Math.exp(-dt*1.6);if(msgT<=0&&v>.3)say(P.gear<0?'Ton trailer est dans le bois ! Avance pis reprends-toi':'Ton trailer coupe trop, prends plus large',1.8)}
+ if(!P.et&&P.s<t.s+95){P.et=1;say(t.n,3.4);P.h4=4}
+ if(P.et<3&&de<0&&pr>t.len-7){P.et=3;P.h4=0}if(P.pv&&P.v>4.2){P.pv=0;$('bpiv').textContent='Lift en pivot';$('bpiv').setAttribute('aria-pressed',false);say('Trop vite avec la lift en pivot, tes essieux sont redescendus',2.2)}
+ if(a<.4&&j<.45&&v<.5&&P.s>t.s-6&&P.s<t.s+80&&Math.abs(P.d)<W.c.half+1.5){P.vire=2;P.v=0;P.hold=true;inp.gaz=0;say(P.coups<=1?'Viré du premier coup ! La pelle s\'en vient':`Viré en ${P.coups} coups. La pelle s'en vient`,2.6);place2();return}
+ P.h4=(P.h4||0)-dt;if(P.h4>0||msgT>0||P.s>t.s+60)return;P.h4=7;
+ say(P.et>=3?a<.5?'T\'as le nez du bon bord. Arrête-toi':`Ton trailer est dans le T ! Avance en braquant à ${t.sd>0?'gauche':'droite'}, le nez vers le moulin`:P.s>t.s+16?`Le T est à ta ${t.sd>0?'gauche':'droite'}. Fais ta loupe : pense à ton trailer, donne-y déjà le bon angle`:P.gear<0?de<0&&pr>4?'C\'est beau, continue jusqu\'au fond du T':'Recule doucement, vise le T avec le derrière du trailer':P.s>t.s-(P.pv?8:14)?'Avance encore, faut que ton trailer dépasse le T':'Arrête, pis recule ton trailer dans le T',3)}
 function tick(dt){if(!W.c.car||mode!=='play')return;
- if(P.vire){if(P.vire>1)return;P.vt=(P.vt||0)+dt;const h=at(W,P.s,0).h,a=Math.abs(wrap(P.H-h)),j=Math.abs(wrap(P.Ht-P.H)),ici=Math.abs(P.s-COUR)<34;P.hint4=(P.hint4||0)-dt;
-  if(ici&&a<.4&&j<.4&&Math.abs(P.v)<.5){P.vire=2;P.v=0;P.hold=true;inp.gaz=0;say('Le nez du bon bord ! La pelle s\'en vient te charger',2.5);place2();return}
-  if(P.hint4<=0&&msgT<=0){P.hint4=9;say(!ici?P.s>COUR?'Continue jusqu\'à la cour de la pelle':'T\'es trop loin, recule un peu':a>2?'Braque au boutte, prends large. Le trailer coupe en dedans':a>.4?'Continue de virer. Pogné ? Recule en tournant de l\'autre bord':j>.4?'Avance un peu pour redresser ton trailer':'Parfait, arrête-toi là',3)}
-  return}
+ if(P.vire){viree(dt);return}
  if(!P.ch&&P.run){P.rapT=(P.rapT||0)+dt;if(P.t-(P.appT??-99)>40&&P.rapT>22&&msgT<=0&&W.ents.some(e=>e.rond&&!e.done&&e.s>P.s)){P.rapT=0;say('Donne ton km à la radio, qu\'ils se parquent',2.2)}}}
 $('bvire').onclick=()=>{if(P&&P.vire===1){P.vire=2;P.v=0;inp.gaz=0;P.aide=1;place2()}};
 /* Fin du tour : l'animation jusqu'au moulin, pis les comptes */
 function fin(over){const box=$('carfin');box.hidden=true;$('bmenu').textContent=on()?'Ma carrière':'Autre chemin';$('bagain').textContent=on()?'Prochain tour':'Recommence';if(!on()||!W.c.car)return;
- $('bvire').hidden=true;if(P.vire)camI=camAv;const c=C(),d=save.pr.cash-cash0,ap=P.appN||0,vise=Math.max(1,Math.round(P.t/60)),E=W.ents.filter(e=>e.rond),so=E.filter(e=>e.sourd).length;cash0=save.pr.cash;c.net+=d;c.n++;c.tour++;let t=over?'':`<p>À la radio : ${ap} appel${ap>1?'s':''}. ${ap>=vise?'T\'es à l\'écoute, les gars sont contents de travailler avec toi.':'Donne ton km plus souvent, les autres te voyaient pas venir.'}${so?` ${so} truck${so>1?'s':''} écoutai${so>1?'ent':'t'} pas : ceux-là, tu les vois quand y sont rendus sur toi.`:''}</p>`;
+ $('bvire').hidden=$('brec').hidden=$('bpiv').hidden=true;if(P.vire)camI=camAv;const c=C(),d=save.pr.cash-cash0,ap=P.appN||0,vise=Math.max(1,Math.round(P.t/60)),E=W.ents.filter(e=>e.rond),so=E.filter(e=>e.sourd).length;cash0=save.pr.cash;c.net+=d;c.n++;c.tour++;let t=over?'':`${P.virC?`<p>${P.virC===1?'T\'as viré du premier coup, comme un vrai.':`T'as viré en ${P.virC} coups.`}</p>`:''}<p>À la radio : ${ap} appel${ap>1?'s':''}. ${ap>=vise?'T\'es à l\'écoute, les gars sont contents de travailler avec toi.':'Donne ton km plus souvent, les autres te voyaient pas venir.'}${so?` ${so} truck${so>1?'s':''} écoutai${so>1?'ent':'t'} pas : ceux-là, tu les vois quand y sont rendus sur toi.`:''}</p>`;
  if(c.tour>=TOURS){c.sem++;c.tour=0;const x=DEB.find(z=>z[0]===c.sem);t+=`<p class="ga">Semaine ${c.sem} finie : ${c.net<0?'':'+'}${$$(c.net)}.${x?` Débarré : ${x[1].toLowerCase()}. Va voir dans « Mon camion ».`:''}</p>`;c.net=0}else t+=`<p>Reste ${TOURS-c.tour} tour${TOURS-c.tour>1?'s':''} pour finir ta semaine.</p>`;
  keep();box.innerHTML=t;box.hidden=false;if(!over&&!P.susp){const k='g'+((c.n-1)%LIEUX.length);fondu(()=>film(k,1,14,()=>{mode='fin';P.v=0;$('menu').hidden=false;show('fin');size()}))}}
 const again=$('bagain').onclick;$('bagain').onclick=e=>on()?tour():again(e);

@@ -57,7 +57,7 @@ Elle gratte le chemin devant toi. Derrière elle, plus de trous ni de planche à
 
 1. Tu regardes ton camion rouler vide sur le grand chemin.
 2. Au chemin secondaire, tu prends le volant. Là, deux trucks se rencontrent pas.
-3. Dans la cour de la pelle, tu vires ton camion pour avoir le nez du bon bord.
+3. Au bout, une virée en T : fais ta loupe, dépasse le T, recule ton trailer dedans, ressors le nez vers le moulin. Des fois elle est trop courte : à vide, mets ta lift en pivot, le trailer vire plus serré.
 4. Chargé, tu donnes ton km à la radio. Ceux qui t'entendent se parquent. Y en a qui écoutent pas.
 5. Tu regardes ton voyage descendre au moulin, pis tu vois ta paye.
 

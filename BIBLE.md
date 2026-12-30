@@ -4,6 +4,8 @@ Prix relevés le 29 décembre 2026, en dollars canadiens avant taxes. Les prix a
 
 ## Conduis doux, la réguine va durer
 
+- Virée trop courte, à vide : mets de l'air dans ta lift. Elle descend plus bas que les essieux fixes, lève l'arrière, pis ton trailer pivote dessus. Chargé, ça marche pas ben
+- Reculer chargé, ça va jamais ben : vire avant de te faire charger
 - Chargé dans une côte, décolle en Low, pis mets l'auxiliaire sur la low si t'en as une : la clutch force moins pis la driveline mange pas de coup
 - Check ton pyro en montant : passé 1250, slaque ou baisse une vitesse, même si le moteur serait capable de rester en 5
 - Après une grosse côte, laisse-le tourner au ralenti 3 à 5 minutes avant de l'arrêter, le turbo doit refroidir
