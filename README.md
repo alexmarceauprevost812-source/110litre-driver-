@@ -14,6 +14,7 @@ Ouvre `index.html` dans un navigateur. Garde tous les fichiers dans le même dos
 | Espace | Frein. Un petit coup donne 10 PSI, tiens-le pour monter à 90 |
 | X | Jacob : 6, 4, 2 têtes, fermé |
 | 1, 2, 3 | Jacob à 2, 4 ou 6 têtes. 0 le ferme |
+| E et Q | Monte ou baisse une vitesse. Q deux fois vite : deux vitesses d'un coup, il baisse la haute tout seul |
 | Souris sur le bras | Changer de vitesse. Tiens-le ferme jusqu'au fond |
 | F | Haute ou basse |
 
@@ -89,6 +90,20 @@ Une deuxième boîte de gears derrière la transmission, avec un petit bras à c
 Le pont prend 172 000 livres avec les 2 béquilles à terre. Chargé, garde-les à terre le plus possible. Personne va savoir si tu les avais levées en passant, c'est à toi d'y penser. Le poids est vérifié à la balance, à l'arrivée. Trop pesant, le surplus est pas payé, c'est noté à ton dossier et, des fois, y a une amende. Les montants sont des chiffres de jeu, dans l'ordre de grandeur du Code de la sécurité routière du Québec.
 
 Ce qui compte le plus sur le chantier, c'est la sécurité : 30 km/h sur les ponts. À 37, c'est deux semaines off sans paye.
+
+## Le moulin
+
+Au bout du grand chemin, tu rentres dans la cour. Embarque sur la balance, à droite, pis arrête : ton poids s'affiche au tableau. Après, va te placer à côté de la grosse pelle. Elle te vide en trois bouchées.
+
+En carrière, tu choisis : regarder l'animation du grand chemin ou le conduire toi-même, vide jusqu'à la sortie du chemin secondaire, pis chargé jusqu'au moulin.
+
+## La sortie à gauche
+
+Le chemin le plus dur, copié à l'oeil d'un vrai trajet de nuit. Les virages pis les distances sont estimés. Après la pelle pis les buttes de terre, tu sors à gauche dans un petit chemin de terre.
+
+## Les côtes
+
+La carte montre le profil des 500 mètres en avant : orange, ça monte. Rouge, ça monte en masse.
 
 ## Le rond de course
 

@@ -14,7 +14,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 [hidden]{display:none!important}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #film{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(rgba(10,6,5,.62),transparent 22%,transparent 74%,rgba(10,6,5,.7))}
-#film[hidden]{display:none}#film>div{width:100%;max-width:520px}#ftit{font-size:30px;line-height:1.1}#fav{margin:8px 0 0;color:var(--ink);opacity:.6;font-size:16px}#frad{margin:6px 0 0;color:#ffc89a;font-size:19px;min-height:2.4em}#fpas{pointer-events:auto;flex:none;min-height:56px;width:100%;max-width:420px}
+#film[hidden]{display:none}#film>div{width:100%;max-width:520px}#ftit{font-size:30px;line-height:1.1}#fav{margin:8px 0 0;color:var(--ink);opacity:.6;font-size:16px}#frad{margin:6px 0 0;color:#ffc89a;font-size:19px;min-height:2.4em}#film .row{width:100%;max-width:420px;pointer-events:auto}#fpas,#fcon{min-height:56px}#fcon{background:rgba(23,17,15,.7);color:var(--ink)}#fpas{flex:1.2}
 #noir{position:fixed;inset:0;background:#0a0605;opacity:0;pointer-events:none;transition:opacity .35s;z-index:9}#noir.on{opacity:1}
 .trs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 12px}.trs i{font-style:normal;text-align:center;padding:9px 0;border-radius:8px;background:rgba(251,238,226,.08);color:var(--dim)}.trs .f{background:#7fc77a;color:#10210e}.trs .a{background:rgba(251,238,226,.2);color:var(--ink)}
 #cara dl{margin:0 0 10px;display:grid;gap:4px}#cara dl div{display:flex;justify-content:space-between;gap:12px}#cara dd{margin:0;font-weight:700;text-align:right}#cara .go,#cara .alt{flex:none}#cara .row .alt{flex:1}#garage .barre{opacity:.42}#gbar{color:#ffc89a;position:sticky;top:-14px;background:#1b1312;margin:0 0 10px;padding:10px;border-radius:8px}
@@ -61,7 +61,7 @@ h2{margin:0 0 8px;font-size:28px;line-height:1.05}
 .jau{background:#4a3a08;color:var(--ink);border-radius:9px;padding:9px 12px;margin:10px 0}.jau b{color:#ffd84a}.fi .jau{margin:8px 12px 12px;background:#5a4709}.fi h4{margin:10px 12px 4px;color:var(--a);font-size:18px}.etp{margin:0;padding:0 14px 0 34px}#affaire .etp li{margin-bottom:6px}#affaire .ga,#argent .ga{background:#1d4a2a;color:var(--ink);border-radius:8px;padding:9px 12px;margin-top:8px}
 #fin p{margin:0 0 10px;color:var(--dim)}#fin dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}#fin dt{font-size:15px;color:var(--dim)}#fin dd{margin:0;font-size:27px;font-weight:700;line-height:1.1}
 </style>
-<div id="film" hidden><div><b id="ftit"></b><p id="fav"></p><p id="frad" role="status"></p></div><button class="go" id="fpas"></button></div>
+<div id="film" hidden><div><b id="ftit"></b><p id="fav"></p><p id="frad" role="status"></p></div><div class="row"><button class="alt" id="fcon">Je le conduis</button><button class="go" id="fpas"></button></div></div>
 <div id="noir"></div>
 <div id="menu">
  <header><h1>Voyage de bois</h1><p id="sub">110 000 livres, un vrai bras de vitesse, pis des bosses. Tiens-le ferme.</p></header>
@@ -153,6 +153,7 @@ h2{margin:0 0 8px;font-size:28px;line-height:1.05}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="prix.js"></script>
+<script src="moulin.js"></script>
 <script src="jeu.js"></script>
 <script src="garage.js"></script>
 <script src="proprio.js"></script>
