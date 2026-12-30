@@ -583,7 +583,7 @@ function step(dt){
  chk(P.H,V.hit);if(isT)chk(P.Ht,[[4,1.25],[8,1.25],[12,1.25]]);
  // règlements
  if(isT){const kh=Math.abs(v)*3.6,pt=W.ponts.find(([a,b])=>P.s>a-2&&P.s<b+2);
-  if(pt){P.pm=Math.max(P.pm||0,kh);if(P.ptv!==pt[0]){P.ptv=pt[0];if(P.bq<2&&Math.random()<.08){const a=amendeDe(0);P.amende+=a;avis(`Contrôleur au pont : chargé avec les béquilles en l'air, ${espace(a)} $ d'amende`,'poids')}}if(kh>=37&&!P.susp){P.susp=Math.round(kh);avis(`${P.susp} sur le pont ! 2 semaines off, pas de salaire`,'pont')}else if(kh>31.5&&P.pw<=0){say('30 sur le pont, ralentis !',1.3);P.pw=3}}else{const nx=W.ponts.find(([a])=>a>P.s&&a-P.s<150);if(nx&&P.pw<=0){if(P.bq<2){say('Pont en avant : 30 max, pis descends tes béquilles',1.8);P.pw=5}else if(kh>34){say('Pont en avant : 30 max',1.6);P.pw=5}}}P.pw=(P.pw||0)-dt;
+  if(pt){P.pm=Math.max(P.pm||0,kh);if(P.ptv!==pt[0]){P.ptv=pt[0];if(P.bq<2)P.leve=1}if(kh>=37&&!P.susp){P.susp=Math.round(kh);avis(`${P.susp} sur le pont ! 2 semaines off, pas de salaire`,'pont')}else if(kh>31.5&&P.pw<=0){say('30 sur le pont, ralentis !',1.3);P.pw=3}}else{const nx=W.ponts.find(([a])=>a>P.s&&a-P.s<150);if(nx&&P.pw<=0){if(P.bq<2){say('Pont en avant : 30 max, pis descends tes béquilles',1.8);P.pw=5}else if(kh>34){say('Pont en avant : 30 max',1.6);P.pw=5}}}P.pw=(P.pw||0)-dt;
   if(c.main&&kh>71.5){P.spd+=dt;if(P.spd>2.5){P.spd=-14;avis('La loi, c\'est 70 sur la gravelle','vitesse')}}else if(P.spd>0)P.spd=0;else P.spd=Math.min(0,P.spd+dt);
   if(P.gear===0&&kh>18){P.neu+=dt;if(P.neu>3.2){P.neu=-9;avis('Jamais de neutre en roulant ! Remets-le en vitesse','neutre')}}else if(P.neu>0)P.neu=0;else P.neu=Math.min(0,P.neu+dt)}
  // charge
