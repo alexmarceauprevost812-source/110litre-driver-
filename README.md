@@ -59,7 +59,7 @@ Elle gratte le chemin devant toi. Derrière elle, plus de trous ni de planche à
 2. Au chemin secondaire, tu prends le volant. Là, deux trucks se rencontrent pas.
 3. Au bout, une virée en T : fais ta loupe, dépasse le T, recule ton trailer dedans, ressors le nez vers le moulin. Des fois elle est trop courte : à vide, mets ta lift en pivot, le trailer vire plus serré.
 4. Le chargeur arrive en arrière de toi. C'est lui le boss : il fait la première arrime en avant pour ta traction, pis il te dit recule, avance ou prochaine roule. Étire tes miroirs pour voir plus large que le trailer.
-5. Chargé, tu fais 10 km de chemin secondaire. Donne ton km à la radio. Des gars se tassent, d'autres te disent quelle loupe prendre : tu rentres de face, t'attends, tu ressors par l'autre bout. Y en a qui écoutent pas, et des fois ça passe proche du face à face.
+5. Chargé, tu fais 10 km de chemin secondaire. Les gars à l'écoute se parquent d'avance dans une loupe : quand tu les vois, ils sont déjà parqués. Des fois, un gars te demande de prendre la loupe : tu rentres de face, t'attends, tu ressors par l'autre bout. Un gars pas à l'écoute, ça arrive à peu près un tour sur trois. Le face à face, c'est rare.
 6. Tu regardes ton voyage descendre au moulin, pis tu vois ta paye et ta note de recul sur 10.
 
 Les chauffeurs jasent à la radio et te parlent par ton nom (dans « Mon camion »). Réponds avec les boutons, ou N et M au clavier. Ce qu'ils disent du chemin est vrai.

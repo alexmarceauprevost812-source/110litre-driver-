@@ -794,13 +794,17 @@ function step(dt){
    let cib=clamp((8+(e.tune|0)*.8)/(9.8*Math.max(0,mn)+.13),3.3,e.ld?12:14)*(Math.abs(q.p)>.05&&mn<0?.75:1);
    if(e.face)faceAFace(e,gap,v,dt);
    if(c.car&&e.sourd&&!e.face&&!e.vu&&gap<200&&gap>0){e.vu=1;say(c.car?'Lui, y est pas à l\'écoute ! Prends la loupe à droite':'Lui, y est pas à l\'écoute ! Trouve-toi un parking',2.6)}
-   if((c.car?!e.sourd&&P.t-(P.appT??-99)<40:e.poli)&&!e.tp&&!e.dem&&!e.face&&gap>0&&gap<620){
-    // lui peut pas se tasser : c'est à toi de te parquer, au P qui te donne le temps d'arriver avant lui
-    const ici=e.toi&&P.s?W.parcs.filter(a=>a>P.s+55&&a<e.s-60&&(a-P.s)/11<(e.s-a)/6).sort((a,b)=>b-a)[0]:0;if(ici){e.dem=ici;P.pk=ici;cb(`J'peux pas me tasser icitte. Prends la loupe du kilomètre ${kmTxt(ici)}, j'passe`)}else{
-    const m=(P.s+e.s)/2,l=W.parcs.filter(a=>a<e.s-70&&a>P.s+90).sort((a,b)=>Math.abs(a-m)-Math.abs(b-m));if(l.length){e.tp=l[0];cb(`J'vas me parquer au ${kmTxt(e.tp)}, tu peux t'en venir`)}else e.poli=0}}
-   if(e.dem&&gap>0){const r=e.dem-P.s;e.dt=(e.dt||0)-dt;if(!libre)cib=Math.min(cib,r>-10?clamp((e.s-e.dem-70)/Math.max(2,(r+20)/8),2.5,13):13);if(e.dt<=0&&msgT<=0&&r<190&&r>-25&&!libre){e.dt=2.4;say(r>46?`La loupe est à droite dans ${Math.round((r-36)/10)*10} m`:r>6?'Rentre de face dans la loupe, à droite':'Arrête dans la loupe pis attends',1.8)}else if(libre&&Math.abs(v)<.6&&!e.att){e.att=1;P.parque=(P.parque||0)+1;cb('J\'te vois, bouge pas, j\'passe')}}
+   // chemin secondaire : le gars se parque d'avance dans la loupe la plus proche de lui. Quand tu le vois, il est déjà parqué
+   if(c.car&&!e.tp&&!e.dem&&!e.face&&gap>0&&(!e.sourd||gap<270)){
+    const L=W.parcs.filter(a=>a<e.s-15&&a>P.s+(e.sourd?40:100)&&!W.ents.some(o=>o!==e&&!o.done&&o.tp===a)),ici=e.toi&&!e.sourd?W.parcs.filter(a=>a>P.s+120&&a<e.s-160&&(a-P.s)/11<(e.s-a-70)/9).pop():0;
+    if(ici){e.dem=ici;cb(`J'ai pas de loupe icitte. Prends celle du kilomètre ${kmTxt(ici)}, j'passe`)}
+    else if(L.length){e.toi=0;e.tp=L[L.length-1];if(!e.sourd)cb(`J'me parque au ${kmTxt(e.tp)}, tu peux t'en venir`)}else e.toi=0}
+   if(c.car&&e.tp&&!e.sourd&&e.s>e.tp&&gap>335&&e.tp-P.s<360){e.s=e.tp;e.d=-lc(0);e.u=0}
+   if(e.dem&&!libre&&P.s>e.dem+22){e.dem=0;e.toi=0}
+   if(!c.car&&e.poli&&!e.tp&&gap>0&&gap<620){const m=(P.s+e.s)/2,l=W.parcs.filter(a=>a<e.s-70&&a>P.s+90).sort((a,b)=>Math.abs(a-m)-Math.abs(b-m));if(l.length){e.tp=l[0];cb(`J'vas me parquer au ${kmTxt(e.tp)}, tu peux t'en venir`)}else e.poli=0}
+   if(e.dem&&gap>0){const r=e.dem-P.s;e.dt=(e.dt||0)-dt;if(!libre)cib=e.s-e.dem<85?0:Math.min(cib,clamp((e.s-e.dem-80)*.25,0,13));if(e.dt<=0&&msgT<=0&&r<190&&r>-25&&!libre){e.dt=2.4;say(r>46?`La loupe est à droite dans ${Math.round((r-36)/10)*10} m`:r>6?'Rentre de face dans la loupe, à droite':'Arrête dans la loupe pis attends',1.8)}else if(libre&&Math.abs(v)<.6&&!e.att){e.att=1;P.parque=(P.parque||0)+1;cb('J\'te vois, bouge pas, j\'passe')}}
    e.cbT=(e.cbT||0)-dt;if(e.cbT<=0&&gap>60&&!e.tp&&!e.sourd){e.cbT=17;cb(`Vide au ${kmTxt(e.s)}, ${mn>.05?'j\'monte la côte':mn<-.05?'j\'descends la côte':'j\'roule'}. Trouve-toi un parking`)}
-   let dt0=0;if(e.tp){const r=e.s-e.tp;if(r<60)dt0=c.car?-lc(r):-4.7;if(c.car&&r<55)cib=Math.min(cib,6.5);if(gap>-16&&r<45)cib=Math.min(cib,Math.max(0,r*.28))}
+   let dt0=0;if(e.tp){const r=e.s-e.tp;if(r<60)dt0=c.car?-lc(r):-4.7;if(c.car)cib=gap>340?18:r<55?Math.min(cib,6.5):cib;if(gap>-16&&r<45)cib=Math.min(cib,Math.max(0,r*.28))}
    else if(gap>0&&gap<95){if(libre)dt0=-2;else{cib=Math.min(cib,Math.max(0,e.face?(gap-19)*.42:(gap-32)*.3));if(gap<62&&(!e.face||e.fd)&&Math.abs(v)<1.2){e.bl=(e.bl||0)+dt;if(e.bl>2.5){e.done=1;e.g.visible=false;if(e.face){P.t+=30;say('Y a reculé au parking. Respire un coup, pis repars',3)}else{P.t+=180;P.recule=(P.recule||0)+1;say('Pas de place pour rencontrer ! Il a reculé au parking : 3 minutes de perdues',3.4)}continue}}else if(msgT<=0)say('Arrête ! Y a pas de place pour rencontrer ici',1.5)}}else if(gap<=0&&gap>-24)dt0=-2;
    e.u+=clamp(cib-e.u,-dt*2.6,dt*.8);e.s-=e.u*dt;e.d+=clamp(dt0-e.d,-dt*2.2,dt*2.2);
    if(Math.abs(v)<.3&&gap>0&&gap<700)P.att=(P.att||0)+dt;if(gap<-70){e.done=1;e.g.visible=false;continue}if(!e.met&&gap<-16){e.met=1;P.meets++;say((P.att||0)<12?'Rencontré juste à taille ! C\'est de même qu\'on gagne le bon tour':`Rencontré. T'as attendu ${Math.round(P.att)} secondes`,2.4);P.att=0}}

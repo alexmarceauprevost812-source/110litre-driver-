@@ -49,9 +49,10 @@ $('garage').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 /* ---------- Le tour ---------- */
 /* Le plan du tour se décide avant de partir : comme ça, ce que tu entends à la radio est vrai rendu là */
 let PL=null;
-const plan=()=>{const n=C().n,i=n<1?0:[1,0,2,1,2][n%5],so=[0,1,2,3].map(()=>Math.random()<.3?1:0);if(!so.includes(1))so[Math.random()*4|0]=1;if(!so.includes(0))so[0]=0;const toi=so.map((x,j)=>x?0:Math.random()<.6?1:0);if(!toi.includes(1))toi[so.indexOf(0)]=1;
- // un tour sur cinq à peu près, jamais au premier
- const face=n>0&&Math.random()<.2?so.lastIndexOf(1):-1;return PL={toi,face,n,i,sd:n%2?-1:1,so,bois:BOIS[Math.random()*BOIS.length|0]}};
+const plan=()=>{const n=C().n,i=n<1?0:[1,0,2,1,2][n%5],so=[0,0,0,0];
+ // un gars pas à l'écoute à peu près un tour sur trois, un gros coup de frein à peu près un sur quinze
+ const c=C(),sourd=n>0&&Math.random()<.35,k=1+Math.random()*3|0;if(sourd)so[k]=1;const toi=[0,0,0,0];if(Math.random()<.6){const j=1+Math.random()*2|0;if(!so[j])toi[j]=1}
+  const face=sourd&&n>3&&n-(c.dface??-9)>8&&Math.random()<.35?k:-1;if(face>0)c.dface=n;return PL={toi,face,n,i,sd:n%2?-1:1,so,bois:BOIS[Math.random()*BOIS.length|0]}};
 const cote=s=>s>0?'gauche':'droite',VT=['une belle virée, t\'as de la place','une p\'tite virée, fais ta loupe comme du monde','une virée de la marde, ben trop courte. Mets ta lift en pivot'];
 const resume=()=>`T à ta ${cote(PL.sd)}, moi à ta ${cote(-PL.sd)}. ${['Belle virée','P\'tite virée','Virée trop courte, lift en pivot'][PL.i]}`;
 const fondu=f=>{$('noir').classList.add('on');setTimeout(()=>{f();setTimeout(()=>$('noir').classList.remove('on'),120)},380)};
@@ -63,7 +64,7 @@ function film(k,ld,dur,apres){build(k);reset();if(!ld)vide();mode='film';$('menu
 // [moment, qui, quoi] : 0 toi, 1 un camion, 2 le chargeur
 const L1=[[1,0,()=>`Vide au ${kmTxt(P.s)}, j'm'en va charger`],[4,2,()=>`10-4. Chus au bout du ${LIEUX[lieu()][1].split(',')[0].toLowerCase()}. À matin, c'est de l${/^[aeiouéè]/.test(PL.bois)?'\'':'e '}${PL.bois==='bouleau'||PL.bois==='sapin'||PL.bois==='tremble'||PL.bois==='pin gris'?PL.bois:PL.bois}`.replace('de le ','du ')],
  [10,1,()=>`Chargé au ${kmTxt(P.s+170)}, j'en r'viens. C'est ${VT[PL.i]}`],[17,2,()=>`Le T est à ta ${cote(PL.sd)}, pis moi chus à ta ${cote(-PL.sd)}. Vire en premier, j'te charge après`],
- [23.5,1,()=>{const n=PL.so.filter(x=>x).length;return`Fais attention en r'venant chargé, y en a ${['','un qui écoute','deux qui écoutent','trois qui écoutent'][n]} pas la radio. Parque-toi quand on te le dit`}],[29,0,()=>'10-4 les gars, merci']],
+ [23.5,1,()=>{const n=PL.so.filter(x=>x).length;return n?`Fais attention en r'venant chargé, y en a ${['','un qui écoute','deux qui écoutent','trois qui écoutent'][n]} pas la radio. Parque-toi quand on te le dit`:'Tout le monde est à l\'écoute à matin. Les gars vont être parqués, tu vas avoir le chemin'}],[29,0,()=>'10-4 les gars, merci']],
  L2=[[1,0,()=>`Chargé au ${kmTxt(P.s)}, j'descends au moulin`],[6,1,()=>`10-4, vide au ${kmTxt(P.s+170)}. Belle rencontre`],[11.5,1,()=>`Salut ${RADIO.moi()}, as-tu fini ta journée ?`],[16,0,()=>C().tour?'Pas encore, j\'ai un autre tour à faire':'Ouais, ma semaine est faite !']];
 const QUI=['Toi','Radio','Chargeur'];
 function filmTick(dt){if(!F)return;F.t+=dt;const pont=W.ponts.some(([a,b])=>F.s>a-35&&F.s<b+16);F.v+=clamp((pont?8:F.ld?15:17)-F.v,-dt*3.5,dt*1.2);F.s+=F.v*dt;
@@ -122,7 +123,7 @@ function viree(dt){if(P.vire>1)return;P.vt=(P.vt||0)+dt;const t=W.te,h=at(W,P.s,
 function tick(dt){if(!W.c.car||mode!=='play')return;
  if(P.vire){viree(dt);return}
  if(P.arr){arrime(dt);return}
- if(!P.ch&&P.run){P.rapT=(P.rapT||0)+dt;if(P.t-(P.appT??-99)>40&&P.rapT>22&&msgT<=0&&W.ents.some(e=>e.rond&&!e.done&&e.s>P.s)){P.rapT=0;say('Donne ton km à la radio, qu\'ils se parquent',2.2)}}}
+ if(!P.ch&&P.run){P.rapT=(P.rapT||0)+dt;if(P.t-(P.appT??-99)>55&&P.rapT>35&&msgT<=0&&W.ents.some(e=>e.rond&&!e.done&&e.s>P.s)){P.rapT=0;say('Donne ton km à la radio, que les gars sachent t\'es où',2.2)}}}
 $('bvire').onclick=()=>{if(P&&P.vire===1){P.vire=2;P.v=0;inp.gaz=0;P.aide=1;place2()}};
 /* Fin du tour : l'animation jusqu'au moulin, pis les comptes */
 function fin(over){const box=$('carfin');box.hidden=true;$('bmenu').textContent=on()?'Ma carrière':'Autre chemin';$('bagain').textContent=on()?'Prochain tour':'Recommence';if(!on()||!W.c.car)return;
@@ -131,4 +132,4 @@ function fin(over){const box=$('carfin');box.hidden=true;$('bmenu').textContent=
  keep();box.innerHTML=t;box.hidden=false;if(!over&&!P.susp){const k='g'+((c.n-1)%LIEUX.length);fondu(()=>film(k,1,20,()=>{mode='fin';P.v=0;$('menu').hidden=false;show('fin');size()}))}}
 const again=$('bagain').onclick;$('bagain').onclick=e=>on()?tour():again(e);
 if(on())show('pick');dessine();
-return{resume,VX,boss,recule,on,ouvre,dessine,tick,fin,filmTick,filmCam,barre,tour,suite,conduire,neuve,echange,get F(){return F},DEB}})();
+return{plan,get PL(){return PL},resume,VX,boss,recule,on,ouvre,dessine,tick,fin,filmTick,filmCam,barre,tour,suite,conduire,neuve,echange,get F(){return F},DEB}})();
