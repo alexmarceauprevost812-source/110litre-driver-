@@ -65,7 +65,7 @@ Elle gratte le chemin devant toi. Derrière elle, plus de trous ni de planche à
 
 ## L'auxiliaire
 
-Une deuxième boîte de gears derrière la transmission, avec un petit bras à côté du siège. Tu l'installes dans « Mon camion ». Low est plus fort et moins vite pour les côtes, High court plus sur le grand chemin. Lâche le fuel pour la changer. Les rapports du jeu sont des estimations.
+Une deuxième boîte de gears derrière la transmission, avec un petit bras à côté du siège. Tu l'installes dans « Mon camion ». Low sert à décoller chargé dans les côtes : plus fort et moins vite, High court plus sur le grand chemin. Lâche le fuel pour la changer. Les rapports du jeu sont des estimations.
 
 ## La loi des ponts
 

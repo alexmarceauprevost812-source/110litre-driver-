@@ -635,7 +635,7 @@ function axB(){const on=!!(V===CAMION&&save.aux&&P);$('aux').hidden=!on;if(on)$(
 function aux(n){if(!P||P.over||P.ch||mode!=='play'||V!==CAMION||!save.aux||n<0||n>2||n===P.ax)return;const m=Math.abs(P.v)>1;
  if(m&&P.gear&&inp.gaz&&!inp.clu){dent('Lâche le fuel avant de changer ton auxiliaire ! Une guille de pétée');return}
  if(P.gear>0&&P.v/(topOf(P.gear)/axf()*AXF[n])>1.12){say(`Trop vite pour la ${AXN[n]}, ça rentre pas. Ralentis`,1.8);snd.grind();return}
- P.ax=n;P.sh=Math.max(P.sh,.55);snd.clunk();snd.air();axB();say(['Low : tranquille, mais fort','Medium','High : pour courir sur le grand chemin'][n],1.4)}
+ P.ax=n;P.sh=Math.max(P.sh,.55);snd.clunk();snd.air();axB();say(['Low : c\'est elle qui décolle dans les côtes','Medium','High : pour courir sur le grand chemin'][n],1.4)}
 function shift(dir){
  if(!P||P.over||P.ch||mode!=='play')return;const g=P.gear,L=V.low&&!P.hi;let n=L&&(g===0&&dir>0||g===1&&dir<0)?.5:g===.5?dir>0?1:0:g+dir;if(n<-1||n>V.tops.length)return;
  const sp=V.split;
@@ -685,11 +685,11 @@ function step(dt){
  if(P.mort){P.stall=.2;P.gear=0;if(Math.abs(P.v)<.25){P.v=0;P.hold=true;if($('bfil').hidden){$('bfil').hidden=false;$('bfil').textContent=FIL[P.fait];say('Arrêté. Débarque, trouve le bout du fil',3)}}}
  let a=-9.8*Math.sin(P.pitch),g=P.gear;P.sh-=dt;P.stall-=dt;let rt;leverStep(dt);g=P.gear;P.clu=inp.clu;const dec=!!inp.clu;
  const dir=g<0?-1:1;
- if(isT){const mal=gz&&g>=1&&!dec&&Math.abs(P.v)<.75&&P.logs>LOGS*.4&&P.pitch>.05&&P.stall<=0;P.brl=mal?1:0;if(mal){P.brT=(P.brT||0)+dt;if(P.brT>.8&&!P.brD){P.brD=1;P.cc=(P.cc||0)+1;say('Ta clutch force ! Chargé dans une côte, décolle en Low',3)}}else if(Math.abs(P.v)>2)P.brD=0}
+ if(isT){const mal=gz&&g>=1&&!dec&&Math.abs(P.v)<.75&&P.logs>LOGS*.4&&P.pitch>.05&&P.stall<=0&&!(save.aux&&P.ax===0);P.brl=mal?1:0;if(mal){P.brT=(P.brT||0)+dt;if(P.brT>.8&&!P.brD){P.brD=1;P.cc=(P.cc||0)+1;say(save.aux?'Ta clutch force ! Mets ton auxiliaire sur la low pour décoller':'Ta clutch force ! Chargé dans une côte, décolle en Low',3)}}else if(Math.abs(P.v)>2)P.brD=0}
  if(dec||g===0||P.sh>0||P.stall>0){rt=P.stall>0?0:Math.max(.29,g&&P.sh>0?clamp(P.v*dir/topOf(g),.29,1.05):.29+gz*.55)}
  else{const top=topOf(g),w=P.v*dir/top;rt=clamp(w,.29+gz*.12*(w<.4),1.12);
   const K=mt();let tq=isT?(w<K.b?.85:w<K.p?mix(.34,K.q,Math.pow((w-K.b)/(K.p-K.b),1.25)):mix(K.q,.84,(w-K.p)/(1-K.p))):w<.3?.85:w<.6?mix(.85,1,(w-.3)/.3):mix(1,.86,(w-.6)/.4);if(isT)tq*=TUNE[save.tune|0]*(P.chd||1);if(w>1)tq*=clamp(1-(w-1)*28,0,1);if(g>V.split&&w<(isT?K.m:.42))tq*=.45;else if(g>2&&w<.3)tq*=.6;
-  const kp=(P.pfo||1)/P.m*V.k*(isT?1+.55*(1-P.logs/LOGS):1)/top,f=Math.min(V.cap,kp);P.rp=(P.rp||0)+(gz-(P.rp||0))*Math.min(1,dt*K.r);a+=dir*gz*(isT?.6+.4*P.rp:1)*Math.min(V.cap*(g===.5?1.35:1)/P.m*(P.pfo?.88:1),kp*tq)*(P.brl?.72:1);
+  const kp=(P.pfo||1)/P.m*V.k*(isT?1+.55*(1-P.logs/LOGS):1)/top,f=Math.min(V.cap,kp);P.rp=(P.rp||0)+(gz-(P.rp||0))*Math.min(1,dt*K.r);a+=dir*gz*(isT?.6+.4*P.rp:1)*Math.min(V.cap*(g===.5?1.35:1)*(isT&&save.aux&&P.ax===0?1.25:1)/P.m*(P.pfo?.88:1),kp*tq)*(P.brl?.72:1);
   if(!gz&&w>.3)a-=dir*V.eb*f*w;if(w>1)a-=dir*(w-1)*9;if(w<.28&&!fr&&!P.hold)a+=dir*.55*(.28-w)/.28;
   if(isT&&g>V.split&&w<.17&&!P.hold){P.stall=1.3;P.gear=save.easy?1:0;knob();if(P.hi)range();say("T'as étouffé ! Clutch, première, pis repars",2);snd.thud()}
   else if(!isT&&g>2&&w<.1&&!P.hold){P.stall=.9;P.gear=save.easy?1:0;knob();say("T'as étouffé ! Clutch, première, pis repars",2)}
