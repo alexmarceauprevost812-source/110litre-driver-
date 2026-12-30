@@ -720,18 +720,20 @@ function step(dt){
   if(c.main&&kh>71.5){P.spd+=dt;if(P.spd>2.5){P.spd=-14;avis('La loi, c\'est 70 sur la gravelle','vitesse')}}else if(P.spd>0)P.spd=0;else P.spd=Math.min(0,P.spd+dt);
   if(P.gear===0&&kh>18){P.neu+=dt;if(P.neu>3.2){P.neu=-9;avis('Jamais de neutre en roulant ! Remets-le en vitesse','neutre')}}else if(P.neu>0)P.neu=0;else P.neu=Math.min(0,P.neu+dt)}
  // charge
- // bord mou : pas compacté, les roues calent du côté où elles embarquent
- const sf=Hf-(c.main?1.15:.75),hq=q?q.h:P.H,dT=isT?P.d-Math.sin(wrap(P.Ht-hq))*9:P.d,tr=isT?1.2:.85;
- const soft=e=>e<=0?0:Math.min(isT?.42:.12,.07+e*.17);
+ // bord mou au printemps, l'été et l'automne : pas compacté, les roues calent du côté où elles embarquent. L'hiver, c'est gelé dur : juste le fossé fait verser
+ const sf=Hf-(isT?c.main?.75:.45:.75),hq=q?q.h:P.H,dT=isT?P.d-Math.sin(wrap(P.Ht-hq))*9:P.d,tr=isT?1.2:.85;
+ const soft=e=>(e-=c.snow?2.2:0)<=0?0:Math.min(isT?.42:.12,.07+e*.17);
  const gR=Math.max(soft(P.d+tr-sf)*.7,soft(dT+tr-sf)),gL=Math.max(soft(-P.d+tr-sf)*.7,soft(-dT+tr-sf)),sk=(s,g)=>s+clamp(g-s,-dt*.3,dt*(.05+.6/(5+Math.abs(v))));
  P.kR=sk(P.kR,gR);P.kL=sk(P.kL,gL);const kx=P.kR-P.kL;P.kv=Math.max(P.kR,P.kL);
  if(Math.abs(v)>1)P.H+=kx*(isT?.13:.2)*Math.min(1,Math.abs(v)/6)*dt;
  if(isT&&P.kv>.07&&P.hint2<=0&&!P.over){say(P.kR>P.kL?'Bord mou à droite ! Ramène-le doucement':'Bord mou à gauche ! Ramène-le doucement',1.5);P.hint2=3.5}P.hint2=(P.hint2||0)-dt;
- // équilibre : voyage haut, le centre de gravité monte avec le bois
- if(isT){const cg=.45+.55*P.logs/LOGS,lim=.13,tgt=P.ay*.044*cg*P.m*(1+.05*(2-P.bq))-kx/2.4-(P.crn||0)*.02-(P.wind||0)*.022+(P.pch||0),f=P.tilt;let ac=22*(tgt-f)-5.2*P.tv;if(Math.abs(f)>lim)ac+=Math.sign(f)*(Math.abs(f)-lim)*46;P.tv+=ac*dt;P.tilt+=P.tv*dt;const af=Math.abs(P.tilt);
+ // équilibre : sur le dur, c'est solide et raide, ça verse pas. C'est le bord qui renfonce qui fait virer un voyage
+ if(isT){const cg=.45+.55*P.logs/LOGS,lim=.13,mo=clamp((P.kv-.07)/.13,0,1),pen=P.ay*.044*cg*P.m*(1+.05*(2-P.bq)),dur=.125*Math.tanh(pen/.125),tgt=mix(dur,pen,mo)-kx/2.4-((P.crn||0)*.02+(P.wind||0)*.022)+(P.pch||0),f=P.tilt;let ac=22*(tgt-f)-5.2*P.tv;if(Math.abs(f)>lim)ac+=Math.sign(f)*(Math.abs(f)-lim)*46*mo;
+  if(mo<.1&&Math.abs(P.ay)>3.5&&P.logs){P.lose+=dt*1.5;if(P.lose>1){P.lose=0;loseLogs(1,-Math.sign(P.ay));say('Tu braques trop raide, tu perds du bois',1.6)}}
+  P.tv+=ac*dt;P.tilt+=P.tv*dt;const af=Math.abs(P.tilt);
   if(af>.1&&P.hint3<=0){say(P.kv>.07?'Il cale, ça penche !':'Ça penche ! Lâche le gaz, redresse',1.2);P.hint3=2.2}P.hint3=(P.hint3||0)-dt;
   if(af>.15&&P.logs){P.lose+=dt*5;if(P.lose>1){P.lose=0;loseLogs(1,-Math.sign(P.tilt))}}
-  if(af>.36){P.over=.01;inp.gaz=0;say('Il vire sur le côté !',3);snd.grind()}}
+  if(af>.36&&mo>0){P.over=.01;inp.gaz=0;say('Il vire sur le côté !',3);snd.grind()}}
  for(const h of W.holes)if(!h.hit&&h.m.visible&&Math.abs(h.s-P.s)<2+Math.abs(v)*dt&&P.s>h.s-2){if(Math.abs(P.d-h.d)<Math.min(V.half,1.35)+.35){h.hit=1;const lt=isT?11:13;P.bump=Math.min(1,Math.abs(v)/16);shake=Math.max(shake,P.bump*.45);snd.thud(.5);if(Math.abs(v)>lt){say('Ouch, le trou !');if(isT)loseLogs(1+((v-lt)/2.5|0));else P.hits++}}}
  {const av=Math.abs(v),nv=W.niv&&P.s>W.niv[0]&&P.s<W.niv[1],ws=!nv&&W.wash.some(([a,b])=>P.s>a&&P.s<b),rg=nv?.015:c.sky===1?.34:c.main?.07:.16;let t=rg*Math.min(1,av/7);if(ws)t=Math.max(t,Math.min(1,av/9));if(Math.abs(P.d)>Hf-.5)t=Math.max(t,.5*Math.min(1,av/5));t=Math.min(1,t+P.bump*.8)*(1-P.flo*.9);P.vib+=(t-P.vib)*Math.min(1,dt*9);
   const A=c.sky===1?.05:c.main?.01:.025,S=P.s;P.hv=A*(Math.sin(S*.83)+.7*Math.sin(S*1.61+P.d)+.5*Math.sin(S*2.7+2));P.rl=A*.28*(Math.sin(S*.71+1)+.8*Math.sin(S*1.9+P.d*2));if(isT&&c.sky===1&&av>5.5)P.tv+=(Math.random()-.5)*av*.035*dt*8;

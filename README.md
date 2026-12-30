@@ -38,6 +38,10 @@ En montant, checke ton pyro. Passé 1250 °F, slaque ou baisse une vitesse, mêm
 
 Le chaud et le froid font slaquer les nuts. Aux panneaux « Arrêt, tire, roues » (le carré jaune sur le GPS), arrête-toi, fais le tour, resserre, check ton bois. Si tu passes tout droit, t'as un avis. Si ça wobble, arrête : tu peux faire un flat ou perdre un set de roues.
 
+## Verser
+
+Au centre du chemin, le camion est solide : il penche et balance, mais il verse pas. Au printemps, l'été et l'automne, le bord renfonce et peut faire virer ton voyage. L'hiver, le bord est gelé dur, c'est le fossé qui est dangereux.
+
 ## La niveleuse
 
 Elle gratte le chemin devant toi. Derrière elle, plus de trous ni de planche à laver. Appelle-la au CB avant de passer, elle se tasse.
