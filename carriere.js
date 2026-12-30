@@ -64,8 +64,9 @@ function filmCam(){const k=Math.floor(F.t/4.5)%5,u=F.t-Math.floor(F.t/4.5)*4.5,H
 /* Au chemin secondaire : tu rentres vide, tu vires dans la cour, le nez du bon bord */
 let camAv=0;
 function conduire(){const c=C(),i=c.n<1?0:[1,0,2,1,2][c.n%5],sd=c.n%2?-1:1;CH['c'+lieu()].te=Object.assign({sd,i},VIR[i]);build('c'+lieu());reset();vide();mode='play';PROP.debut();const s=235,q=at(W,s,0);Object.assign(P,{s,d:0,x:q.x,z:q.z,y:q.y+.05,H:q.h+PI,Ht:q.h+PI,pitch:-q.p,yt:undefined,vire:1,m:1,fil:0,pal:0,coups:0,et:0});inp.jk=0;window.jacB&&jacB();
+ {const S=-W.te.sd,p=at(W,TS0+36,S*7.6);W.scene.add(pelle);pelle.position.set(p.x,groundH(W,p.x,p.z)+.05,p.z);pelle.rotation.set(0,-p.h+(S>0?PI/2:-PI/2),0);pelle.poser(PI*.75,9,6,false);W.cha=TS0+36}
  const E=W.ents.filter(e=>e.rond);E.forEach(e=>e.sourd=Math.random()<.3);if(E.length&&!E.some(e=>e.sourd))E[Math.random()*E.length|0].sourd=1;else if(E.every(e=>e.sourd))E[0].sourd=0;
- $('bpiv').textContent='Lift en pivot';$('bpiv').setAttribute('aria-pressed',false);camAv=camI;camI=3;$('menu').hidden=true;$('hud').hidden=false;$('bvire').hidden=$('brec').hidden=$('bpiv').hidden=false;cSnap=true;hudStatic();size();boss('T\'es le prochain. Va virer au bout, pis viens te placer. Roule pas trop vite, regarde comment la virée est faite',5)}
+ $('bpiv').textContent='Lift en pivot';$('bpiv').setAttribute('aria-pressed',false);camAv=camI;camI=3;$('menu').hidden=true;$('hud').hidden=false;$('bvire').hidden=$('brec').hidden=$('bpiv').hidden=false;cSnap=true;hudStatic();size();boss('T\'es le prochain ! Va virer au bout, pis viens te placer',5)}
 function place2(){const s=clamp(P.s,TS0+14,112),co=P.aide?0:Math.max(1,P.coups),h=P.hits,bo=P.bois||0;camI=camAv;fondu(()=>{const q=at(W,s,0);reset();mode='play';Object.assign(P,{s,d:0,x:q.x,z:q.z,y:q.y+.05,H:q.h,Ht:q.h,pitch:q.p,yt:undefined,hits:h,appN:0,virC:co,virH:h,virB:bo});$('bvire').hidden=$('brec').hidden=$('bpiv').hidden=true;chargeStart();vue();cSnap=true;size()})}
 /* Où est le derrière du trailer */
 const cul=()=>near(W,P.x-Math.sin(P.Ht)*12.5,P.z+Math.cos(P.Ht)*12.5,46);
@@ -91,7 +92,8 @@ function viree(dt){if(P.vire>1)return;P.vt=(P.vt||0)+dt;const t=W.te,h=at(W,P.s,
  $('brec').textContent=P.gear<0?'Avance':'Reculons';if(P.gear<0&&P.v<-.3){if(!P.rec){P.rec=1;P.coups++}}else if(P.gear>0&&P.v>.3)P.rec=0;
  // le trailer dans le bois, ça force
  if(k&&de>1.2&&Math.abs(k.d)>W.c.half+1.6){P.v*=Math.exp(-dt*1.6);P.bois=(P.bois||0)+dt;if(msgT<=0&&v>.3)say(P.gear<0?'Ton trailer est dans le bois ! Avance pis reprends-toi':'Ton trailer coupe trop, prends plus large',1.8)}
- if(!P.et&&P.s<t.s+95){P.et=1;say(t.n,3.4);P.h4=4}
+ if(!P.vu&&P.s<t.s+128){P.vu=1;boss(`Chus icitte, à ta ${t.sd>0?'droite':'gauche'}. Va virer dans le T, pis reviens me voir`,4)}
+ if(!P.et&&P.s<t.s+72){P.et=1;say(t.n,3.4);P.h4=4}
  if(P.et<3&&de<0&&pr>t.len-7){P.et=3;P.h4=0}if(P.pv&&P.v>4.2){P.pv=0;$('bpiv').textContent='Lift en pivot';$('bpiv').setAttribute('aria-pressed',false);say('Trop vite avec la lift en pivot, tes essieux sont redescendus',2.2)}
  if(a<.4&&j<.45&&v<.5&&P.s>t.s-6&&P.s<t.s+80&&Math.abs(P.d)<W.c.half+1.5){P.vire=2;P.v=0;P.hold=true;inp.gaz=0;say(P.coups<=1?'Viré du premier coup ! La pelle s\'en vient':`Viré en ${P.coups} coups. La pelle s'en vient`,2.6);place2();return}
  P.h4=(P.h4||0)-dt;if(P.h4>0||msgT>0||P.s>t.s+60)return;P.h4=7;
