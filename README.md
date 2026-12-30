@@ -99,7 +99,7 @@ En carrière, tu choisis : regarder l'animation du grand chemin ou le conduire t
 
 ## Dans l'clos
 
-T'as pris le fossé, ou ben t'es viré sur le côté ? Pèse sur « Chus dans l'clos ! » ou sur R. La chargeuse s'en vient, elle te vide, elle te sort de là, pis elle te recharge. Ça te coûte une minute. En carrière, le dépannage sort de ta caisse, pis virer sur le côté brise du stock.
+T'as pris le fossé, ou ben t'es viré sur le côté ? Pèse sur « Chus dans l'clos ! » ou sur R. La chargeuse s'en vient, elle te vide, elle te sort de là, pis elle te recharge. Chargé, la niveleuse est pas capable de te sortir. Si t'es vide, elle te tire avec une chaîne. Ça te coûte une minute. En carrière, le dépannage sort de ta caisse, pis virer sur le côté brise du stock.
 
 ## La sortie à gauche
 
