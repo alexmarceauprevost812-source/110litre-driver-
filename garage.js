@@ -29,6 +29,7 @@ return{
  huile:(a,b,c)=>F('M8 24H40L56 18L58 22L46 32V50H12Q8 50 8 46Z',a)+L('M16 24Q16 12 26 12T34 24',b,3)+F('M56 32Q61 40 56 42Q51 40 56 32Z','#c98a1e'),
  graisse:(a,b,c)=>R(8,30,34,12,a,6)+L('M42 36H54V24',c,4)+L('M20 42L30 54H44',b,4)+C(54,20,4,'#c98a1e'),
  htrans:(a,b,c)=>dents(26,36,15,10,a)+C(26,36,6,c)+F('M50 8Q60 24 50 28Q40 24 50 8Z','#c98a1e'),hdiff:(a,b,c)=>R(2,34,60,8,b)+C(32,38,15,a)+C(32,38,6,c)+F('M32 2Q39 13 32 17Q25 13 32 2Z','#c98a1e'),
+ rock:(a,b,c)=>R(6,29,52,7,c,3)+[12,25,38,51].map((x,i)=>`<path d="M${x-3} 14L${x+4} 16L${x+3} 50L${x-4} 48Z" fill="${i===2?'#ff5a4a':a}" transform="rotate(${i===2?14:-5} ${x} 32)"/>`+C(x,32,4,b)).join('')+R(20,54,26,4,b),
  valves:(a,b,c)=>[20,44].map(x=>R(x-2,8,4,36,b)+F(`M${x-10} 54Q${x} 40 ${x+10} 54Z`,a)+[16,21,26].map(y=>L(`M${x-7} ${y}L${x+7} ${y+3}`,c,2.5)).join('')).join(''),
  verif:(a,b,c)=>R(12,10,40,46,b,4)+R(24,6,16,9,c)+L('M20 32L28 41L44 22',a,6)}})();
 const dessin=(k,sys,t=64)=>{const[,a,f]=SYS[sys];return`<svg class="ds" viewBox="0 0 64 64" width="${t}" height="${t}" aria-hidden="true"><rect width="64" height="64" rx="11" fill="${f}"/><g transform="translate(6.4 6.4) scale(.8)">${DESS[k](a,'#d8d5cf','#26211f')}</g></svg>`};

@@ -30,6 +30,11 @@ const PIECES=[
   et:['Ferme le diesel, laisse tomber la pression, débranche les batteries','Débarque le cover, les lignes pis les clamps','Regarde les bouts : noir ou mouillé, y en a un qui pissait','Mets les neufs avec des seals neufs, bien à fond','Purge le diesel, rentre les codes dans l\'ordinateur, écoute le ralenti'],
   n:'Injecteurs (les 6)',g:'mot',vie:420000,p:[3441,10260],h:7,eff:'force',
   signe:'Le ralenti tousse, ça boit plus de diesel',cause:'Eau ou saleté dans le diesel, filtres pas changés',suite:'Un piston percé.',src:['DTIS Fuel System','https://dtisfuelsystem.com/product/4327147-set/']},
+ {k:'rock',
+  avec:['inj'],petit:['Gasket du cover de valves','Pushrods et rouleaux à regarder','Réglage des valves'],coup:{moteur:12,inj:10},
+  et:['Moteur frette, débranche les batteries, débarque le cover de valves','Dévisse les shafts de rockers égal, un ti peu chaque','Ramasse tous les morceaux, compte-les, regarde la came pis les rouleaux','Pose les rockers neufs, huile partout, serre égal','Règle toutes les valves pis le Jacob, vire-le à la main avant de le partir'],
+  n:'Rockers (le jeu complet)',g:'mot',vie:1500000,p:[2861,4087],h:6,eff:'force',
+  signe:'Ça claque dans le haut du moteur',cause:'Le Cat à 2300 tours sur le Jacob. Valves jamais réglées',suite:'Un morceau tombe dans le moteur, pis le piston mange la valve.',src:['ATL Diesel, prix pour le Cat','https://atldiesel.com/products/2216991-caterpillar-c15-acert-complete-rocker-assembly-remanufactured-r-c15arckasm-nxs']},
  {k:'eau',
   avec:[],petit:['Courroie et tensionneur','Thermostat','Hoses et antigel'],coup:{moteur:10},
   et:['Laisse refroidir, ouvre jamais un rad chaud, vide l\'antigel','Débarque la courroie pis les boulons de la pompe','Regarde le trou en dessous : s\'il coulait, le seal est fini','Gratte la surface, pose la neuve avec son seal','Remplis, purge l\'air, fais-le chauffer pis check les fuites'],
@@ -143,6 +148,6 @@ const ENTRETIEN=[
  {k:'valves',et:['Moteur frette, débranche les batteries','Débarque le cover de valves','Regarde les cames pis les rouleaux','Règle chaque cylindre au point avec la feeler gauge','Cover, gasket neuf, écoute-le'],n:'Réglage des valves',km:800000,h:10000,p:0,hr:3,use:['moteur','inj'],d:'Main-d\'oeuvre seulement.',src:['Cummins X15','https://mart.cummins.com/imagelibrary/data/assetfiles/0064269.pdf']},
  {k:'verif',n:'Vérification mécanique SAAQ',sem:26,p:250,hr:0,use:[],d:'Camion lourd, 210 à 250 $ chez un mandataire. Aux 6 mois dans le jeu.',src:['Certi-Centre','http://www.certicentre.com/inspections-mecaniques.aspx']}];
 // Conduite douce : ce qui sauve la réguine
-const DOUX=['Jacob toujours ouvert, joue avec 2, 4 ou 6 têtes pour ajuster ta descente','Pas de on-off sur le fuel à 6 têtes : la driveline mange les contre-coups','Petite vitesse, 10 PSI sur la pédale : ça use un peu, ça chauffe pas','Dans la planche à laver pis les têtes de roche, baisse tes têtes et mets un peu de frein','70 à 90 PSI, c\'est pour les urgences'];
+const DOUX=['Avec un Cat, jamais 2300 tours sur le Jacob : les rockers sautent. Baisse tes tours avant. Le Cummins, lui, est correct à 2300','Jacob toujours ouvert, joue avec 2, 4 ou 6 têtes pour ajuster ta descente','Pas de on-off sur le fuel à 6 têtes : la driveline mange les contre-coups','Petite vitesse, 10 PSI sur la pédale : ça use un peu, ça chauffe pas','Dans la planche à laver pis les têtes de roche, baisse tes têtes et mets un peu de frein','70 à 90 PSI, c\'est pour les urgences'];
 const FILPRIX=11; // union 4/0, 7,99 $ US chez FinditParts
 const ACOTER=['Radiateur','Filtre à air','Antigel','Huile de transmission et de différentiel','Amortisseurs et coussins d\'air','Slack adjusters','Bearings et seals de roues','Jantes et rechapage','Chaînes à neige','Phares et pare-brise','Poteaux et chaînes de trailer','Réparation de carrosserie après un renversement'];

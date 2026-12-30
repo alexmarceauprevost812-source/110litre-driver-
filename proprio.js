@@ -50,7 +50,7 @@ const fermeG=()=>{keep();$('baffok').hidden=false;dessine();bouton();$('affaire'
 function debut(){T=null;if(!on()||V!==CAMION)return;T={t:0,m:0,fr:0,lug:0,rev:0,vib:0,trou:0,lb:0,dep:0,bris:null};
  const n=S().r.ryth/PRIX.voy,c=PIECES.filter(p=>!p.cour&&!S().b[p.k]&&S().e[p.k][0]<30&&Math.random()<Math.pow((30-S().e[p.k][0])/30,1.4)*.65*Math.sqrt(n)).sort((a,b)=>S().e[a.k][0]-S().e[b.k][0])[0];
  if(c)T.bris={k:c.k,s:W.c.L*(.2+Math.random()*.55)};effets()}
-function effets(){const b=S().b,q=e=>PIECES.some(p=>p.eff===e&&b[p.k]);P.pfo=q('force')?.6:0;P.pfr=q('frein')?.5:1;P.pne=q('pneu')?1:0;P.pch=q('penche')?.035:0}
+function effets(){const b=S().b,q=e=>PIECES.some(p=>p.eff===e&&b[p.k]);P.pfo=q('force')?.6:0;P.pfr=q('frein')?.5:1;P.pne=q('pneu')?1:0;P.pch=q('penche')?.035:0;P.noj=b.rock?1:0}
 function signe(){if(!T)return;const b=PIECES.find(p=>S().b[p.k]);const f=PIECES.filter(p=>S().e[p.k][0]<30).sort((a,b)=>S().e[a.k][0]-S().e[b.k][0])[0];const h=ENTRETIEN.find(x=>ratio(x)>=1.05);
  const t=b?`Tu roules avec ça de cassé : ${b.n.toLowerCase()}`:f?f.signe:h?`En retard : ${h.n.toLowerCase()}`:'';if(t)cb(t,1)}
 function tick(dt){if(!T||P.over||mode!=='play')return;const v=Math.abs(P.v);if(!T.dit&&P.run){T.dit=1;signe()}
@@ -59,6 +59,7 @@ function tick(dt){if(!T||P.over||mode!=='play')return;const v=Math.abs(P.v);if(!
  if(P.pne){P.vib=Math.max(P.vib,Math.min(.8,v/9));P.v*=Math.exp(-dt*.045)}
  if(T.bris&&P.s>T.bris.s){const p=PC(T.bris.k);S().b[p.k]=1;S().e[p.k][0]=0;T.casse=p.k;T.bris=null;choc(p.k);snd.grind();shake=Math.max(shake,.7);keep();
   if(p.fatal){finish('bris');return}effets();say(`${p.n} : cassé !`,3);cb(p.suite,1)}}
+function rock(){if(!T)return;S().b.rock=1;S().e.rock[0]=0;choc('rock');keep()}
 function fil(){if(T)T.dep+=FILPRIX}
 function depanne(){if(T){T.dep+=PRIX.remorque;}}
 const choc=k=>{const s=S(),c=PC(k).coup;for(const a in c)if(!s.b[a]){s.e[a][0]=Math.max(3,s.e[a][0]-c[a]);s.j[a]=k}};
@@ -135,5 +136,5 @@ $('affaire').addEventListener('click',e=>{if(GAR.G){GAR.clic(e);return}const b=e
  else if(a==='vend'){if(confirme==='vend'){confirme='';S().camion=null;S().fail=0;keep();dessine();$('affaire').scrollTop=0}else{confirme='vend';dessine();$('affaire').scrollTop=y}}bouton()});
 $('affaire').addEventListener('change',e=>{const t=e.target,v=parseFloat(t.value);if(t.dataset.r==='sect'){const q=PRIX.secteurs[t.value];Object.assign(S().r,{sect:t.value,tour:q.tour,litres:q.litres});keep();dessine();return}if(t.dataset.mp){if(v>0)S().mp[t.dataset.mp]=v;else delete S().mp[t.dataset.mp]}else if(t.dataset.r){const k=t.dataset.r,ok=v>=0&&isFinite(v)&&(k==='chauf'||v>0);if(ok)S().r[k]=k==='km'?clamp(v,1,1500):v;const y=$('affaire').scrollTop;dessine();$('affaire').scrollTop=y}keep()});
 $('bprop').onclick=()=>{if(S()&&S().camion!=null&&!S().on){S().on=1;keep()}ouvre('caisse')};$('baffok').onclick=()=>{show('pick');list()};$('baff').onclick=()=>ouvre(PIECES.some(p=>S().b[p.k])?'pieces':ENTRETIEN.some(x=>ratio(x)>=1)?'entretien':'caisse');
-return{on,fil,debut,tick,fin,bloque,bouton,depanne,ouvre,ratio,get T(){return T}}})();
+return{on,fil,rock,debut,tick,fin,bloque,bouton,depanne,ouvre,ratio,get T(){return T}}})();
 PROP.bouton();

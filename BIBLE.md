@@ -4,6 +4,7 @@ Prix relevés le 29 décembre 2026, en dollars canadiens avant taxes. Les prix a
 
 ## Conduis doux, la réguine va durer
 
+- Avec un Cat, jamais 2300 tours sur le Jacob : les rockers sautent. Baisse tes tours avant. Le Cummins, lui, est correct à 2300
 - Jacob toujours ouvert, joue avec 2, 4 ou 6 têtes pour ajuster ta descente
 - Pas de on-off sur le fuel à 6 têtes : la driveline mange les contre-coups
 - Petite vitesse, 10 PSI sur la pédale : ça use un peu, ça chauffe pas
@@ -17,6 +18,7 @@ Prix relevés le 29 décembre 2026, en dollars canadiens avant taxes. Les prix a
 | Moteur (in-frame) | 25 810 $ à 35 848 $ | pose comprise | [Fleetrabbit et ATL Diesel (estimation É.-U.)](https://fleetrabbit.com/article/truck-engine-rebuild-vs-replace-calculator-2026) |
 | Turbo réusiné | 3 596 $ à 6 061 $ | 5 | [Highway & Heavy Parts](https://highwayandheavyparts.com/product/5459711rx-cummins-isx-turbocharger-remanufactured-5459711/) |
 | Injecteurs (les 6) | 3 441 $ à 10 260 $ | 7 | [DTIS Fuel System](https://dtisfuelsystem.com/product/4327147-set/) |
+| Rockers (le jeu complet) | 2 861 $ à 4 087 $ | 6 | [ATL Diesel, prix pour le Cat](https://atldiesel.com/products/2216991-caterpillar-c15-acert-complete-rocker-assembly-remanufactured-r-c15arckasm-nxs) |
 | Pompe à eau | 502 $ à 716 $ | 4 | [Frontier Truck Parts](https://frontiertruckparts.com/product/cummins-isx-water-pump-4089910-2/) |
 | Compresseur à air réusiné | 1 201 $ à 1 577 $ | 5 | [Select Reman Exchange](https://selectremanexchange.com/product/dw-remanufactured-bendix-air-compressor-ba-921-3/) |
 | Filtre à particules (DPF) | 3 262 $ | 4 | [Vander Haag's](https://www.vanderhaags.com/detailview.php?part=24776106) |
@@ -92,6 +94,19 @@ Cummins 600 ou Caterpillar. Un moteur toffe environ 5 ans dans le bois s'il est 
 3. Regarde les bouts : noir ou mouillé, y en a un qui pissait
 4. Mets les neufs avec des seals neufs, bien à fond
 5. Purge le diesel, rentre les codes dans l'ordinateur, écoute le ralenti
+
+### Rockers (le jeu complet)
+
+- Signes : Ça claque dans le haut du moteur
+- Cause : Le Cat à 2300 tours sur le Jacob. Valves jamais réglées
+- Si tu continues : Un morceau tombe dans le moteur, pis le piston mange la valve.
+- Change ou regarde en même temps : Injecteurs (les 6), Gasket du cover de valves, Pushrods et rouleaux à regarder, Réglage des valves
+
+1. Moteur frette, débranche les batteries, débarque le cover de valves
+2. Dévisse les shafts de rockers égal, un ti peu chaque
+3. Ramasse tous les morceaux, compte-les, regarde la came pis les rouleaux
+4. Pose les rockers neufs, huile partout, serre égal
+5. Règle toutes les valves pis le Jacob, vire-le à la main avant de le partir
 
 ### Pompe à eau
 
