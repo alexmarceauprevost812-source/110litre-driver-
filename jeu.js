@@ -585,10 +585,12 @@ const inp={st:0,stT:0,gaz:0,fr:0,kl:0,kr:0};
 function say(t,d=1.7){const m=$('msg');m.textContent=t;m.classList.add('on');msgT=d}
 /* ech : combien de vrais mètres vaut un mètre de jeu, pour les pancartes et la radio */
 const kmTxt=s=>W.c.ech?''+Math.max(1,Math.round((W.c.L-s)/1000*W.c.ech)):Math.max(0,(W.c.L-s)/1000).toFixed(1).replace('.',',');let cbT=0;
-function cb(t,moi){if(!moi&&W&&W.c.car&&!P.arr&&window.CAR)CAR.VX.dit(t,1.12,1.12,0);const e=$('cb');e.textContent=(moi?'Toi : ':'CB : ')+t;e.classList.add('on');cbT=4.2;snd.cb()}
+let cbQ=null;
+function cb(t,moi){const no=!moi&&cbQ&&window.RADIO?RADIO.numero(cbQ):0;if(!moi&&W&&W.c.car&&!P.arr&&window.CAR)CAR.VX.dit(t,no?RADIO.ton(no):1.12,1.12,0);const e=$('cb');e.textContent=(moi?'Toi : ':no?`Le ${no} : `:'CB : ')+t;e.classList.add('on');cbT=4.2;snd.cb()}
 function annonce(){if(!P||mode!=='play'||P.over)return;if(P.arr){cb('10-4, j\'t\'écoute',1);return}const c=W.c;cb(V===CAMION?P.vire?`Vide au ${kmTxt(P.s)}, j'arrive à la pelle`:`Chargé au ${kmTxt(P.s)}, j'm'en viens`:`Pickup au ${kmTxt(P.s)}, j'm'en viens`,1);let n=0;for(const e of W.ents)if(e.kind!=='moose'&&e.kind!=='devant'&&!e.done&&!e.sourd&&e.s-P.s<520&&e.s>P.s){e.flee=1;n++}
  if(P.vire){clearTimeout(P.rep);P.rep=setTimeout(()=>{if(mode==='play'&&P.vire)CAR.boss('10-4. '+CAR.resume(),4.5)},1300);return}
  if(P.t-(P.appT??-99)>15)P.appN=(P.appN||0)+1;P.appT=P.t;
+ if(c.car){const e=W.ents.filter(e=>e.rond&&!e.done&&!e.sourd&&e.s>P.s).sort((a,b)=>a.s-b.s)[0],o=P;if(e)setTimeout(()=>{if(P===o&&mode==='play'&&!P.over&&!e.done&&cbT<2.9){cbQ=e;cb(`10-4 ${window.RADIO?RADIO.moi():''}, chus vide au ${kmTxt(e.s)}`);cbQ=null}},1700);return}
  if(n&&!P.vire)setTimeout(()=>{if(mode==='play'&&!P.over)cb("10-4, j'me tasse")},1500)}
 /* Le bois fait 110 000 livres. Fraîchement coupé ou gorgé d'eau, il pèse plus. Camion et trailer vides : 47 800 livres. */
 const TARE=47800,LIMP=172000,amendeDe=ex=>{const t=Math.floor(ex/2204.6);return 2*(300+(t>10?100:75)*Math.max(1,t))},bois=c=>+(c.wet?1.12+Math.random()*.08:c.snow?1+Math.random()*.1:.975+Math.random()*.1).toFixed(3),livres=()=>Math.round(P.logs*191*P.m/100)*100,espace=v=>v.toLocaleString('fr-CA');
@@ -599,7 +601,7 @@ function reset(){
  inp.st=inp.stT=inp.gaz=inp.fr=0;inp.clu=0;K.held=false;inp.jk=V===CAMION?3:0;window.jacB&&jacB();
  const isT=V===CAMION;W.scene.remove(truck.g,trailer.g,mypick.g);if(isT)W.scene.add(truck.g,trailer.g);else W.scene.add(mypick.g);
  trailer.mats.forEach((m,i)=>trailer.inst.setMatrixAt(i,m));trailer.inst.instanceMatrix.needsUpdate=true;fall.forEach(f=>{f.on=0;f.m.visible=false});dust.forEach(d=>{d.t=9;d.m.visible=false});nuee.forEach(d=>{d.t=9;d.no=0;d.m.visible=false});
- W.ents.forEach(e=>{e.vu=e.dem=e.fr=e.fd=e.cl=0;e.tp=e.bl=e.met=e.cbT=0;if(e.rond&&e.poli0===undefined)e.poli0=e.poli;e.poli=e.poli0;e.on=e.done=0;e.s=e.s0;e.g.visible=false;e.flee=0;e.cb=0;e.u=7;e.dit=0;if(e.kind==='devant')e.d=e.dd;else if(e.kind==='moose')e.d=c.half*.2;else if(e.rond){e.d=0;e.u=8}else e.d=e.kind==='truck'?-2.7:e.hog?-1:-2.4});for(const h of[...W.holes,...W.lames]){h.hit=0;h.m.visible=true}if(W.niv){W.niv[1]=c.L*.27;W.ents.forEach(e=>{if(e.kind==='niv'){e.d=e.dd;e.u=0;e.flee=e.ok=e.dit=e.rap=0}})}
+ W.ents.forEach(e=>{e.at1=e.at2=e.no=0;e.vu=e.dem=e.fr=e.fd=e.cl=0;e.tp=e.bl=e.met=e.cbT=0;if(e.rond&&e.poli0===undefined)e.poli0=e.poli;e.poli=e.poli0;e.on=e.done=0;e.s=e.s0;e.g.visible=false;e.flee=0;e.cb=0;e.u=7;e.dit=0;if(e.kind==='devant')e.d=e.dd;else if(e.kind==='moose')e.d=c.half*.2;else if(e.rond){e.d=0;e.u=8}else e.d=e.kind==='truck'?-2.7:e.hog?-1:-2.4});for(const h of[...W.holes,...W.lames]){h.hit=0;h.m.visible=true}if(W.niv){W.niv[1]=c.L*.27;W.ents.forEach(e=>{if(e.kind==='niv'){e.d=e.dd;e.u=0;e.flee=e.ok=e.dit=e.rap=0}})}
  $('rng').hidden=!isT;$('bbq').hidden=!isT;window.bqB&&bqB();axB();$('lb').hidden=!isT;hudStatic();drawStick();knob()}
 function loseLogs(n,vx=0){
  n=Math.min(n*3,P.logs);const m=new T.Matrix4(),z=new T.Matrix4().makeScale(0,0,0);trailer.g.updateMatrixWorld();
@@ -621,10 +623,10 @@ const pelle=(()=>{
  return G})();
 const pan=[0,1,2].map(b=>{const l=[];for(let i=b*192;i<(b+1)*192;i++)l.push([i,trailer.mats[i].elements[13]]);return l.sort((a,b)=>a[1]-b[1]).map(x=>x[0])});
 const NCH=12;
-function chargeStart(){P.d=W.c.main?2.6:0;const z=new T.Matrix4().makeScale(0,0,0);for(let i=0;i<LOGS;i++)trailer.inst.setMatrixAt(i,z);trailer.inst.instanceMatrix.needsUpdate=true;P.logs=0;P.gear=0;P.ch={t:0,n:0,out:0,fini:0};knob();W.scene.add(pelle);const q=at(W,P.s+12.6,P.d);pelle.position.set(q.x,q.y+.05,q.z);pelle.rotation.set(0,-q.h+PI,0);P.ch.q=q;if(W.c.car){const S=-(W.te?W.te.sd:1),ps=P.s-10.6,p=at(W,ps,S*7.4);Object.assign(P.ch,{ar:1,S,ps});P.arr=1;pelle.position.set(p.x,groundH(W,p.x,p.z)+.05,p.z);pelle.rotation.set(0,-p.h+(S>0?PI/2:-PI/2),0)}$('bsaute').hidden=false;W.c.car?CAR.boss('Bouge pus, j\'commence par l\'arrime du fond',2.8):say('La pelle te charge, bouge pas',2.8)}
+function chargeStart(){P.d=W.c.main?2.6:0;const z=new T.Matrix4().makeScale(0,0,0);for(let i=0;i<LOGS;i++)trailer.inst.setMatrixAt(i,z);trailer.inst.instanceMatrix.needsUpdate=true;P.logs=0;P.gear=0;P.ch={t:0,n:0,out:0,fini:0};knob();W.scene.add(pelle);const q=at(W,P.s+12.6,P.d);pelle.position.set(q.x,q.y+.05,q.z);pelle.rotation.set(0,-q.h+PI,0);P.ch.q=q;if(W.c.car){const S=-(W.te?W.te.sd:1),ps=P.s-1.6,p=at(W,ps,S*7.4);Object.assign(P.ch,{ar:1,S,ps});P.arr=1;pelle.position.set(p.x,groundH(W,p.x,p.z)+.05,p.z);pelle.rotation.set(0,-p.h+(S>0?PI/2:-PI/2),0)}$('bsaute').hidden=false;W.c.car?CAR.boss('Bouge pus, première arrime en avant, pour ta traction',2.8):say('La pelle te charge, bouge pas',2.8)}
 function verse(k){const b=pan[k%3],i0=(k/3|0)*48;for(let i=i0;i<i0+48;i++)trailer.inst.setMatrixAt(b[i],trailer.mats[b[i]]);trailer.inst.instanceMatrix.needsUpdate=true;P.logs+=48}
-/* .ar : le chargeur arrive par en arrière. Il fait l'arrime du fond, tu recules, il fait la suivante */
-const rang=(c,j)=>c.ar?(j%4)*3+2-(j/4|0):j;
+/* .ar : la première arrime, c'est celle d'en avant : elle pèse sur les essieux du truck, ça te donne ta traction. Après, tu recules au chargeur */
+const rang=(c,j)=>c.ar?(j%4)*3+(j/4|0):j;
 function chargeFin(){if(P.ch.v){P.ch.v=0;P.ch.n++}while(P.ch.n<NCH){verse(rang(P.ch,P.ch.n));P.ch.n++}P.ch.fini=1;P.ch.t=0;$('bsaute').hidden=$('bassez').hidden=true;pese()}
 function chargeStop(){const c=P.ch;if(!c||c.fini||c.n<8)return;const k=c.n+(c.v?1:0);const dedans=new Set();for(let j0=0;j0<k;j0++){const j=rang(c,j0);for(let i=(j/3|0)*48;i<(j/3|0)*48+48;i++)dedans.add(pan[j%3][i])}P.ord=logOrder.filter(x=>dedans.has(x[0]));P.log0=P.logs;c.n=NCH;c.fini=1;c.t=0;$('bsaute').hidden=$('bassez').hidden=true;pese()}
 const pese=()=>{const t=livres()+TARE;say(`Balance : ${espace(t)} livres, ${sorte()}${t>LIMP?`. ${espace(t-LIMP)} de trop pour les ponts !`:''}`,3.6)};
@@ -776,7 +778,7 @@ function step(dt){
  P.lam=0;for(const l of W.lames)if(l.m.visible&&Math.abs(l.s-P.s-3)<l.r+2&&Math.abs(P.d-l.d)<l.w+1.1){P.lam=1.1+Math.abs(v)*.09;P.bump=Math.max(P.bump,Math.min(.5,Math.abs(v)/30));if(!l.hit){l.hit=1;shake=Math.max(shake,.35);snd.thud(.5);say('Une lame de neige !',1.2);if(isT&&v>13)loseLogs(1)}}
  P.wind=c.snow===2?Math.sin(P.t*.31)*.6+Math.sin(P.t*.83+1)*.5:0;
  // rencontres
- for(const e of W.ents){if(e.done||P.vire||P.arr)continue;const gap=e.s-P.s;
+ for(const e of W.ents){cbQ=null;if(e.done||P.vire||P.arr)continue;const gap=e.s-P.s;cbQ=e.kind==='truck'?e:null;
   if(!e.cb&&e.kind!=='moose'&&e.kind!=='devant'&&e.kind!=='niv'&&!e.rond&&gap>0&&gap<430){e.cb=1;cb(e.kind==='truck'?`Vide au ${kmTxt(e.s)}, j'm'en va charger`:`Pickup au ${kmTxt(e.s)}, j'm'en va dans l'bois`)}
   if(!e.on){if(gap<(e.kind==='moose'?150:e.kind==='niv'?420:e.rond?1000:300)&&gap>0&&(!e.rond||P.run)){e.on=1;e.g.visible=!e.rond}else continue}
   if(e.kind==='moose'){if(gap<(e.flee?200:16+Math.abs(v)*.25)||e.flee){e.flee=1;e.d+=dt*7.5}else if(gap<80)e.d+=dt*.35;if(e.d>c.half+16||gap<-60){e.done=1;e.g.visible=false;continue}}
@@ -807,13 +809,14 @@ function step(dt){
   const p=at(W,e.s,e.d);e.g.position.set(p.x,Math.abs(e.d)>c.half?groundH(W,p.x,p.z):p.y+crown(c.half,e.d),p.z);e.g.rotation.order='YXZ';
   if(e.kind==='moose')e.g.rotation.set(0,-p.h-PI/2,Math.sin(P.t*14)*(e.flee?.05:0));else if(e.kind==='devant'||e.kind==='niv')e.g.rotation.set(p.p,-p.h,0);else e.g.rotation.set(-p.p,-p.h+PI,0);
   const fN=isT?6.9:2.9,bN=isT?13:2.8;if(gap<fN+e.f&&gap>-bN-e.b&&!e.hitT){const back=Math.max(0,-gap),dd=isT&&gap<0?P.d-Math.sin(P.Ht-(q?q.h:P.H))*back:P.d;if(Math.abs(e.d-dd)<V.half+e.hw-.12){e.hitT=1;if(e.kind==='moose'){e.flee=1;bang("Tasse-toi, l'orignal !",.5,8)}else if(e.kind==='niv'){bang('T\'as frappé la niveleuse !',.3,16);P.v=Math.min(P.v,2)}else if(e.kind==='devant'){bang('Tu l\'as pogné en arrière !',.3,16);P.v=Math.min(P.v,2)}else{bang('Accrochage ! Reste à ta droite',.35,16);e.v*=.3;e.d-=1.2}}}else if(Math.abs(gap)>30)e.hitT=0}
+ cbQ=null;
  // assiette
  const gy=(o,ang,s=0)=>groundH(W,P.x-Math.sin(ang)*o+Math.cos(ang)*s,P.z+Math.cos(ang)*o+Math.sin(ang)*s);
  const f1=isT?-5.2:-1.8,b1=isT?0:1.7,yf=gy(f1,P.H),yb=gy(b1,P.H),yl=gy(-1,P.H,-1),yr=gy(-1,P.H,1),k=Math.min(1,dt*12);
  P.pitch+=(Math.atan2(yf-yb,b1-f1)-P.pitch)*k;const y0=yb+(yf-yb)*(0-b1)/(f1-b1);P.y+=(y0-P.y)*Math.min(1,dt*16);
  P.bump*=Math.exp(-dt*7);P.roll+=(clamp(Math.atan2(yr-yl,2),-.25,.25)*.8+(isT?0:P.ay*.014)-P.roll)*Math.min(1,dt*7);
  if(isT){P.yt=mix(P.yt??P.y,gy(11,P.Ht),Math.min(1,dt*14))}
- if(window.CAR)CAR.tick(dt);if(window.PROP)PROP.tick(dt);if(mode==='fin')return;P.spin+=v*dt;if(P.s>=c.L&&!P.over&&mode==='play'){const ex=isT?livres()+TARE-LIMP:0;if(ex>0){P.trop=ex;avis('Trop pesant à la balance','poids');if(Math.random()<.08)P.amende+=amendeDe(ex)}finish()}
+ if(window.CAR)CAR.tick(dt);if(window.RADIO)RADIO.tick(dt);if(window.PROP)PROP.tick(dt);if(mode==='fin')return;P.spin+=v*dt;if(P.s>=c.L&&!P.over&&mode==='play'){const ex=isT?livres()+TARE-LIMP:0;if(ex>0){P.trop=ex;avis('Trop pesant à la balance','poids');if(Math.random()<.08)P.amende+=amendeDe(ex)}finish()}
  // poussière
  if(Math.abs(v)>4&&!c.nuit&&!c.wet){P.du=(P.du||0)+dt*(1+Math.abs(v)*.7);if(P.du>1){P.du=0;const d=dust.find(d=>d.t>=d.L)||dust[0],o=isT?12:2,sd=Math.random()<.5?-1:1,ang=isT?P.Ht:P.H;d.t=0;d.L=1.6;d.m.visible=true;d.m.position.set(P.x-Math.sin(ang)*o+Math.cos(ang)*sd,gy(o,ang)+.4,P.z+Math.cos(ang)*o+Math.sin(ang)*sd);d.v.set(Math.random()-.5,.8,Math.random()-.5);d.a=.32*Math.min(1,v/16)}}
 }
@@ -877,7 +880,7 @@ function camera(dt){
  const isT=V===CAMION,g=isT?truck:mypick;g.cab.visible=true;cabine.visible=poste.visible=false;
  if(mode==='film'){CAR.filmCam();return}
  if(mode!=='play'){menuT+=dt;const a=P.H+(isT?.62:.6)+Math.sin(menuT*.12)*.12,D=isT?(cam.aspect<1?17.5:14):8,fx=P.x+Math.sin(P.H)*(isT?3.4:0),fz=P.z-Math.cos(P.H)*(isT?3.4:0);cam.position.set(fx+Math.sin(a)*D,0,fz-Math.cos(a)*D);cam.position.y=Math.max(groundH(W,cam.position.x,cam.position.z)+.9,P.y+1.5);cam.up.set(0,1,0);cam.lookAt(fx,P.y+(isT?2:1.2),fz);cSnap=true;return}
- if(P.ch&&P.ch.ar&&!P.ch.fini&&!P.ch.cab){const S=P.ch.S,po=cam.aspect<1?1.35:1,p=at(W,P.s+5*po,-S*9.5*po),l=at(W,P.ch.ps+3,S*2);cam.position.set(p.x,Math.max(P.y+6.2,groundH(W,p.x,p.z)+2),p.z);cam.up.set(0,1,0);cam.lookAt(l.x,P.y+2.6,l.z);cSnap=true;return}
+ if(P.ch&&P.ch.ar&&!P.ch.fini&&!P.ch.cab){const S=P.ch.S,po=cam.aspect<1?1.35:1,p=at(W,P.s+8*po,-S*11.5*po),l=at(W,P.ch.ps-1,S*1.5);cam.position.set(p.x,Math.max(P.y+8,groundH(W,p.x,p.z)+2),p.z);cam.up.set(0,1,0);cam.lookAt(l.x,P.y+2.6,l.z);cSnap=true;return}
  const m=V.cams[camI%V.cams.length];
  if(m.f){g.cab.visible=false;cabine.visible=isT;cabine.nuit.visible=!!W.c.nuit&&!m.p;cabine.plaque.visible=!W.c.nuit&&!m.p;cabine.vol.visible=cabine.dash.visible=!m.p;cabine.mic.position.x=m.p?.12:-.22;if(m.p&&isT){poste.visible=true;posteUp()}{const M=cabine.mic,u=M.u=M.u||{a:0,va:0,b:0,vb:0,v:P.v};const al=(P.v-u.v)/Math.max(dt,.004);u.v=P.v;u.va+=(-26*u.a-1.6*u.va+(P.ay*1.5+P.tilt*20)+P.vib*40*(Math.random()-.5))*dt;u.vb+=(-26*u.b-1.6*u.vb+clamp(al,-6,6)*1.6+(P.bump*30+P.vib*26)*(Math.random()-.5))*dt;u.a=clamp(u.a+u.va*dt,-.6,.6);u.b=clamp(u.b+u.vb*dt,-.5,.5);M.rotation.set(u.b,0,-u.a);cabine.vol.rotation.z=-P.st*2.4}g.g.updateMatrixWorld();tv.set(...m.f);g.g.localToWorld(tv);cam.position.copy(tv);if(!calm){const t=performance.now(),b=P.vib;cam.position.x+=b*.008*Math.sin(t*.081);cam.position.y+=b*.022*Math.sin(t*.137)+b*.012*Math.sin(t*.059)}if(shake>.01&&!calm)cam.position.y+=(Math.random()-.5)*shake*.12;tv.set((m.p?m.f[0]:m.f[0]*.7)+(m.p?1.2:2.5)*P.st*(Math.abs(P.v)>.5?1:0),m.f[1]-(m.p?.35:isT?1.6:.5),m.f[2]-20);g.g.localToWorld(tv);cam.up.set(0,1,0).applyQuaternion(g.g.quaternion).lerp(tv.clone().set(0,1,0),.5).normalize();cam.lookAt(tv);cSnap=true;return}
  cam.up.set(0,1,0);const back=isT?mix(0,1,.5):0,ht=isT?P.H+wrap(P.Ht-P.H)*back:P.H;if(cSnap){cH=ht}cH+=wrap(ht-cH)*Math.min(1,dt*3.2);
@@ -953,7 +956,7 @@ $('leds').onclick=e=>{const b=e.target.closest('button');if(b){save.led=b.datase
 const TRS=[['#5f666c','Gris'],['#9c1f1c','Rouge'],['#1d1c1f','Noir'],['#24539c','Bleu'],['#e0a11e','Jaune'],['#2b6b41','Vert']];
 $('trs').onclick=e=>{const b=e.target.closest('button');if(b){save.tr=b.dataset.c;keep();cols();drawDoor()}};
 function cols(){$('trs').innerHTML=TRS.map(([c,n])=>`<button data-c="${c}" style="background:${c}" aria-pressed="${c===save.tr}" aria-label="${n}"></button>`).join('');$('leds').innerHTML=LEDS.map(([c,n])=>`<button data-c="${c}" style="background:${c}" aria-pressed="${c===save.led}" aria-label="${n}"></button>`).join('');$('cols').innerHTML=COLS.map((c,i)=>`<button data-c="${c}" style="background:${c}" aria-pressed="${c===save.col}" aria-label="${['Noir','Gris-bleu','Rouge','Bleu','Vert','Blanc','Orange'][i]}"></button>`).join('')}
-$('bgar').onclick=()=>{if(CH[save.ch].v!==CAMION)pick(0);show('garage');$('cie').value=save.cie;$('num').value=save.num;$('noimg').hidden=!save.img;cols()};
+$('bgar').onclick=()=>{if(CH[save.ch].v!==CAMION)pick(0);show('garage');$('cie').value=save.cie;$('num').value=save.num;$('nomr').value=save.nom||'';$('noimg').hidden=!save.img;cols()};
 $('ez').onclick=()=>{save.easy=save.easy?0:1;keep();ez();reset();place()};const ez=()=>{$('ez').textContent=save.easy?'Vitesses : boutons faciles':'Vitesses : vrai bras';};ez();
 const ga=()=>{$('ga').textContent=save.aux?'Auxiliaire : installée, 3 positions':'Auxiliaire : pas installée'};ga();$('ga').onclick=()=>{save.aux=save.aux?0:1;keep();ga();reset();place()};
 const gm=()=>$('mods').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===(save.mod||0)));gm();$('mods').onclick=e=>{const b=e.target.closest('button');if(!b)return;save.mod=+b.dataset.m;keep();modele();truckReady(truck);drawDoor();gm();reset();place()};
@@ -961,7 +964,7 @@ const gmo=()=>{poseMoteur(save.mot);$('mots').innerHTML=Object.entries(MOTEURS).
 const gtu=()=>$('tune').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===(save.tune|0)));gtu();$('tune').onclick=e=>{const b=e.target.closest('button');if(b){save.tune=+b.dataset.t;keep();gtu()}};
 const gfr=()=>{$('fan').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===(save.fan||8)));$('rad').textContent=save.rad?'Gros radiateur':'Radiateur d\'origine';$('rad').setAttribute('aria-pressed',!!save.rad)};gfr();$('fan').onclick=e=>{const b=e.target.closest('button');if(b){save.fan=+b.dataset.f;keep();gfr()}};$('rad').onclick=()=>{save.rad=save.rad?0:1;keep();gfr()};
 const gv=()=>{$('gv').textContent=save.vit?'Gears de différentiels : vites, 98 au bout':'Gears de différentiels : lentes, 86 au bout'};gv();$('gv').onclick=()=>{save.vit=save.vit?0:1;gears();keep();gv();reset();place()};
-$('bok').onclick=()=>{keep();show('pick');list()};$('cie').oninput=e=>{save.cie=e.target.value;keep();drawDoor()};$('num').oninput=e=>{save.num=e.target.value;keep();drawDoor()};
+$('bok').onclick=()=>{keep();show('pick');list()};$('cie').oninput=e=>{save.cie=e.target.value;keep();drawDoor()};$('nomr').oninput=e=>{save.nom=e.target.value.slice(0,14);keep()};$('num').oninput=e=>{save.num=e.target.value;keep();drawDoor()};
 $('cols').onclick=e=>{const b=e.target.closest('button');if(b){save.col=b.dataset.c;keep();cols();drawDoor()}};
 $('img').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const r=Math.min(1,320/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,i.width*r|0);c.height=Math.max(1,i.height*r|0);c.getContext('2d').drawImage(i,0,0,c.width,c.height);save.img=c.toDataURL('image/png');keep();setImg(save.img);URL.revokeObjectURL(u);$('noimg').hidden=false;$('ftxt').textContent="Changer l'image"};i.onerror=()=>{$('ftxt').textContent='Image pas lisible, essaie un JPG ou un PNG'};i.src=u;e.target.value=''};
 $('noimg').onclick=()=>{save.img=null;keep();setImg(null);$('noimg').hidden=true};

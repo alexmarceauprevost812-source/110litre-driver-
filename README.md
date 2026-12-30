@@ -58,9 +58,11 @@ Elle gratte le chemin devant toi. Derrière elle, plus de trous ni de planche à
 1. Tu regardes ton camion rouler vide sur le grand chemin. Écoute la radio : le chargeur et les gars chargés te disent comment est la virée et qui écoute pas.
 2. Au chemin secondaire, tu prends le volant. Là, deux trucks se rencontrent pas.
 3. Au bout, une virée en T : fais ta loupe, dépasse le T, recule ton trailer dedans, ressors le nez vers le moulin. Des fois elle est trop courte : à vide, mets ta lift en pivot, le trailer vire plus serré.
-4. Le chargeur arrive en arrière de toi. C'est lui le boss : il fait une arrime, pis il te dit recule, avance ou prochaine roule. Étire tes miroirs pour voir plus large que le trailer.
+4. Le chargeur arrive en arrière de toi. C'est lui le boss : il fait la première arrime en avant pour ta traction, pis il te dit recule, avance ou prochaine roule. Étire tes miroirs pour voir plus large que le trailer.
 5. Chargé, tu fais 10 km de chemin secondaire. Donne ton km à la radio. Des gars se tassent, d'autres te disent quelle loupe prendre : tu rentres de face, t'attends, tu ressors par l'autre bout. Y en a qui écoutent pas, et des fois ça passe proche du face à face.
 6. Tu regardes ton voyage descendre au moulin, pis tu vois ta paye et ta note de recul sur 10.
+
+Les chauffeurs jasent à la radio et te parlent par ton nom (dans « Mon camion »). Réponds avec les boutons, ou N et M au clavier. Ce qu'ils disent du chemin est vrai.
 
 Au début, tu passes à l'atelier : l'image de ta compagnie, des stickers, du chrome et des lumières LED blanches. Plus t'en mets, plus tu vois loin la nuit. En carrière ça se paye, en mode libre c'est gratuit.
 
@@ -100,5 +102,6 @@ Une seule largeur, des côtes à 13 %, des camions qui s'en viennent. Écoute le
 - `garage.js` : les dessins et la mécanique
 - `proprio.js` : l'argent, l'usure, les bris et la bible
 - `carriere.js` : la carrière, les animations et la cour de la pelle
+- `radio.js` : la jase entre chauffeurs et tes réponses
 - `atelier.js` : les lumières, le chrome et les stickers, avec leurs prix
 - `BIBLE.md` : la bible à lire, avec les sources

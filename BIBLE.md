@@ -4,6 +4,7 @@ Prix relevés le 29 décembre 2026, en dollars canadiens avant taxes. Les prix a
 
 ## Conduis doux, la réguine va durer
 
+- Au chargement, la première arrime va en avant : le poids colle sur tes essieux de truck pis t'as ta traction pour reculer
 - Virée trop courte, à vide : mets de l'air dans ta lift. Elle descend plus bas que les essieux fixes, lève l'arrière, pis ton trailer pivote dessus. Chargé, ça marche pas ben
 - Reculer chargé, ça va jamais ben : vire avant de te faire charger
 - Chargé dans une côte, décolle en Low, pis mets l'auxiliaire sur la low si t'en as une : la clutch force moins pis la driveline mange pas de coup
