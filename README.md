@@ -1,0 +1,39 @@
+# Voyage de bois
+
+Jeu de camion de bois en 3D, en québécois. 110 000 livres de bois, un vrai bras de vitesse, des côtes, de la bouette pis de la neige.
+
+## Jouer
+
+Ouvre `index.html` dans un navigateur. Garde tous les fichiers dans le même dossier. Il faut Internet au premier chargement (Three.js et la police d'écriture).
+
+| Touche | Ce que ça fait |
+|---|---|
+| W ou flèche du haut | Gaz |
+| S | Clutch, juste pour partir |
+| A et D, ou les flèches | Tourner |
+| Espace | Frein |
+| X | Jacob |
+| Souris sur le bras | Changer de vitesse. Tiens-le ferme jusqu'au fond |
+| F | Haute ou basse |
+| R | Parler au CB |
+| H | Criard |
+| C | Changer de vue |
+
+Sur téléphone, tout se fait avec les boutons à l'écran.
+
+## Mode propriétaire
+
+- Achète une réguine ou un camion plus neuf. Tu commences avec 40 000 $, tu gagnes à 100 000 $.
+- La paye rentre. Le diesel, les paiements, l'assurance et les bris sortent.
+- Rouge, c'est cassé. Jaune, ça a mangé le coup ou ça se change en même temps.
+- Fais réparer au garage, ou répare toi-même étape par étape.
+- Dans « Mes chiffres », mets ton diesel, ta paye et tes distances.
+
+## Fichiers
+
+- `index.html` : la page et les menus
+- `jeu.js` : les chemins, le camion et la conduite
+- `prix.js` : les prix, les pièces et l'entretien. C'est ici qu'on met les prix à jour
+- `garage.js` : les dessins et la mécanique
+- `proprio.js` : l'argent, l'usure, les bris et la bible
+- `BIBLE.md` : la bible à lire, avec les sources
