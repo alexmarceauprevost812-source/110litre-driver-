@@ -31,6 +31,8 @@ Sur téléphone, tout se fait avec les boutons à l'écran.
 - Le bon tour : fais ton chemin assez vite, sans avis, et ta semaine compte 12 tours au lieu de 11.
 - Dans « Mes chiffres », mets ta paye par tour, ton fuel et tes chauffeurs.
 
+> Ce sont des chiffres de jeu, pas un revenu garanti. À Girardville, ça s'est déjà dit qu'un camion pouvait aller à 20 000 $ dans une semaine, avec le bon tour pis la balance au tonnage max.
+
 ## Le rond de course
 
 Une seule largeur, des côtes à 13 %, des camions qui s'en viennent. Écoute le CB, regarde les P sur le GPS et parque-toi à droite juste avant de rencontrer. Pas de place, c'est 3 minutes de perdues.

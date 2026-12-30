@@ -6,8 +6,8 @@
 const PRIX={
  date:'29 décembre 2026',usd:1.4339,diesel:2.245,taxes:1.14975,garage:140,remorque:240,remKm:5,recup:2643,
  tonnes:49.9,
- // une semaine de camion à 2 chauffeurs : 20 000 $ de paye, 9 000 $ de fuel, 2 300 $ brut par chauffeur
- voy:12,heures:94,tour:1667,litres:384,chauf:4600,assurance:15000,plaque:3300,taux:.0795,mois:60,depart:40000,marge:-25000,
+ // chiffres de jeu. Plafond d'une semaine à 2 chauffeurs : 12 tours au tonnage max, 20 000 $ de paye, 9 000 $ de fuel, 2 300 $ brut par chauffeur
+ balance:168000, voy:12,heures:94,tour:1667,litres:384,chauf:4600,assurance:15000,plaque:3300,taux:.0795,mois:60,depart:40000,marge:-25000,
  objectif:100000,camions:[{n:'La réguine, 2013',d:'Pas chère. Va falloir que tu connaisses ta mécanique',p:69998,km:1250000,e:[17,58]},
   {n:'Le vieux 2013',d:'Pas cher, mais il est magané',p:130000,km:1050000,e:[38,72]},
   {n:'Le 2017',d:'Bon milieu, il a travaillé fort',p:158112,km:700000,e:[55,85]},
