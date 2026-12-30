@@ -18,6 +18,7 @@ Ouvre `index.html` dans un navigateur. Garde tous les fichiers dans le même dos
 | F | Haute ou basse |
 | R | Parler au CB |
 | B | Béquilles du trailer |
+| T et G | Auxiliaire : monte ou baisse |
 | H | Criard |
 | C | Changer de vue |
 
@@ -33,6 +34,10 @@ Sur téléphone, tout se fait avec les boutons à l'écran.
 - Dans « Mes chiffres », mets ta paye par tour, ton fuel et tes chauffeurs.
 
 > Ce sont des chiffres de jeu, pas un revenu garanti. À Girardville, ça s'est déjà dit qu'un camion pouvait aller à 20 000 $ dans une semaine, avec le bon tour pis la balance au tonnage max.
+
+## L'auxiliaire
+
+Une deuxième boîte de gears derrière la transmission, avec un petit bras à côté du siège. Tu l'installes dans « Mon camion ». Low est plus fort et moins vite pour les côtes, High court plus sur le grand chemin. Lâche le fuel pour la changer. Les rapports du jeu sont des estimations.
 
 ## La loi des ponts
 
