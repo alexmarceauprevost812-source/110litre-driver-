@@ -24,6 +24,10 @@ Ouvre `index.html` dans un navigateur. Garde tous les fichiers dans le même dos
 
 Sur téléphone, tout se fait avec les boutons à l'écran.
 
+## Mon camion
+
+Trois modèles (classique, hors-route, long nez), Cummins 600 ou Caterpillar, tes couleurs, tes lumières, ton nom sur la porte. Le moteur change les prix de réparation. Un moteur toffe environ 5 ans.
+
 ## Mode propriétaire
 
 - Achète une réguine ou un camion plus neuf. Tu commences avec 40 000 $, tu gagnes à 100 000 $.

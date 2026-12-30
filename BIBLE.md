@@ -45,6 +45,13 @@ Prix relevés le 29 décembre 2026, en dollars canadiens avant taxes. Les prix a
 - **Réglage des valves** : 800 000 km ou 10 000 h. Main-d'oeuvre seulement. [Cummins X15](https://mart.cummins.com/imagelibrary/data/assetfiles/0064269.pdf)
 - **Vérification mécanique SAAQ** : 6 mois. Camion lourd, 210 à 250 $ chez un mandataire. Aux 6 mois dans le jeu. [Certi-Centre](http://www.certicentre.com/inspections-mecaniques.aspx)
 
+## Les moteurs du bois
+
+Cummins 600 ou Caterpillar. Un moteur toffe environ 5 ans dans le bois. Les prix du tableau sont pour le Cummins. Pour le Caterpillar :
+
+- In-frame posé : à partir de 22 942 $. Kit de pièces : 6 437 $ ([Raney's](https://www.raneystruckparts.com/caterpillar-c15-in-frame-overhaul-kit/)). Moteur réusiné : 28 678 $ à 43 017 $. [Diesel Power Group, prix de départ (É.-U.)](https://dieselpowergroup.com/engine-model/cat-c15/)
+- Injecteurs, les 6 : 2 151 $ à 3 298 $. [DTIS Diesel](https://dtisdiesel.com/product/20r1298-c-15-6-injectors-set-2400-00-1200-00-core-free-shipping-in-all-orders/)
+
 ## Si ça casse
 
 ### Moteur (in-frame)
