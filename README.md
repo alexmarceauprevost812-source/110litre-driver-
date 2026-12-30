@@ -2,9 +2,25 @@
 
 Jeu de camion de bois en 3D, en québécois. 110 000 livres de bois, un vrai bras de vitesse, des côtes, de la bouette pis de la neige.
 
+## Installer sur ton ordinateur
+
+**Windows 11 :** ouvre PowerShell, colle ça, pis fais Entrée :
+
+```powershell
+irm https://raw.githubusercontent.com/alexmarceauprevost812-source/110litre-driver-/main/installer.ps1 | iex
+```
+
+**Linux :** ouvre un terminal, pis colle ça :
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/alexmarceauprevost812-source/110litre-driver-/main/installer.sh | bash
+```
+
+Un raccourci « Voyage de bois » apparaît sur ton bureau. Une fois installé, le jeu part même sans Internet. Pour le mettre à jour, colle la même commande encore. Pour l'enlever, efface le raccourci pis le dossier `%LOCALAPPDATA%\VoyageDeBois` (Windows) ou `~/.local/share/voyage-de-bois` (Linux).
+
 ## Jouer
 
-Ouvre `index.html` dans un navigateur. Garde tous les fichiers dans le même dossier. Il faut Internet au premier chargement (Three.js et la police d'écriture).
+Ouvre `index.html` dans un navigateur. Garde tous les fichiers dans le même dossier. Sans Internet, le jeu marche pareil, juste la police d'écriture change.
 
 | Touche | Ce que ça fait |
 |---|---|
