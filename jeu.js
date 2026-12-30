@@ -454,8 +454,8 @@ const TARE=47800,bois=c=>+(c.wet?1.12+Math.random()*.08:c.snow?1+Math.random()*.
 const sorte=()=>P.m>1.11?'du sapin gorgé d\'eau':P.m>1.03?'du bois frais coupé':'du bois sec';
 function reset(){
  const c=W.c;V=c.v;const q=at(W,22,c.main?2.6:0);
- W.scene.remove(pelle);$('bsaute').hidden=true;P={m:c.v===CAMION?bois(c):1,ch:null,x:q.x,z:q.z,H:q.h,v:0,Ht:q.h,s:22,d:0,gear:save.easy?1:0,hi:false,clu:0,dents:0,air:1,bst:0,inf:[],susp:0,neu:0,spd:0,wt:0,grip:1,flo:0,vib:0,hv:0,sh:0,rpm:.3,st:0,tilt:0,tv:0,kL:0,kR:0,over:0,heat:0,logs:LOGS,lose:0,hold:true,t:0,run:false,hits:0,meets:0,cool:0,stall:0,q:null,y:q.y,pitch:q.p,roll:0,yaw:0,ay:0,offT:0,bump:0,spin:0,hint:0};
- inp.st=inp.stT=inp.gaz=inp.fr=0;inp.clu=0;K.held=false;inp.jk=0;$('jac').classList.remove('on');
+ W.scene.remove(pelle);$('bsaute').hidden=$('bfil').hidden=true;P={fil:c.v===CAMION&&Math.random()<.04?c.L*(.25+Math.random()*.5):0,mort:0,pb:0,cc:0,m:c.v===CAMION?bois(c):1,ch:null,x:q.x,z:q.z,H:q.h,v:0,Ht:q.h,s:22,d:0,gear:save.easy?1:0,hi:false,clu:0,dents:0,air:1,bst:0,inf:[],susp:0,neu:0,spd:0,wt:0,grip:1,flo:0,vib:0,hv:0,sh:0,rpm:.3,st:0,tilt:0,tv:0,kL:0,kR:0,over:0,heat:0,logs:LOGS,lose:0,hold:true,t:0,run:false,hits:0,meets:0,cool:0,stall:0,q:null,y:q.y,pitch:q.p,roll:0,yaw:0,ay:0,offT:0,bump:0,spin:0,hint:0};
+ inp.st=inp.stT=inp.gaz=inp.fr=0;inp.clu=0;K.held=false;inp.jk=V===CAMION?3:0;window.jacB&&jacB();
  const isT=V===CAMION;W.scene.remove(truck.g,trailer.g,mypick.g);if(isT)W.scene.add(truck.g,trailer.g);else W.scene.add(mypick.g);
  trailer.mats.forEach((m,i)=>trailer.inst.setMatrixAt(i,m));trailer.inst.instanceMatrix.needsUpdate=true;fall.forEach(f=>{f.on=0;f.m.visible=false});dust.forEach(d=>{d.t=9;d.m.visible=false});nuee.forEach(d=>{d.t=9;d.m.visible=false});
  W.ents.forEach(e=>{e.on=e.done=0;e.s=e.s0;e.g.visible=false;e.flee=0;e.cb=0;e.u=7;e.dit=0;if(e.kind==='devant')e.d=e.dd;else if(e.kind==='moose')e.d=c.half*.2;else e.d=e.kind==='truck'?-2.7:e.hog?-1:-2.4});W.holes.forEach(h=>h.hit=0);W.lames.forEach(h=>h.hit=0);
@@ -533,13 +533,15 @@ function solids(x,z){const out=[],cx=Math.floor(x/12),cz=Math.floor(z/12);for(le
 function bang(t,k,logs){P.v*=k;shake=Math.max(shake,.5);snd.thud();if(P.cool<=0){P.hits++;P.cool=1.3;say(t);if(V===CAMION&&logs)loseLogs(logs)}}
 function step(dt){
  const c=W.c,isT=V===CAMION;P.cool-=dt;const Hf=hAt(W,P.s);
- inp.st=inp.kl||inp.kr?clamp(inp.kr-inp.kl,-1,1):inp.stT;P.st+=(inp.st-P.st)*Math.min(1,dt*(inp.kl||inp.kr?4:9));
+ inp.st=inp.kl||inp.kr?clamp(inp.kr-inp.kl,-1,1):inp.stT;P.st+=(inp.st-P.st)*Math.min(1,dt*(inp.kl||inp.kr?4:9)*(P.mort?.28:1));
  const q=near(W,P.x,P.z,24);if(q){P.q=q;P.s=q.s;P.d=q.d}else{P.offT+=dt;if(P.offT>1.5){tow();return}}if(q&&Math.abs(q.d)<c.half+9)P.offT=0;else P.offT+=dt;if(P.offT>4){tow();return}
  const off=Math.abs(P.d)>Hf-.2;
  if(P.over){P.over+=dt;P.v*=Math.exp(-dt*2.2);const g=Math.sign(P.tilt);P.tv+=g*4.5*dt;P.tilt+=P.tv*dt;if(Math.abs(P.tilt)>1.42){if(!P.down){P.down=1;shake=1.4;snd.thud(1.4);loseLogs(110,-g)}P.tilt=g*1.42;P.tv=0}P.rpm+=(0-P.rpm)*dt*2;P.x+=Math.sin(P.H)*P.v*dt;P.z-=Math.cos(P.H)*P.v*dt;if(P.over>3.4)finish(true);return}
  // moteur
- const fr=inp.fr,gz=inp.gaz;if(gz&&P.hold&&P.gear&&!inp.clu){P.hold=false;P.run=true}
+ if(inp.fr)P.pb=Math.min(1,(P.pb||.11)+dt*(P.pb>.3?1.1:.35));else P.pb=0;const gz=P.mort?0:inp.gaz,fr=P.mort&&P.pb?P.pb*(Math.sin(P.t*24)>-.2?1.15:.2):P.pb;if(P.mort&&P.pb&&P.v>2)P.vib=Math.max(P.vib,.55);if(gz&&P.hold&&P.gear&&!inp.clu){P.hold=false;P.run=true}
  if(P.run)P.t+=dt;
+ if(P.fil&&P.s>P.fil&&P.v>5){P.fil=0;P.mort=1;P.fait=0;P.gear=0;P.vm=0;knob();snd.thud();shake=.4;say('Pus de courant ! Le moteur est mort. Freine, tiens ton volant !',4);cb('Le gros fil du starter a débouté',1)}
+ if(P.mort){P.stall=.2;P.gear=0;if(Math.abs(P.v)<.25){P.v=0;P.hold=true;if($('bfil').hidden){$('bfil').hidden=false;$('bfil').textContent=FIL[P.fait];say('Arrêté. Débarque, trouve le bout du fil',3)}}}
  let a=-9.8*Math.sin(P.pitch),g=P.gear;P.sh-=dt;P.stall-=dt;let rt;leverStep(dt);g=P.gear;P.clu=inp.clu;const dec=!!inp.clu;
  const dir=g<0?-1:1;
  if(dec||g===0||P.sh>0||P.stall>0){rt=P.stall>0?0:Math.max(.29,g&&P.sh>0?clamp(P.v*dir/topOf(g),.29,1.05):.29+gz*.55)}
@@ -551,16 +553,16 @@ function step(dt){
   else if(!isT&&g>2&&w<.1&&!P.hold){P.stall=.9;P.gear=save.easy?1:0;knob();say("T'as étouffé ! Clutch, première, pis repars",2)}
   P.hint-=dt;if(P.hint<=0&&msgT<=0){if(w>.95&&gz&&g<V.tops.length&&g>0){say(isT&&g===V.split&&!P.hi?'Lève la haute, pis rentre en 5':'Monte une vitesse',1);P.hint=3.5}else if(gz&&g>2&&w<(isT?.6:.45)&&a<.05&&P.v>1){say(isT?(P.pitch>.03?'Il tombe en bas de 1600 ! Baisse une vitesse avant qu\'il meure':'En bas de 1600, t\'as pu de torque : baisse une vitesse'):'Baisse une vitesse, ça force',1.6);P.hint=3}}}
  if((dec||g===0)&&P.stall<=0){const go=.29+gz*.75;P.rpm+=clamp(go-P.rpm,-dt*.62,dt*1.7)}else P.rpm+=(rt-P.rpm)*Math.min(1,dt*10);
- const jk=isT&&inp.jk&&!gz&&!dec&&g>0&&P.sh<=0&&P.rpm>.42&&P.v>1;P.jk=jk;if(jk)a-=1.55*Math.min(V.cap,V.k/topOf(g))*P.rpm;
- P.air=clamp(P.air+(fr?-.055:.045)*dt,0,1);P.bst+=((g>0&&!dec?gz*clamp((P.rpm-.4)/.35,0,1):0)-P.bst)*Math.min(1,dt*3);if(isT&&P.air<.42&&fr&&msgT<=0)say("T'as pus d'air ! Lâche le frein un peu",1.5);
+ const jk=isT&&inp.jk&&!gz&&!dec&&g>0&&P.sh<=0&&P.rpm>.42&&P.v>1?inp.jk:0;if(jk&&!P.jk&&P.pitch<-.02&&P.gzT<.9){P.cc=(P.cc||0)+[0,.15,.4,1][jk];P.ccT=(P.ccT||0)*.8+[0,.15,.4,1][jk];P.bump=Math.max(P.bump,.09*jk);if(P.ccT>3&&msgT<=0){say('On-off sur le fuel, ça cogne dans la driveline. Baisse tes têtes de Jacob',2.4);P.ccT=0}}P.gzT=gz?0:(P.gzT||0)+dt;P.jk=jk;if(jk)a-=1.55*jk/3*Math.min(V.cap,V.k/topOf(g))*P.rpm;
+ P.air=clamp(P.air+(fr?-.08*fr:P.mort?0:.045)*dt,0,1);P.bst+=((g>0&&!dec?gz*clamp((P.rpm-.4)/.35,0,1):0)-P.bst)*Math.min(1,dt*3);if(isT&&P.air<.42&&fr&&msgT<=0)say("T'as pus d'air ! Lâche le frein un peu",1.5);
  let v=P.v+a*dt;const fade=(isT&&P.air<.42?.5:1)*(1-.75*ss((P.heat-.65)/.35));
  let f=.09+(isT?.0003:.00055)*P.v*P.v+(off?1.3+Math.abs(P.v)*.12:0)+(P.hold?6:0)+(P.kv||0)*(isT?5:3)+(P.lam||0)+fr*V.brake/P.m*fade*(P.pfr||1)*(P.gl?.38:c.snow?.68:c.wet?.8:1);
  v=Math.abs(v)<=f*dt?0:v-Math.sign(v)*f*dt;P.v=v;
- P.heat=clamp(P.heat+(fr*Math.abs(v)*(isT?.0075:.0025)-(.02+Math.abs(v)*.0009))*dt,0,1);if(P.heat>.8&&msgT<=0&&fr)say('Les freins chauffent, garde une petite vitesse',1.6);
+ P.heat=clamp(P.heat+(fr*Math.abs(v)*Math.min(1.5,Math.abs(v)/9)*(isT?.0092:.0025)-(.02+Math.abs(v)*.0009))*dt,0,1);if(P.heat>.8&&msgT<=0&&fr)say('Les freins chauffent, garde une petite vitesse',1.6);
  // direction
- let yaw=v*Math.tan(P.st*V.smax)/V.L;const lim=V.aMax/Math.max(1,Math.abs(v));yaw=clamp(yaw,-lim,lim);
+ let yaw=v*Math.tan(P.st*V.smax*(P.mort?.6:1))/V.L;const lim=V.aMax/Math.max(1,Math.abs(v));yaw=clamp(yaw,-lim,lim);
  // bouette : le devant (5 800 lb) flotte ; le Jacob le recolle, le neutre l'empire
- {const gl=c.snow&&!off&&W.mud.some(([a,b])=>P.s>a&&P.s<b),md=c.wet?(W.mud.some(([a,b])=>P.s>a&&P.s<b)&&!off?1:.18):c.snow?gl?.95:.25:0,fl=md*clamp((Math.abs(v)-6)/9,0,1);let G=1-fl*.62;if(g===0||dec)G-=fl*.3;P.gl=gl?1:0;if(jk)G+=fl*(c.snow?.12:.42);if(gl&&isT&&jk&&Math.abs(P.st)>.22&&v>7){P.H+=P.st*.2*dt;if(P.fj<=0){say('Doucement avec le Jacob dans la courbe, le trailer pousse',1.8);P.fj=5}}P.fj=(P.fj||0)-dt;P.grip+=(clamp(G,.08,1)-P.grip)*Math.min(1,dt*(jk?5:3));P.flo+=(fl*(1-P.grip)-P.flo)*Math.min(1,dt*4);yaw*=P.grip;
+ {const gl=c.snow&&!off&&W.mud.some(([a,b])=>P.s>a&&P.s<b),md=c.wet?(W.mud.some(([a,b])=>P.s>a&&P.s<b)&&!off?1:.18):c.snow?gl?.95:.25:0,fl=md*clamp((Math.abs(v)-6)/9,0,1);let G=1-fl*.62;if(g===0||dec)G-=fl*.3;P.gl=gl?1:0;if(jk)G+=fl*(c.snow?.12:.42)*(.55+.15*jk);if(gl&&isT&&jk>1&&Math.abs(P.st)>.22&&v>7){P.H+=P.st*.1*(jk-1)*dt;if(P.fj<=0){say('Le trailer pousse dans la courbe, mets-le à 2 têtes',1.8);P.fj=5}}P.fj=(P.fj||0)-dt;P.grip+=(clamp(G,.08,1)-P.grip)*Math.min(1,dt*(jk?5:3));P.flo+=(fl*(1-P.grip)-P.flo)*Math.min(1,dt*4);yaw*=P.grip;
   if(isT&&P.grip<.55&&P.fm<=0){say(g===0||dec?'Le devant flotte sur le neutre ! Remets-le en vitesse':c.snow?'Plaque de glace ! Doucement sur le volant':jk?'Garde ton Jacob, ça recolle':'Le devant flotte ! Mets ton Jacob',1.8);P.fm=4}P.fm=(P.fm||0)-dt}
  // le 2 % tire vers le fossé
  {const cr=clamp(P.d/1.3,-1,1);if(Math.abs(v)>2)P.H+=cr*(c.wet||c.snow?.25:.2)/Math.max(7,Math.abs(v))*dt;P.crn=cr}
@@ -617,14 +619,17 @@ function step(dt){
  // poussière
  if(Math.abs(v)>4&&!c.nuit&&!c.wet){P.du=(P.du||0)+dt*(1+Math.abs(v)*.7);if(P.du>1){P.du=0;const d=dust.find(d=>d.t>=d.L)||dust[0],o=isT?12:2,sd=Math.random()<.5?-1:1,ang=isT?P.Ht:P.H;d.t=0;d.L=1.6;d.m.visible=true;d.m.position.set(P.x-Math.sin(ang)*o+Math.cos(ang)*sd,gy(o,ang)+.4,P.z+Math.cos(ang)*o+Math.sin(ang)*sd);d.v.set(Math.random()-.5,.8,Math.random()-.5);d.a=.32*Math.min(1,v/16)}}
 }
+const FIL=['Dénude les deux bouts du fil','Mets l\'union','Crimpe ben dur','Rebranche-le sur le starter'];
+function filSuite(){if(!P||!P.mort||P.v)return;P.t+=15;snd.clunk();if(++P.fait<4){$('bfil').textContent=FIL[P.fait];return}repart();say('Le courant est revenu, il repart !',2.6);window.PROP&&PROP.fil()}
+function repart(){P.mort=0;P.stall=0;P.hold=true;P.gear=save.easy?1:0;if(P.hi)range();knob();$('bfil').hidden=true}
 function avis(t,k){if(P.inf.length<40)P.inf.push(k);say(t,2.6);snd.cb()}
-function tow(){if(P.over||P.ch)return;const q=at(W,clamp(P.s,20,W.c.L-10),W.c.main?2.6:0);Object.assign(P,{x:q.x,z:q.z,H:q.h,Ht:q.h,v:0,y:q.y,yt:undefined,gear:save.easy?1:0,tilt:0,tv:0,kL:0,kR:0,ay:0,hold:true,offT:0,sh:0});if(P.hi)range();knob();P.t+=15;window.PROP&&PROP.depanne();say('Dépanné : 15 secondes de perdues',2)}
+function tow(){if(P.over||P.ch)return;const q=at(W,clamp(P.s,20,W.c.L-10),W.c.main?2.6:0);Object.assign(P,{x:q.x,z:q.z,H:q.h,Ht:q.h,v:0,y:q.y,yt:undefined,gear:save.easy?1:0,tilt:0,tv:0,kL:0,kR:0,ay:0,hold:true,offT:0,sh:0});if(P.hi)range();knob();P.t+=15;if(P.mort)repart();window.PROP&&PROP.depanne();say('Dépanné : 15 secondes de perdues',2)}
 function place(){
  const isT=V===CAMION,g=isT?truck:mypick;const tn=performance.now(),vb=calm?P.vib*.15:P.vib;const jig=(P.stall>0?0:(isT?.004:.0015)*Math.sin(tn*.09))+(P.over?0:P.hv+vb*.03*Math.sin(tn*.11)+vb*.018*Math.sin(tn*.173)),rj=P.over?0:(P.rl||0)+P.flo*.02*Math.sin(tn*.0021)+vb*.007*Math.sin(tn*.097),pj=P.over?0:vb*.006*Math.sin(tn*.123);
  g.g.rotation.order='YXZ';g.g.position.set(P.x,P.y+jig-P.bump*.12,P.z);g.g.rotation.set(P.pitch+P.bump*.035+pj-(P.jk?.007:0),-P.H,(isT?(P.over?P.tilt:P.roll*.6+P.tilt*.75):P.roll)+rj);
  for(const w of g.wh){w.w.rotation.x=-P.spin/w.r;if(w.fr)w.p.rotation.y=-P.st*V.smax}
  if(isT){const yt=P.yt??P.y;trailer.g.rotation.order='YXZ';trailer.g.position.copy(g.g.position);trailer.g.rotation.set(Math.atan2(P.y-yt,11),-P.Ht,P.tilt+(P.over?0:P.roll*.35));const up=Math.sin(Math.min(1.42,Math.abs(P.tilt)))*1.25;if(P.over){g.g.position.y+=up;trailer.g.position.y+=up}else{g.g.position.y-=(P.kv||0)*.4;trailer.g.position.y-=(P.kv||0)*.4}}
- const s=W.spot;s.intensity=W.A.spot*(P.ch?.12:1);const dx=Math.sin(P.H),dz=-Math.cos(P.H);s.position.set(P.x+dx*(isT?6:2.9),P.y+(isT?3:1.6),P.z+dz*(isT?6:2.9));s.target.position.set(P.x+dx*40,P.y+Math.sin(P.pitch)*40-1.5,P.z+dz*40);
+ const s=W.spot;s.intensity=W.A.spot*(P.ch?.12:P.mort?.08:1);truck.g.halo.visible=!P.mort&&!!W.led;if(W.led)W.led.visible=W.rouge.visible=!P.mort;const dx=Math.sin(P.H),dz=-Math.cos(P.H);s.position.set(P.x+dx*(isT?6:2.9),P.y+(isT?3:1.6),P.z+dz*(isT?6:2.9));s.target.position.set(P.x+dx*40,P.y+Math.sin(P.pitch)*40-1.5,P.z+dz*40);
  if(W.trav){const cx=Math.cos(P.H),sx=Math.sin(P.H);W.trav.position.set(P.x+dx*1.2+cx*2.7,P.y+2.6,P.z+dz*1.2+sx*2.7);}
  if(W.led){W.led.color.set(save.led);W.led.position.set(P.x+dx*1.5,P.y+1.15,P.z+dz*1.5);W.rouge.position.set(P.x-Math.sin(P.Ht)*9,P.y+.9,P.z+Math.cos(P.Ht)*9)}
  if(W.fill){W.fill.position.set(P.x+dx*4.6,P.y+3.4,P.z+dz*4.6)}}
@@ -649,6 +654,7 @@ const snd=(()=>{let A,o1,o2,lp,vol,nz,nb,mst,hn;const init=()=>{if(A){A.resume&&
  up:on=>{if(!A||!P)return;const t=A.currentTime,rpm=P.rpm*V.red,f=rpm/60*V.cyl;o1.frequency.setTargetAtTime(f,t,.04);o2.frequency.setTargetAtTime(f*.5,t,.04);lp.frequency.setTargetAtTime(P.jk?1500:170+P.rpm*420+inp.gaz*380,t,.04);vol.gain.setTargetAtTime(on&&P.stall<=0?P.jk?.2+.07*Math.sin(t*60):.1+inp.gaz*.09:0,t,P.jk?.01:.06);nz.g.gain.setTargetAtTime(on?Math.min(.16,Math.abs(P.v)*.008)+(W.rain?.07:W.c.snow===2?.09+.05*Math.sin(t*.8):0):0,t,.1)}}})();
 /* ---------- Affichage ---------- */
 const gx=$('g').getContext('2d');const bar=(id,v,c)=>{const i=$(id).querySelector('i');i.style.transform=`scaleX(${clamp(v,0,1)})`;if(c!==undefined)i.style.background=c};
+const isT0=()=>V===CAMION;
 const fmt=t=>`${t/60|0}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 function cadran(id,max,pas,div,arcs){const pt=(a,r)=>[Math.sin(a)*r,-Math.cos(a)*r].map(v=>v.toFixed(1)).join(' '),ang=v=>(v/max*260-130)*PI/180;let s=arcs.map(([a,b,c])=>`<path d="M${pt(ang(a),39)}A39 39 0 ${(b-a)/max*260>180?1:0} 1 ${pt(ang(b),39)}" fill="none" stroke="${c}" stroke-width="6"/>`).join('');for(let v=0;v<=max;v+=pas)s+=`<path d="M${pt(ang(v),42)}L${pt(ang(v),33)}" stroke="var(--cad)" stroke-width="2.4"/><text x="${(Math.sin(ang(v))*24).toFixed(1)}" y="${(-Math.cos(ang(v))*24+4).toFixed(1)}" font-size="12" font-weight="600" text-anchor="middle" fill="var(--cad)">${v/div}</text>`;$(id).innerHTML=s}
 function vue(){const p=!!V.cams[camI%V.cams.length].p;$('hud').classList.toggle('poste',p);if(p)face();lcTxt=''}
@@ -658,7 +664,7 @@ function hud(dt){
  $('kmh').textContent=Math.round(Math.abs(P.v)*3.6);drawKnob();$('gear').textContent=P.gear<0?'R':P.gear||'N';$('nt').setAttribute('transform',`rotate(${clamp(P.rpm*V.red/(V===CAMION?2600:6000),0,1)*260-130})`);$('ns').setAttribute('transform',`rotate(${clamp(Math.abs(P.v)*3.6/(V===CAMION?100:130),0,1)*260-130})`);$('wheel').style.transform=`rotate(${P.st*130}deg)`;
  hudT-=dt;if(hudT>0)return;if(poste.visible)gpT.needsUpdate=true;hudT=.1;const c=W.c;$('rt').textContent=Math.round(P.rpm*V.red/50)*50;
  if(V===CAMION){const n=$('ndl');n.style.left=clamp(50-P.tilt/.2*50,3,97)+'%';n.style.background=Math.abs(P.tilt)>.1?'#ff5a36':'#fbeee2';$('load').innerHTML=`<b>${espace(livres())}</b> lb${P.dents?` &nbsp; ${P.dents}/8 guilles`:''}${P.inf.length?` &nbsp; ${P.inf.length} avis`:''}`}else $('load').innerHTML=`<b>${P.hits}</b> ${P.hits>1?'accrochages':'accrochage'}`;
- {const m=(i,v)=>$(i).setAttribute('transform',`rotate(${clamp(v,0,1)*180-90})`);m('m1',P.bst);m('m2',P.air);m('m3',.35+P.heat*.6);const s=Math.round(Math.tan(P.pitch)*100);$('lcd').textContent=s>1?`CÔTE ${s} %`:s<-1?`DESCEND ${-s} %`:'PLAT'}
+ {const m=(i,v)=>$(i).setAttribute('transform',`rotate(${clamp(v,0,1)*180-90})`);m('m1',P.bst);m('m2',P.air);m('m3',.35+P.heat*.6);const s=Math.round(Math.tan(P.pitch)*100);$('lcd').textContent=s>1?`CÔTE ${s} %`:s<-1?`DESCEND ${-s} %`:'PLAT';if(isT0()&&P.pb)$('lcd').textContent=`FREIN ${Math.round(P.pb*90)} PSI`}
  bar('bb',P.heat,P.heat>.7?'#ff5a36':'#fbeee2');$('prog').innerHTML=`<b>${(Math.max(0,c.L-P.s)/1000).toFixed(1).replace('.',',')}</b> km &nbsp; ${fmt(P.t)}`;
  // GPS
  gx.setTransform(1,0,0,1,0,0);gx.fillStyle=c.nuit?'#e6dbee':'#f0e6d8';gx.fillRect(0,0,260,200);const k=.62,wv=()=>{gx.setTransform(1,0,0,1,130,146);gx.rotate(-P.H);gx.scale(k,k);gx.translate(-P.x,-P.z)};wv();
@@ -704,7 +710,7 @@ $('noimg').onclick=()=>{save.img=null;keep();setImg(null);$('noimg').hidden=true
 /* ---------- Commandes ---------- */
 const holdB=(id,on)=>{const b=$(id);const f=v=>e=>{e.preventDefault();if(v)try{b.setPointerCapture(e.pointerId)}catch(_){}b.classList.toggle('on',v);on(v?1:0)};b.addEventListener('pointerdown',f(true));for(const t of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,f(false))};
 const honk=v=>{snd.horn(v);if(v&&mode==='play')for(const e of W.ents)if(e.on&&!e.done&&e.s-P.s<130)e.flee=1};
-holdB('gaz',v=>inp.gaz=v);holdB('fr',v=>inp.fr=v);$('bsaute').onclick=()=>{if(P.ch&&!P.ch.fini)chargeFin()};holdB('bhorn',honk);const jac=()=>{if(V!==CAMION)return;inp.jk=inp.jk?0:1;$('jac').classList.toggle('on',!!inp.jk);snd.clunk()};$('jac').addEventListener('pointerdown',e=>{e.preventDefault();jac()});$('bcb').onclick=annonce;
+holdB('gaz',v=>inp.gaz=v);holdB('fr',v=>inp.fr=v);$('bfil').onclick=filSuite;$('bsaute').onclick=()=>{if(P.ch&&!P.ch.fini)chargeFin()};holdB('bhorn',honk);const jacB=()=>{$('jac').classList.toggle('on',!!inp.jk);$('jac').innerHTML=inp.jk?`Jacob<br>${inp.jk*2} têtes`:'Jacob<br>fermé'},jac=n=>{if(V!==CAMION)return;inp.jk=typeof n==='number'?n:(inp.jk+3)%4;jacB();snd.clunk()};window.jacB=jacB;$('jac').addEventListener('pointerdown',e=>{e.preventDefault();jac()});$('bcb').onclick=annonce;
 for(const[i,f]of[['up',()=>shift(1)],['dn',()=>shift(-1)],['rng',range]])$(i).addEventListener('pointerdown',e=>{e.preventDefault();f()});
 {const p=$('pad');let x0=0,s0=0,id=null;p.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;p.setPointerCapture(id);x0=e.clientX;s0=0});p.addEventListener('pointermove',e=>{if(e.pointerId===id){const v=clamp((e.clientX-x0)/72,-1,1);inp.stT=Math.sign(v)*Math.pow(Math.abs(v),1.35)}});for(const t of['pointerup','pointercancel'])p.addEventListener(t,e=>{if(e.pointerId===id){id=null;inp.stT=0}})}
 {const b=$('clu');let t0=0,was=0;const set=v=>{inp.clu=v;b.classList.toggle('on',!!v)};window.setClu=set;b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}t0=performance.now();was=inp.clu;set(1)});const up=()=>{if(!t0)return;const tap=performance.now()-t0<260;t0=0;set(tap&&!was?1:0)};for(const t of['pointerup','pointercancel'])b.addEventListener(t,up)}
@@ -712,7 +718,7 @@ for(const[i,f]of[['up',()=>shift(1)],['dn',()=>shift(-1)],['rng',range]])$(i).ad
  s.addEventListener('pointerdown',e=>{e.preventDefault();if(e.button===2){range();return}if(!P||mode!=='play'||id!==null)return;id=e.pointerId;s.setPointerCapture(id);const[x,y]=pos(e);ox=K.x-x;oy=K.y-y;if(Math.hypot(ox*36,oy*42)>34)ox=oy=0;K.held=true;K.tx=x+ox;K.ty=y+oy;s.classList.add('on')});
  s.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const[x,y]=pos(e);K.tx=x+ox;K.ty=y+oy});
  for(const t of['pointerup','pointercancel'])s.addEventListener(t,e=>{if(e.pointerId===id){id=null;s.classList.remove('on');leverDrop()}})}
-const KEY={ArrowLeft:v=>inp.kl=v,KeyA:v=>inp.kl=v,ArrowRight:v=>inp.kr=v,KeyD:v=>inp.kr=v,ArrowUp:v=>inp.gaz=v,KeyW:v=>inp.gaz=v,ArrowDown:v=>inp.fr=v,KeyS:v=>setClu(v),Space:v=>{inp.fr=v;$('fr').classList.toggle('on',!!v)},KeyH:honk,KeyE:v=>v&&shift(1),KeyQ:v=>v&&shift(-1),KeyF:v=>v&&range(),KeyX:v=>v&&jac(),KeyJ:v=>v&&jac(),KeyR:v=>v&&annonce(),KeyC:v=>v&&$('bcam').onclick()};
+const KEY={ArrowLeft:v=>inp.kl=v,KeyA:v=>inp.kl=v,ArrowRight:v=>inp.kr=v,KeyD:v=>inp.kr=v,ArrowUp:v=>inp.gaz=v,KeyW:v=>inp.gaz=v,ArrowDown:v=>inp.fr=v,KeyS:v=>setClu(v),Space:v=>{inp.fr=v;$('fr').classList.toggle('on',!!v)},KeyH:honk,KeyE:v=>v&&shift(1),KeyQ:v=>v&&shift(-1),KeyF:v=>v&&range(),KeyX:v=>v&&jac(),KeyJ:v=>v&&jac(),Digit1:v=>v&&jac(1),Digit2:v=>v&&jac(2),Digit3:v=>v&&jac(3),Digit0:v=>v&&jac(0),KeyR:v=>v&&annonce(),KeyC:v=>v&&$('bcam').onclick()};
 addEventListener('keydown',e=>{if(mode!=='play'||e.repeat||!KEY[e.code])return;e.preventDefault();KEY[e.code](1)});addEventListener('keyup',e=>{if(KEY[e.code])KEY[e.code](0)});
 addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('blur',()=>{inp.clu=0;leverDrop();inp.gaz=inp.fr=inp.kl=inp.kr=inp.stT=0;snd.horn(0)});

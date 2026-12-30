@@ -2,6 +2,16 @@
 
 Prix relevés le 29 décembre 2026, en dollars canadiens avant taxes. Les prix américains sont convertis à 1 $ US = 1,4339 $. Les heures, les durées de vie et les liens entre les pièces sont des estimations pour le jeu. Pour réparer un vrai camion, suis le manuel du fabricant.
 
+## Conduis doux, la réguine va durer
+
+- Jacob toujours ouvert, joue avec 2, 4 ou 6 têtes pour ajuster ta descente
+- Pas de on-off sur le fuel à 6 têtes : la driveline mange les contre-coups
+- Petite vitesse, 10 PSI sur la pédale : ça use un peu, ça chauffe pas
+- Dans la planche à laver pis les têtes de roche, baisse tes têtes et mets un peu de frein
+- 70 à 90 PSI, c'est pour les urgences
+
+## Les prix
+
 | Pièce | Prix | Heures au garage | Source |
 |---|---|---|---|
 | Moteur (in-frame) | 25 810 $ à 35 848 $ | pose comprise | [Fleetrabbit et ATL Diesel (estimation É.-U.)](https://fleetrabbit.com/article/truck-engine-rebuild-vs-replace-calculator-2026) |
@@ -13,10 +23,11 @@ Prix relevés le 29 décembre 2026, en dollars canadiens avant taxes. Les prix a
 | Capteur NOx | 502 $ à 799 $ | 1 | [Tamerx](https://www.tamerx.com/cummins-nox-sensor-2022-2026-oem-6304162-18527.html) |
 | Embrayage 15,5 pouces | 1 504 $ à 2 735 $ | 10 | [Advanced Truck Parts](https://advancedtruckparts.com/products/309701-20-genuine-eaton%C2%AE-advantage-self-adjust-clutch-15-5) |
 | Transmission 18 vitesses réusinée | 7 449 $ à 10 781 $ | 10 | [Diesel Sales](https://dieselsales.com/product/fuller-rtlo18918b/) |
-| Joint universel du driveshaft | 265 $ à 337 $ | 1,5 | [TruckSpring](https://www.truckspring.com/products/Universal-Joint-Spicer-Greaseable-SPL250__SPL250-3X.aspx) |
+| Joints du driveshaft | 265 $ à 337 $ | 1,5 | [TruckSpring](https://www.truckspring.com/products/Universal-Joint-Spicer-Greaseable-SPL250__SPL250-3X.aspx) |
 | Différentiel | 3 420 $ à 4 711 $ | 8 | [Vander Haag's](https://www.vanderhaags.com/detailview.php?manufacturer=meritor&model=rt-46-160&inventorytype=rear-pda&partnumber=3200B1978&wcf=parentmodel) |
 | Lames de ressort arrière (les 2) | 1 450 $ à 2 360 $ | 6 | [Vander Haag's](https://www.vanderhaags.com/Search-Results.php?inventorytype=leaf-spring-rear) |
 | Freins, 6 essieux posés (tambours et bandes) | 6 024 $ à 12 905 $ | pose comprise | [Johnson & Towers (prix par essieu, É.-U., 2025)](https://www.johnsontowers.com/special-brake-drum-reman-shoe-kits/) |
+| Hose de turbo ou d'eau | 190 $ à 484 $ | 1 | [Big Rig World](https://bigrigworld.com/air-brake-engine-other-hoses.html) |
 | Chambre à air de frein | 154 $ à 328 $ | 0,75 | [TruckPro](https://www.truckpro.com/p/bendix-chamber-assembly-spring-and-service-brake-nt3030std-78ds/bwnt3030std-78/) |
 | Pneus de direction (2) | 662 $ | 1 | [Pneus Québec](https://pneusquebec.net/11r24-5-intrasuper-is-26/) |
 | Pneus de traction (8) | 2 784 $ à 3 104 $ | 4 | [Pneus Québec](https://pneusquebec.net/11r24-5-lotour-fr208/) |
@@ -132,7 +143,7 @@ Prix relevés le 29 décembre 2026, en dollars canadiens avant taxes. Les prix a
 - Signes : La clutch patine en côte, ça sent le brûlé
 - Cause : Départs chargés en côte, pied sur la pédale
 - Si tu continues : Le flywheel brûle avec.
-- Change ou regarde en même temps : Joint universel du driveshaft, Flywheel à resurfacer ou à changer, Pilot bearing, Seal arrière du moteur, Fourchette et bushings
+- Change ou regarde en même temps : Joints du driveshaft, Flywheel à resurfacer ou à changer, Pilot bearing, Seal arrière du moteur, Fourchette et bushings
 
 1. Barre tes roues, mets un bon jack à transmission en dessous
 2. Débarque le driveshaft, la transmission pis le pressure plate
@@ -145,7 +156,7 @@ Prix relevés le 29 décembre 2026, en dollars canadiens avant taxes. Les prix a
 - Signes : Une vitesse ressort toute seule, ça grogne
 - Cause : Vitesses rentrées à moitié, huile jamais changée
 - Si tu continues : Les dents cassent, y a de la limaille partout.
-- Change ou regarde en même temps : Embrayage 15,5 pouces, Joint universel du driveshaft, Huile de transmission, Mounts, Lignes d'air du shifter
+- Change ou regarde en même temps : Embrayage 15,5 pouces, Joints du driveshaft, Huile de transmission, Mounts, Lignes d'air du shifter
 
 1. Barre tes roues, vide l'huile, mets le jack à transmission
 2. Débarque le driveshaft, les lignes d'air, le bras pis la bell housing
@@ -153,10 +164,10 @@ Prix relevés le 29 décembre 2026, en dollars canadiens avant taxes. Les prix a
 4. Aligne le shaft tout droit, force pas avec les boulons
 5. Mets l'huile, vérifie la haute et la basse, passe toutes les vitesses
 
-### Joint universel du driveshaft
+### Joints du driveshaft
 
-- Signes : Ça cogne quand tu embrayes, ça vibre
-- Cause : Pas graissé, gros torque au départ
+- Signes : T'as du slack dans tes joints, ça cogne quand tu embrayes
+- Cause : Joint mal serré ou pas graissé, on-off sur le fuel contre le Jacob
 - Si tu continues : Le driveshaft tombe à terre.
 - Change ou regarde en même temps : Différentiel, Bearing de centre, Straps et boulons neufs
 
@@ -171,7 +182,7 @@ Prix relevés le 29 décembre 2026, en dollars canadiens avant taxes. Les prix a
 - Signes : Le derrière chigne, limaille sur le bouchon
 - Cause : Roues qui patinent pis qui pognent d'un coup sur la glace ou la bouette
 - Si tu continues : L'essieu barre. Remorquage obligatoire.
-- Change ou regarde en même temps : Joint universel du driveshaft, Seals de roues, Huile de différentiel
+- Change ou regarde en même temps : Joints du driveshaft, Seals de roues, Huile de différentiel
 
 1. Barre l'autre essieu, chandelles, vide l'huile
 2. Sors les axes, débranche le driveshaft, dévisse la pumpkin
@@ -204,6 +215,19 @@ Prix relevés le 29 décembre 2026, en dollars canadiens avant taxes. Les prix a
 3. Regarde les tambours : fendus ou bleus, dehors
 4. Pose les bandes neuves, ressorts neufs, rouleaux graissés
 5. Ajuste la course, fais un test avant de charger
+
+### Hose de turbo ou d'eau
+
+- Signes : Ça suinte, la hose est molle ou gonflée
+- Cause : Vibration, frottement, vieux caoutchouc
+- Si tu continues : Elle pète. Pus d'eau ou pus de pression, t'arrêtes là.
+- Change ou regarde en même temps : Clamps neuves, Les autres hoses du même âge, Antigel
+
+1. Laisse refroidir, ouvre jamais une hose chaude
+2. Desserre les clamps, coupe la hose si elle colle
+3. Regarde où elle frottait, sinon la neuve va percer pareil
+4. Mets la neuve droite, clamps neuves
+5. Remplis si c'est l'eau, pars-le, check si ça coule
 
 ### Chambre à air de frein
 

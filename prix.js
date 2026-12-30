@@ -61,8 +61,8 @@ const PIECES=[
  {k:'uj',
   avec:['diff'],petit:['Bearing de centre','Straps et boulons neufs'],coup:{trans:8,diff:12},
   et:['Barre tes roues, transmission au neutre, chandelles','Débarque les straps, soutiens le driveshaft, il est pesant','Regarde le yoke : marqué, il va manger le neuf','Mets le neuf, garde les yokes en ligne','Graisse jusqu\'à temps que ça sorte des quatre bouts'],
-  n:'Joint universel du driveshaft',g:'trans',vie:220000,p:[265,337],h:1.5,fatal:1,
-  signe:'Ça cogne quand tu embrayes, ça vibre',cause:'Pas graissé, gros torque au départ',suite:'Le driveshaft tombe à terre.',src:['TruckSpring','https://www.truckspring.com/products/Universal-Joint-Spicer-Greaseable-SPL250__SPL250-3X.aspx']},
+  n:'Joints du driveshaft',g:'trans',vie:120000,p:[265,337],h:1.5,fatal:1,
+  signe:'T\'as du slack dans tes joints, ça cogne quand tu embrayes',cause:'Joint mal serré ou pas graissé, on-off sur le fuel contre le Jacob',suite:'Le driveshaft tombe à terre.',src:['TruckSpring','https://www.truckspring.com/products/Universal-Joint-Spicer-Greaseable-SPL250__SPL250-3X.aspx']},
  {k:'diff',
   avec:['uj'],petit:['Seals de roues','Huile de différentiel'],coup:{uj:20,pt:6},
   et:['Barre l\'autre essieu, chandelles, vide l\'huile','Sors les axes, débranche le driveshaft, dévisse la pumpkin','Regarde le bouchon magnétique pis le fond du housing, ramasse la limaille','Rentre la neuve avec le jack, silicone propre','Mets l\'huile, vérifie la barrure, fais un tour à vide'],
@@ -78,6 +78,10 @@ const PIECES=[
   et:['Barre les roues qui restent à terre, cage les spring brakes','Débarque les roues pis les tambours','Regarde les tambours : fendus ou bleus, dehors','Pose les bandes neuves, ressorts neufs, rouleaux graissés','Ajuste la course, fais un test avant de charger'],
   kit:2667,kh:21,n:'Freins, 6 essieux posés (tambours et bandes)',g:'frein',vie:130000,p:[6024,12905],h:0,pose:1,eff:'frein',
   signe:'Ça freine long, ça chauffe',cause:'Descentes au frein au lieu du Jacob',suite:'Pus de freins dans une descente chargé.',src:['Johnson & Towers (prix par essieu, É.-U., 2025)','https://www.johnsontowers.com/special-brake-drum-reman-shoe-kits/']},
+ {k:'hose',n:'Hose de turbo ou d\'eau',g:'sus',vie:120000,p:[190,484],h:1,fatal:1,
+  avec:[],petit:['Clamps neuves','Les autres hoses du même âge','Antigel'],coup:{},
+  et:['Laisse refroidir, ouvre jamais une hose chaude','Desserre les clamps, coupe la hose si elle colle','Regarde où elle frottait, sinon la neuve va percer pareil','Mets la neuve droite, clamps neuves','Remplis si c\'est l\'eau, pars-le, check si ça coule'],
+  signe:'Ça suinte, la hose est molle ou gonflée',cause:'Vibration, frottement, vieux caoutchouc',suite:'Elle pète. Pus d\'eau ou pus de pression, t\'arrêtes là.',src:['Big Rig World','https://bigrigworld.com/air-brake-engine-other-hoses.html']},
  {k:'ch',
   avec:['frein'],petit:['Slack adjuster','Hose d\'air'],coup:{frein:10},
   et:['Barre tes roues. Cage le ressort, ça peut tuer du monde','Débranche les hoses, débarque les deux nuts pis la pin','Regarde la tige : si elle est croche, le bracket a bougé','Pose la neuve, coupe la tige de la bonne longueur','Monte l\'air, check les fuites, mesure la course'],
@@ -106,7 +110,7 @@ const PIECES=[
  {k:'alt',
   avec:['bat'],petit:['Courroie et tensionneur'],coup:{bat:25},
   et:['Enlève le négatif des batteries','Détends la courroie, débranche les fils','Regarde la courroie : fendue, change-la','Pose le neuf, poulie en ligne','Pars-le : vise autour de 14 volts'],
-  n:'Alternateur',g:'elec',vie:360000,p:[443,614],h:1.5,cour:1,
+  n:'Alternateur',g:'elec',vie:190000,p:[443,614],h:1.5,cour:1,
   signe:'Les lumières baissent au ralenti',cause:'Poussière, courroie lousse, trop de lumières',suite:'Les batteries se vident, il meurt.',src:['Truck Service Co','https://store.truckserviceco.com/genuine-delco-remy-28si-new-alternator-1/']},
  {k:'dem',
   avec:['bat'],petit:['Câble du démarreur','Dents du flywheel à regarder'],coup:{bat:15},
@@ -121,4 +125,7 @@ const ENTRETIEN=[
  {k:'hdiff',et:['Barre tes roues, bac en dessous','Ôte les bouchons des deux différentiels','Regarde la limaille sur l\'aimant','Remets les bouchons, remplis jusqu\'au bord','Nettoie les reniflards'],n:'Huile de différentiels',km:193000,p:0,hr:1,coter:1,use:['diff'],d:'Environ 120 000 milles, source secondaire.',src:['Fleetrabbit','https://fleetrabbit.com/blogs/post/eaton-allison-transmission-fluid-pm']},
  {k:'valves',et:['Moteur frette, débranche les batteries','Débarque le cover de valves','Regarde les cames pis les rouleaux','Règle chaque cylindre au point avec la feeler gauge','Cover, gasket neuf, écoute-le'],n:'Réglage des valves',km:800000,h:10000,p:0,hr:3,use:['moteur','inj'],d:'Main-d\'oeuvre seulement.',src:['Cummins X15','https://mart.cummins.com/imagelibrary/data/assetfiles/0064269.pdf']},
  {k:'verif',n:'Vérification mécanique SAAQ',sem:26,p:250,hr:0,use:[],d:'Camion lourd, 210 à 250 $ chez un mandataire. Aux 6 mois dans le jeu.',src:['Certi-Centre','http://www.certicentre.com/inspections-mecaniques.aspx']}];
+// Conduite douce : ce qui sauve la réguine
+const DOUX=['Jacob toujours ouvert, joue avec 2, 4 ou 6 têtes pour ajuster ta descente','Pas de on-off sur le fuel à 6 têtes : la driveline mange les contre-coups','Petite vitesse, 10 PSI sur la pédale : ça use un peu, ça chauffe pas','Dans la planche à laver pis les têtes de roche, baisse tes têtes et mets un peu de frein','70 à 90 PSI, c\'est pour les urgences'];
+const FILPRIX=11; // union 4/0, 7,99 $ US chez FinditParts
 const ACOTER=['Radiateur','Filtre à air','Antigel','Huile de transmission et de différentiel','Amortisseurs et coussins d\'air','Slack adjusters','Bearings et seals de roues','Jantes et rechapage','Chaînes à neige','Phares et pare-brise','Poteaux et chaînes de trailer','Réparation de carrosserie après un renversement'];

@@ -11,8 +11,9 @@ Ouvre `index.html` dans un navigateur. Garde tous les fichiers dans le même dos
 | W ou flèche du haut | Gaz |
 | S | Clutch, juste pour partir |
 | A et D, ou les flèches | Tourner |
-| Espace | Frein |
-| X | Jacob |
+| Espace | Frein. Un petit coup donne 10 PSI, tiens-le pour monter à 90 |
+| X | Jacob : 6, 4, 2 têtes, fermé |
+| 1, 2, 3 | Jacob à 2, 4 ou 6 têtes. 0 le ferme |
 | Souris sur le bras | Changer de vitesse. Tiens-le ferme jusqu'au fond |
 | F | Haute ou basse |
 | R | Parler au CB |

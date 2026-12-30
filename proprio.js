@@ -1,7 +1,7 @@
 'use strict';
 /* ---------- Mode propriétaire : la caisse, l'usure, les bris, la bible ---------- */
 window.PROP=(()=>{
-if(save.pr){save.pr.j=save.pr.j||{};if(save.pr.r&&!save.pr.r.conso)Object.assign(save.pr.r,{conso:PRIX.conso,tonnes:PRIX.tonnes,ryth:PRIX.voy})}
+if(save.pr){for(const p of PIECES)if(save.pr.e&&!save.pr.e[p.k])save.pr.e[p.k]=[70,1];save.pr.j=save.pr.j||{};if(save.pr.r&&!save.pr.r.conso)Object.assign(save.pr.r,{conso:PRIX.conso,tonnes:PRIX.tonnes,ryth:PRIX.voy})}
 const S=()=>save.pr,on=()=>!!(S()&&S().on&&S().camion!=null&&!S().fail),PC=k=>PIECES.find(p=>p.k===k);
 const $$=v=>Math.round(v).toLocaleString('fr-CA')+' $',nb=v=>Math.round(v).toLocaleString('fr-CA'),dec=(v,n=2)=>v.toFixed(n).replace('.',',');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -52,11 +52,12 @@ function effets(){const b=S().b,q=e=>PIECES.some(p=>p.eff===e&&b[p.k]);P.pfo=q('
 function signe(){if(!T)return;const b=PIECES.find(p=>S().b[p.k]);const f=PIECES.filter(p=>S().e[p.k][0]<30).sort((a,b)=>S().e[a.k][0]-S().e[b.k][0])[0];const h=ENTRETIEN.find(x=>ratio(x)>=1.05);
  const t=b?`Tu roules avec ça de cassé : ${b.n.toLowerCase()}`:f?f.signe:h?`En retard : ${h.n.toLowerCase()}`:'';if(t)cb(t,1)}
 function tick(dt){if(!T||P.over||mode!=='play')return;const v=Math.abs(P.v);if(!T.dit&&P.run){T.dit=1;signe()}
- if(v>1){T.t+=dt;T.m+=v*dt;if(inp.fr)T.fr+=v*dt;if(inp.gaz&&!inp.clu&&P.gear>2&&P.rpm<.6)T.lug+=dt;if(P.gear>0&&!inp.clu&&P.rpm>1.02)T.rev+=dt;T.vib+=P.vib*dt}
+ if(v>1){T.t+=dt;T.m+=v*dt;if(P.pb)T.fr+=v*dt*P.pb*Math.min(1.4,v/8)*2.2;if(P.jk===3&&!P.pb&&P.vib>.4)T.raide=(T.raide||0)+dt;if(inp.gaz&&!inp.clu&&P.gear>2&&P.rpm<.6)T.lug+=dt;if(P.gear>0&&!inp.clu&&P.rpm>1.02)T.rev+=dt;T.vib+=P.vib*dt}
  if(P.bump>T.lb+.12)T.trou+=P.bump;T.lb=P.bump;
  if(P.pne){P.vib=Math.max(P.vib,Math.min(.8,v/9));P.v*=Math.exp(-dt*.045)}
  if(T.bris&&P.s>T.bris.s){const p=PC(T.bris.k);S().b[p.k]=1;S().e[p.k][0]=0;T.casse=p.k;T.bris=null;choc(p.k);snd.grind();shake=Math.max(shake,.7);keep();
   if(p.fatal){finish('bris');return}effets();say(`${p.n} : cassé !`,3);cb(p.suite,1)}}
+function fil(){if(T)T.dep+=FILPRIX}
 function depanne(){if(T){T.dep+=PRIX.remorque;}}
 const choc=k=>{const s=S(),c=PC(k).coup;for(const a in c)if(!s.b[a]){s.e[a][0]=Math.max(3,s.e[a][0]-c[a]);s.j[a]=k}};
 /* ---------- Fin de voyage : la paye, les dépenses, l'usure ---------- */
@@ -69,8 +70,8 @@ function fin(over){const box=$('argent');box.hidden=true;$('baff').hidden=true;i
  const rem=arr?PRIX.remorque*3+PRIX.remKm*r.km:vir?PRIX.recup:0,dep=t.dep;
  const net=paie-dies-men-fixe-rem-dep;
  // usure
- const F={mot:1+1.6*lug+2.2*rev,emb:1+1.8*lug+P.dents*.05,trans:1+.8*lug+P.dents*.12,sus:clamp(.75+t.trou*.1+vib*1.1,.75,3),frein:clamp(.55+4*x,.55,3.2),pneu:clamp(.8+t.trou*.06+vib*.7,.8,2.4),elec:W.c.snow?1.35:1};
- for(const p of PIECES){const e=s.e[p.k];let f=F[p.g]*e[1]*(s.j[p.k]?1.6:1);for(const m of ENTRETIEN)if(m.use.includes(p.k)){const q=ratio(m);if(q>1)f*=1+2.2*Math.min(3,q-1)+.3}
+ const F={mot:1+1.6*lug+2.2*rev,emb:1+1.8*lug+P.dents*.05,trans:1+.8*lug+P.dents*.12,choc:1+Math.min(1.8,(P.cc||0)*.09+(t.raide||0)*.05),sus:clamp(.75+t.trou*.1+vib*1.1,.75,3),frein:clamp(.55+4*x,.55,3.2),pneu:clamp(.8+t.trou*.06+vib*.7,.8,2.4),elec:W.c.snow?1.35:1};
+ for(const p of PIECES){const e=s.e[p.k];let f=F[p.g]*(p.g==='trans'?F.choc:1)*e[1]*(s.j[p.k]?1.6:1);for(const m of ENTRETIEN)if(m.use.includes(p.k)){const q=ratio(m);if(q>1)f*=1+2.2*Math.min(3,q-1)+.3}
   e[0]=clamp(e[0]-100*km/p.vie*f,0,100)}
  const cut=(k,v)=>{s.e[k][0]=clamp(s.e[k][0]-v,0,100)};
  cut('trans',P.dents*1.1);cut('pd',P.hits*2);cut('ch',P.hits*2.5);if(s.b.turbo||s.b.inj)cut('moteur',12*sem);
@@ -82,7 +83,7 @@ function fin(over){const box=$('argent');box.hidden=true;$('baff').hidden=true;i
  note(`${n>PRIX.voy?'Mois':n>1?'Semaine':'Voyage'} sur ${W.c.nom} : ${net<0?'':'+'}${$$(net)}`);keep();
  if(over==='bris'){const p=PC(t.casse);$('ft').textContent='Arrêté sur le bord du chemin';$('fp').textContent=`${p.n} : cassé. ${p.suite} Le towing s'en vient.`}
  const per=susp?'Tes deux semaines off':n>PRIX.voy?'Ton mois de propriétaire':n>1?'Ta semaine de propriétaire':'Ton voyage de propriétaire',L=[[`Paye, ${dec(voy,voy%1?1:0)} voyage${voy>=2?'s':''}`,paie],[`Diesel, ${nb(lit)} L`,-dies],['Paiement du camion',-men],['Assurance et plaque',-fixe],rem?[vir?'Récupération':'Remorquage',-rem]:0,dep?['Dépannage',-dep]:0].filter(Boolean);
- box.innerHTML=`${gg?`<p class="ga">${$$(PRIX.objectif)} dans la caisse : t'as gagné, t'es un vrai propriétaire.</p>`:''}<h3>${per}</h3><table>${L.map(([a,b])=>`<tr><td>${a}</td><td>${$$(b)}</td></tr>`).join('')}<tr class="tot"><td>Il te reste</td><td class="${net<0?'neg':''}">${$$(net)}</td></tr><tr><td>Dans la caisse</td><td>${$$(s.cash)}</td></tr></table>${!susp&&!vir&&!arr&&n>=PRIX.voy?`<p>À salaire, ces ${nb(PRIX.semaine*sem)} heures-là t'auraient donné ${$$(gage(sem))} brut.</p>`:''}${cass.length?`<p class="al">Cassé dans la cour : ${cass.map(p=>p.n.toLowerCase()).join(', ')}.</p>`:''}${x>.25?'<p>Tu freines beaucoup. Laisse le Jacob travailler, tes bandes vont durer plus longtemps.</p>':lug>.2?'<p>Trop de temps en bas de 1600 tours, le moteur pis la clutch mangent la claque.</p>':vib>.45?'<p>Les bosses à cette vitesse-là, c\'est tes lames pis tes pneus qui payent.</p>':''}`;
+ box.innerHTML=`${gg?`<p class="ga">${$$(PRIX.objectif)} dans la caisse : t'as gagné, t'es un vrai propriétaire.</p>`:''}<h3>${per}</h3><table>${L.map(([a,b])=>`<tr><td>${a}</td><td>${$$(b)}</td></tr>`).join('')}<tr class="tot"><td>Il te reste</td><td class="${net<0?'neg':''}">${$$(net)}</td></tr><tr><td>Dans la caisse</td><td>${$$(s.cash)}</td></tr></table>${!susp&&!vir&&!arr&&n>=PRIX.voy?`<p>À salaire, ces ${nb(PRIX.semaine*sem)} heures-là t'auraient donné ${$$(gage(sem))} brut.</p>`:''}${cass.length?`<p class="al">Cassé dans la cour : ${cass.map(p=>p.n.toLowerCase()).join(', ')}.</p>`:''}${x>.25?'<p>Tu freines beaucoup. Laisse le Jacob travailler, tes bandes vont durer plus longtemps.</p>':P.cc>4?'<p>Trop de on-off dans les côtes : tes joints pis tes gears mangent les contre-coups. Joue avec tes têtes de Jacob.</p>':lug>.2?'<p>Trop de temps en bas de 1600 tours, le moteur pis la clutch mangent la claque.</p>':vib>.45?'<p>Les bosses à cette vitesse-là, c\'est tes lames pis tes pneus qui payent.</p>':''}`;
  box.hidden=false;$('baff').hidden=false;$('baff').textContent=afaire()?`Au garage, ${afaire()} chose${afaire()>1?'s':''} à faire`:'Au garage'}
 /* ---------- Écrans ---------- */
 function bloque(){if(V!==CAMION||!S()||!S().on)return false;if(S().camion==null||S().fail){ouvre('caisse');return true}const f=fatals();if(f.length){avisTxt=`Tu peux pas partir : ${f.map(p=>p.n.toLowerCase()).join(', ')}. Répare avant.`;ouvre('pieces');return true}return false}
@@ -114,7 +115,7 @@ function camionSvg(){const z={mot:[238,40,58,34],air:[300,56,16,22],emb:[196,82,
  <path d="M200 94V38H240V56H300Q314 58 314 72V96H200Z" fill="${esc(save.col)}" stroke="#d8d5cf" stroke-width="1.5"/><path d="M212 44H236V62H212Z" fill="#9fd0e6"/><path d="M196 94V18" stroke="#d8d5cf" stroke-width="5"/><rect x="314" y="62" width="5" height="32" fill="#d8d5cf"/>
  ${[38,68,98,206,234,300].map(x=>R(x,'#8c8780')).join('')}${pt('mot',280,72)}${pt('air',304,84)}${pt('emb',250,96)}${pt('sus',150,99)}${pt('frein',68,110)}${pt('pneu',38,110)}${pt('elec',222,78)}</svg>`}
 const fiche=p=>{const s=S(),y=sysDe(p),v=s.e[p.k][0],b=s.b[p.k];return`<details class="fi" style="--a:${SYS[y][1]};--f:${SYS[y][2]}"><summary>${dessin(p.k,y,56)}<b>${p.n}<small>${b?'Cassé':'État '+Math.round(v)+' %'}</small></b><span>${p.p.length>1?`${nb(p.p[0])} à<br>${$$(p.p[1])}`:$$(p.p[0])}</span></summary><dl class="bi"><div class="sg"><dt>Signes</dt><dd>${p.signe}</dd></div><div><dt>Cause</dt><dd>${p.cause}</dd></div>${Object.keys(p.coup).length?`<div><dt>Ça mange le coup avec</dt><dd>${Object.keys(p.coup).map(a=>PC(a).n).join(', ')}</dd></div>`:''}<div class="rg"><dt>Si tu continues</dt><dd>${p.suite}</dd></div><div><dt>Au garage</dt><dd>${p.pose?'Pose comprise dans le prix':`${dec(p.h,p.h%1?2:0)} h, soit ${$$(p.h*s.r.garage)} (heures estimées)`}</dd></div><div><dt>Fait par toi</dt><dd>${$$(pieceSeule(p,0))} de pièces, ${dec(heures(p)*1.5,1)} h (estimation)</dd></div><div><dt>Dure environ</dt><dd>${nb(p.vie)} km (estimation)</dd></div><div><dt>Prix vu chez</dt><dd>${lien(p.src)}</dd></div></dl><h4>Étape par étape</h4><ol class="etp">${p.et.map(t=>`<li>${t}</li>`).join('')}</ol><div class="jau"><b>Change ou regarde en même temps</b><br>${[...suites(p.k).map(y=>y.n),...p.petit].join(', ')}</div><label>Mon prix à moi, pièce seulement<input type="number" inputmode="decimal" min="0" data-mp="${p.k}" value="${s.mp[p.k]||''}" placeholder="${Math.round(p.p[0])}"></label></details>`};
-function bible(){const ks=Object.keys(SYS);return`<h2>La bible du 110 000 livres</h2>${camionSvg()}<div class="fil" role="group" aria-label="Choisir un système">${ks.map(k=>`<button data-a="sys" data-k="${k}" aria-pressed="${filtre===k}" style="--a:${SYS[k][1]};--f:${SYS[k][2]}">${SYS[k][0]}</button>`).join('')}</div>
+function bible(){const ks=Object.keys(SYS);return`<h2>La bible du 110 000 livres</h2>${camionSvg()}${!filtre?`<div class="dx"><b>Conduis doux, la réguine va durer</b><ul>${DOUX.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}<div class="fil" role="group" aria-label="Choisir un système">${ks.map(k=>`<button data-a="sys" data-k="${k}" aria-pressed="${filtre===k}" style="--a:${SYS[k][1]};--f:${SYS[k][2]}">${SYS[k][0]}</button>`).join('')}</div>
  ${ks.filter(k=>k!=='soin'&&(!filtre||filtre===k)).map(k=>`<h3 class="sy" style="--a:${SYS[k][1]}">${SYS[k][0]}</h3>${PIECES.filter(p=>sysDe(p)===k).map(fiche).join('')}`).join('')}
  ${!filtre||filtre==='soin'?`<h3 class="sy" style="--a:${SYS.soin[1]}">Entretien à prévoir</h3>${ENTRETIEN.map(x=>`<div class="in">${dessin(x.k,'soin',48)}<div><b>${x.n}</b><br>${[x.km&&nb(x.km)+' km',x.h&&nb(x.h)+' h',x.sem&&'6 mois'].filter(Boolean).join(' ou ')}. ${lien(x.src)}</div></div>`).join('')}`:''}
  ${!filtre?`<h3 class="sy" style="--a:#ffb98f">Prix à coter</h3><p>J'ai pas trouvé de prix fiable pour ça. Demande à ton garage :</p><ul>${ACOTER.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}`}
@@ -131,5 +132,5 @@ $('affaire').addEventListener('click',e=>{if(GAR.G){GAR.clic(e);return}const b=e
  else if(a==='vend'){if(confirme==='vend'){confirme='';S().camion=null;S().fail=0;keep();dessine();$('affaire').scrollTop=0}else{confirme='vend';dessine();$('affaire').scrollTop=y}}bouton()});
 $('affaire').addEventListener('change',e=>{const t=e.target,v=parseFloat(t.value);if(t.dataset.mp){if(v>0)S().mp[t.dataset.mp]=v;else delete S().mp[t.dataset.mp]}else if(t.dataset.r){const k=t.dataset.r,ok=v>=0&&isFinite(v)&&(k==='comp'||v>0);if(ok)S().r[k]=k==='km'?clamp(v,1,1500):v;if(k==='km'&&ok)S().r.tarif=tarif(S().r.km);const y=$('affaire').scrollTop;dessine();$('affaire').scrollTop=y}keep()});
 $('bprop').onclick=()=>{if(S()&&S().camion!=null&&!S().on){S().on=1;keep()}ouvre('caisse')};$('baffok').onclick=()=>{show('pick');list()};$('baff').onclick=()=>ouvre(PIECES.some(p=>S().b[p.k])?'pieces':ENTRETIEN.some(x=>ratio(x)>=1)?'entretien':'caisse');
-return{on,debut,tick,fin,bloque,bouton,depanne,ouvre,ratio,get T(){return T}}})();
+return{on,fil,debut,tick,fin,bloque,bouton,depanne,ouvre,ratio,get T(){return T}}})();
 PROP.bouton();

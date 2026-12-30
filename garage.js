@@ -1,7 +1,7 @@
 'use strict';
 /* ---------- Dessins de la bible et garage du propriétaire ---------- */
 const SYS={mot:['Moteur','#ff8a3d','#4a2110'],air:['Air','#5ec8ff','#10344a'],emb:['Entraînement','#c79bff','#33204f'],sus:['Suspension','#7fdc8a','#173d22'],frein:['Freins','#ff6b6b','#4d1719'],pneu:['Pneus','#d9d2c5','#3a352e'],elec:['Électrique','#ffd84a','#453707'],soin:['Entretien','#5fe0c8','#0f3d37']};
-const sysDe=p=>p.k==='comp'?'air':p.g==='trans'?'emb':p.g;
+const sysDe=p=>p.k==='comp'||p.k==='hose'?'air':p.g==='trans'?'emb':p.g;
 // chaque dessin tient dans 64 x 64 ; a = couleur du système, b = métal clair, c = métal foncé
 const DESS=(()=>{const C=(x,y,r,f,s='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${s}/>`,R=(x,y,w,h,f,r=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`,L=(d,c,w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,F=(d,f)=>`<path d="${d}" fill="${f}"/>`;
 const dents=(x,y,r,n,c)=>[...Array(n)].map((_,i)=>`<rect x="${x-2.2}" y="${y-r-3}" width="4.4" height="7" fill="${c}" transform="rotate(${i*360/n} ${x} ${y})"/>`).join('')+C(x,y,r,c);
@@ -20,6 +20,7 @@ return{
  diff:(a,b,c)=>R(2,28,60,9,b)+C(32,32,18,a)+C(32,32,12,c)+C(32,32,5,b)+[0,1,2,3,4,5,6,7].map(i=>C((32+Math.cos(i*PI/4)*15).toFixed(1),(32+Math.sin(i*PI/4)*15).toFixed(1),1.6,c)).join(''),
  lame:(a,b,c)=>[0,1,2,3].map(i=>`<path d="M${6+i*6} ${24+i*6}Q32 ${40+i*5} ${58-i*6} ${24+i*6}" stroke="${i%2?b:a}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')+R(27,28,10,28,c)+C(6,22,4,c)+C(58,22,4,c),
  frein:(a,b,c)=>C(32,32,26,c)+L('M16 48A22 22 0 0 1 16 16',a,8)+L('M48 16A22 22 0 0 1 48 48',a,8)+C(32,32,9,b)+L('M22 14L42 14',b,3),
+ hose:(a,b,c)=>L('M12 14V30Q12 48 30 48H52',c,17)+L('M12 14V30Q12 48 30 48H52',a,12)+R(3,16,18,5,b,1)+R(43,39,5,18,b,1)+C(40,20,4,'#5ec8ff')+C(50,28,3,'#5ec8ff'),
  ch:(a,b,c)=>R(10,16,28,32,a,9)+R(22,14,4,36,c,1)+R(38,29,18,6,b)+C(56,32,4,c)+L('M16 16V7H26',c,4),
  pd:(a,b)=>roue(32,32,26,a,b),pt:(a,b)=>roue(21,32,19,a,b)+roue(45,32,17,a,b),pr:(a,b)=>roue(16,34,13,a,b)+roue(32,34,13,a,b)+roue(48,34,13,a,b)+R(4,12,56,6,a),
  bat:(a,b,c)=>R(8,20,48,34,c,4)+R(8,20,48,10,a,4)+R(15,13,9,8,'#ff5a4a')+R(40,13,9,8,b)+L('M16 42H24M20 38V46M40 42H48',b,3),
