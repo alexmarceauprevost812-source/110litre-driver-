@@ -845,7 +845,7 @@ function filSuite(){if(!P||!P.mort||P.v)return;P.t+=15;snd.clunk();if(++P.fait<4
 /* Rare, mais ça arrive : un gars pas à l'écoute sort de la courbe. Freine au boutte, ça passe proche du face à face */
 function faceAFace(e,gap,v,dt){if(gap<=0||e.fd)return;const nez=gap-13.7;
  if(!e.fr&&gap<150&&P.run){e.fr=1;e.vu=1;say('FREINE ! Y en a un dans face !',2.6);snd.horn(1);setTimeout(()=>snd.horn(0),900);shake=Math.max(shake,.5)}
- if(e.fr){e.cl=nez;if(P.pb>.6)shake=Math.max(shake,.16);if(Math.abs(v)<.4&&e.u<.5&&nez<70){e.fd=1;P.face=Math.max(.5,nez);say(nez<6?`Ouf ! ${nez.toFixed(1).replace('.',',')} mètre${nez<2?'':'s'} du face à face`:`T'as arrêté à temps, ${Math.round(nez)} mètres entre vous deux`,3.4);cb('Hey, scuse ! Ma radio était fermée. J\'recule au parking')}}}
+ if(e.fr){e.cl=nez;if(P.pb>.6)shake=Math.max(shake,.16);if(Math.abs(v)<.4&&e.u<.5&&nez<70){e.fd=1;const bang=nez<.3||e.hitT;P.face=bang?-1:nez;say(bang?'Face à face ! Les deux bumpers se sont touchés':nez<6?`Ouf ! ${nez.toFixed(1).replace('.',',')} mètre${nez<2?'':'s'} du face à face`:`T'as arrêté à temps, ${Math.round(nez)} mètres entre vous deux`,3.4);cb(bang?'Es-tu correct ? Ma radio était fermée. J\'recule au parking':'Hey, scuse ! Ma radio était fermée. J\'recule au parking')}}}
 /* Le Cat peut virer à 2300 en poussant, mais jamais sur le Jacob : les rockers sautent. Le Cummins, lui, s'en fout. */
 function rockers(dt,jk){P.rk=(P.rk||0)+dt*clamp((P.rpm-.9)/.1,0,1.5)*(.4+.2*jk);if(P.rk<2.2){if(msgT<=0)say('Trop de tours sur le Jacob ! Les rockers du Cat vont sauter',1.4);return}
  P.noj=1;P.pfo=.6;snd.grind();snd.thud(1.2);shake=Math.max(shake,.9);say('Les rockers ont sauté ! Pus de Jacob, pus de force',3.6);cb('Jamais à 2300 sur le Jacob avec un Cat',1);window.PROP&&PROP.rock()}
