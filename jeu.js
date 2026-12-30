@@ -456,7 +456,7 @@ function cb(t,moi){const e=$('cb');e.textContent=(moi?'Toi : ':'CB : ')+t;e.clas
 function annonce(){if(!P||mode!=='play'||P.over)return;const c=W.c;cb(V===CAMION?`Chargé au ${kmTxt(P.s)}, j'm'en viens`:`Pickup au ${kmTxt(P.s)}, j'm'en viens`,1);let n=0;for(const e of W.ents)if(e.kind!=='moose'&&e.kind!=='devant'&&!e.done&&e.s-P.s<520&&e.s>P.s){e.flee=1;n++}
  if(n)setTimeout(()=>{if(mode==='play'&&!P.over)cb("10-4, j'me tasse")},1500)}
 /* Le bois fait 110 000 livres. Fraîchement coupé ou gorgé d'eau, il pèse plus. Camion et trailer vides : 47 800 livres. */
-const TARE=47800,LIMP=[144000,158000,172000],amendeDe=ex=>{const t=Math.floor(ex/2204.6);return 2*(300+(t>10?100:75)*Math.max(1,t))},bois=c=>+(c.wet?1.12+Math.random()*.08:c.snow?1+Math.random()*.1:.975+Math.random()*.1).toFixed(3),livres=()=>Math.round(P.logs*191*P.m/100)*100,espace=v=>v.toLocaleString('fr-CA');
+const TARE=47800,LIMP=172000,amendeDe=ex=>{const t=Math.floor(ex/2204.6);return 2*(300+(t>10?100:75)*Math.max(1,t))},bois=c=>+(c.wet?1.12+Math.random()*.08:c.snow?1+Math.random()*.1:.975+Math.random()*.1).toFixed(3),livres=()=>Math.round(P.logs*191*P.m/100)*100,espace=v=>v.toLocaleString('fr-CA');
 const sorte=()=>P.m>1.11?'du sapin gorgé d\'eau':P.m>1.03?'du bois frais coupé':'du bois sec';
 function reset(){
  const c=W.c;V=c.v;const q=at(W,22,c.main?2.6:0);
@@ -490,7 +490,7 @@ function chargeStart(){P.d=W.c.main?2.6:0;const z=new T.Matrix4().makeScale(0,0,
 function verse(k){const b=pan[k%3],i0=(k/3|0)*48;for(let i=i0;i<i0+48;i++)trailer.inst.setMatrixAt(b[i],trailer.mats[b[i]]);trailer.inst.instanceMatrix.needsUpdate=true;P.logs+=48}
 function chargeFin(){while(P.ch.n<NCH){verse(P.ch.n);P.ch.n++}P.ch.fini=1;P.ch.t=0;$('bsaute').hidden=$('bassez').hidden=true;pese()}
 function chargeStop(){const c=P.ch;if(!c||c.fini||c.n<8)return;const k=c.n+(c.v?1:0);const dedans=new Set();for(let j=0;j<k;j++)for(let i=(j/3|0)*48;i<(j/3|0)*48+48;i++)dedans.add(pan[j%3][i]);P.ord=logOrder.filter(x=>dedans.has(x[0]));P.log0=P.logs;c.n=NCH;c.fini=1;c.t=0;$('bsaute').hidden=$('bassez').hidden=true;pese()}
-const pese=()=>{const t=livres()+TARE;say(`Balance : ${espace(t)} livres, ${sorte()}${t>LIMP[2]?`. ${espace(t-LIMP[2])} de trop pour les ponts !`:''}`,3.6)};
+const pese=()=>{const t=livres()+TARE;say(`Balance : ${espace(t)} livres, ${sorte()}${t>LIMP?`. ${espace(t-LIMP)} de trop pour les ponts !`:''}`,3.6)};
 function charge(dt){
  const c=P.ch;c.t+=dt;P.rpm+=(.29+inp.gaz*.5-P.rpm)*Math.min(1,dt*4);P.bump*=Math.exp(-dt*6);P.vib*=Math.exp(-dt*4);P.st+=((inp.kl||inp.kr?inp.kr-inp.kl:inp.stT)-P.st)*Math.min(1,dt*5);P.ay=0;
  const sg=x=>new T.Vector3(x[0],x[1],x[2]);
@@ -583,7 +583,7 @@ function step(dt){
  chk(P.H,V.hit);if(isT)chk(P.Ht,[[4,1.25],[8,1.25],[12,1.25]]);
  // règlements
  if(isT){const kh=Math.abs(v)*3.6,pt=W.ponts.find(([a,b])=>P.s>a-2&&P.s<b+2);
-  if(pt){P.pm=Math.max(P.pm||0,kh);if(P.ptv!==pt[0]){P.ptv=pt[0];const ex=livres()+TARE-LIMP[P.bq];if(ex>0){if(Math.random()<.5){const a=amendeDe(ex);P.amende+=a;avis(`Contrôleur au pont : ${espace(ex)} livres de trop, ${espace(a)} $ d'amende`,'poids')}else say(`${espace(ex)} livres de trop sur le pont. Personne t'a vu, c'te fois-ci`,2.6)}}if(kh>=37&&!P.susp){P.susp=Math.round(kh);avis(`${P.susp} sur le pont ! 2 semaines off, pas de salaire`,'pont')}else if(kh>31.5&&P.pw<=0){say('30 sur le pont, ralentis !',1.3);P.pw=3}}else{const nx=W.ponts.find(([a])=>a>P.s&&a-P.s<150);if(nx&&P.pw<=0){const ex=livres()+TARE-LIMP[P.bq];if(ex>0&&P.bq<2&&livres()+TARE<=LIMP[2]){say('Pont en avant : descends tes béquilles',1.8);P.pw=5}else if(kh>34){say('Pont en avant : 30 max',1.6);P.pw=5}}}P.pw=(P.pw||0)-dt;
+  if(pt){P.pm=Math.max(P.pm||0,kh);if(P.ptv!==pt[0]){P.ptv=pt[0];if(P.bq<2&&Math.random()<.08){const a=amendeDe(0);P.amende+=a;avis(`Contrôleur au pont : chargé avec les béquilles en l'air, ${espace(a)} $ d'amende`,'poids')}}if(kh>=37&&!P.susp){P.susp=Math.round(kh);avis(`${P.susp} sur le pont ! 2 semaines off, pas de salaire`,'pont')}else if(kh>31.5&&P.pw<=0){say('30 sur le pont, ralentis !',1.3);P.pw=3}}else{const nx=W.ponts.find(([a])=>a>P.s&&a-P.s<150);if(nx&&P.pw<=0){if(P.bq<2){say('Pont en avant : 30 max, pis descends tes béquilles',1.8);P.pw=5}else if(kh>34){say('Pont en avant : 30 max',1.6);P.pw=5}}}P.pw=(P.pw||0)-dt;
   if(c.main&&kh>71.5){P.spd+=dt;if(P.spd>2.5){P.spd=-14;avis('La loi, c\'est 70 sur la gravelle','vitesse')}}else if(P.spd>0)P.spd=0;else P.spd=Math.min(0,P.spd+dt);
   if(P.gear===0&&kh>18){P.neu+=dt;if(P.neu>3.2){P.neu=-9;avis('Jamais de neutre en roulant ! Remets-le en vitesse','neutre')}}else if(P.neu>0)P.neu=0;else P.neu=Math.min(0,P.neu+dt)}
  // charge
@@ -631,7 +631,7 @@ function step(dt){
  P.pitch+=(Math.atan2(yf-yb,b1-f1)-P.pitch)*k;const y0=yb+(yf-yb)*(0-b1)/(f1-b1);P.y+=(y0-P.y)*Math.min(1,dt*16);
  P.bump*=Math.exp(-dt*7);P.roll+=(clamp(Math.atan2(yr-yl,2),-.25,.25)*.8+(isT?0:P.ay*.014)-P.roll)*Math.min(1,dt*7);
  if(isT){P.yt=mix(P.yt??P.y,gy(11,P.Ht),Math.min(1,dt*14))}
- if(window.PROP)PROP.tick(dt);if(mode==='fin')return;P.spin+=v*dt;if(P.s>=c.L&&!P.over&&mode==='play')finish();
+ if(window.PROP)PROP.tick(dt);if(mode==='fin')return;P.spin+=v*dt;if(P.s>=c.L&&!P.over&&mode==='play'){const ex=isT?livres()+TARE-LIMP:0;if(ex>0){P.trop=ex;avis('Trop pesant à la balance','poids');if(Math.random()<.08)P.amende+=amendeDe(ex)}finish()}
  // poussière
  if(Math.abs(v)>4&&!c.nuit&&!c.wet){P.du=(P.du||0)+dt*(1+Math.abs(v)*.7);if(P.du>1){P.du=0;const d=dust.find(d=>d.t>=d.L)||dust[0],o=isT?12:2,sd=Math.random()<.5?-1:1,ang=isT?P.Ht:P.H;d.t=0;d.L=1.6;d.m.visible=true;d.m.position.set(P.x-Math.sin(ang)*o+Math.cos(ang)*sd,gy(o,ang)+.4,P.z+Math.cos(ang)*o+Math.sin(ang)*sd);d.v.set(Math.random()-.5,.8,Math.random()-.5);d.a=.32*Math.min(1,v/16)}}
 }
@@ -679,7 +679,7 @@ let hudT=0;
 function hud(dt){
  $('kmh').textContent=Math.round(Math.abs(P.v)*3.6);drawKnob();$('gear').textContent=P.gear<0?'R':P.gear||'N';$('nt').setAttribute('transform',`rotate(${clamp(P.rpm*V.red/(V===CAMION?2600:6000),0,1)*260-130})`);$('ns').setAttribute('transform',`rotate(${clamp(Math.abs(P.v)*3.6/(V===CAMION?100:130),0,1)*260-130})`);$('wheel').style.transform=`rotate(${P.st*130}deg)`;
  hudT-=dt;if(hudT>0)return;if(poste.visible)gpT.needsUpdate=true;hudT=.1;const c=W.c;$('rt').textContent=Math.round(P.rpm*V.red/50)*50;
- if(V===CAMION){const n=$('ndl');n.style.left=clamp(50-P.tilt/.2*50,3,97)+'%';n.style.background=Math.abs(P.tilt)>.1?'#ff5a36':'#fbeee2';$('load').innerHTML=`<b>${espace(livres()+TARE)}</b> lb<span style="${livres()+TARE>LIMP[P.bq]?'color:#ff8a66':'opacity:.7'}"> / ${espace(LIMP[P.bq])}</span>${P.dents?` &nbsp; ${P.dents}/8 guilles`:''}${P.inf.length?` &nbsp; ${P.inf.length} avis`:''}`}else $('load').innerHTML=`<b>${P.hits}</b> ${P.hits>1?'accrochages':'accrochage'}`;
+ if(V===CAMION){const n=$('ndl');n.style.left=clamp(50-P.tilt/.2*50,3,97)+'%';n.style.background=Math.abs(P.tilt)>.1?'#ff5a36':'#fbeee2';$('load').innerHTML=`<b>${espace(livres()+TARE)}</b> lb<span style="${livres()+TARE>LIMP||P.bq<2?'color:#ff8a66':'opacity:.7'}"> / ${P.bq<2?'béquilles levées':espace(LIMP)}</span>${P.dents?` &nbsp; ${P.dents}/8 guilles`:''}${P.inf.length?` &nbsp; ${P.inf.length} avis`:''}`}else $('load').innerHTML=`<b>${P.hits}</b> ${P.hits>1?'accrochages':'accrochage'}`;
  {const m=(i,v)=>$(i).setAttribute('transform',`rotate(${clamp(v,0,1)*180-90})`);m('m1',P.bst);m('m2',P.air);m('m3',.35+P.heat*.6);const s=Math.round(Math.tan(P.pitch)*100);$('lcd').textContent=s>1?`CÔTE ${s} %`:s<-1?`DESC ${-s} %`:'PLAT';if(isT0()&&P.pb)$('lcd').textContent=`FREIN ${Math.round(P.pb*90)} PSI`}
  bar('bb',P.heat,P.heat>.7?'#ff5a36':'#fbeee2');$('prog').innerHTML=`<b>${(Math.max(0,c.L-P.s)/1000).toFixed(1).replace('.',',')}</b> km &nbsp; ${fmt(P.t)}${W.parcs.length?(a=>a?` &nbsp; P dans ${Math.max(0,Math.round((a-P.s)/10)*10)} m`:'')(W.parcs.find(a=>a>P.s-6)):''}`;
  // GPS
@@ -728,7 +728,7 @@ $('img').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createO
 $('noimg').onclick=()=>{save.img=null;keep();setImg(null);$('noimg').hidden=true};
 /* ---------- Commandes ---------- */
 const holdB=(id,on)=>{const b=$(id);const f=v=>e=>{e.preventDefault();if(v)try{b.setPointerCapture(e.pointerId)}catch(_){}b.classList.toggle('on',v);on(v?1:0)};b.addEventListener('pointerdown',f(true));for(const t of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,f(false))};
-const bqB=()=>{$('bbq').textContent=['Béquilles en l\'air','1 béquille à terre','2 béquilles à terre'][P?P.bq:2]};$('bbq').onclick=()=>{if(!P||V!==CAMION)return;P.bq=(P.bq+2)%3;bqB();snd.air();say(`${['Les 2 béquilles en l\'air','1 béquille à terre','2 béquilles à terre'][P.bq]} : ${espace(LIMP[P.bq])} livres max sur un pont`,2.2)};window.bqB=bqB;$('bassez').onclick=chargeStop;
+const bqB=()=>{$('bbq').textContent=['Béquilles en l\'air','1 béquille à terre','2 béquilles à terre'][P?P.bq:2]};$('bbq').onclick=()=>{if(!P||V!==CAMION)return;P.bq=(P.bq+2)%3;bqB();snd.air();say(`${['Les 2 béquilles en l\'air','1 béquille à terre','2 béquilles à terre'][P.bq]}${P.bq<2?'. Chargé, garde-les à terre le plus possible':` : ${espace(LIMP)} livres max sur un pont`}`,2.4)};window.bqB=bqB;$('bassez').onclick=chargeStop;
 const honk=v=>{snd.horn(v);if(v&&mode==='play')for(const e of W.ents)if(e.on&&!e.done&&e.s-P.s<130)e.flee=1};
 holdB('gaz',v=>inp.gaz=v);holdB('fr',v=>inp.fr=v);$('bfil').onclick=filSuite;$('bsaute').onclick=()=>{if(P.ch&&!P.ch.fini)chargeFin()};holdB('bhorn',honk);const jacB=()=>{$('jac').classList.toggle('on',!!inp.jk);$('jac').innerHTML=inp.jk?`Jacob<br>${inp.jk*2} têtes`:'Jacob<br>fermé'},jac=n=>{if(V!==CAMION)return;inp.jk=typeof n==='number'?n:(inp.jk+3)%4;jacB();snd.clunk()};window.jacB=jacB;$('jac').addEventListener('pointerdown',e=>{e.preventDefault();jac()});$('bcb').onclick=annonce;
 for(const[i,f]of[['up',()=>shift(1)],['dn',()=>shift(-1)],['rng',range]])$(i).addEventListener('pointerdown',e=>{e.preventDefault();f()});

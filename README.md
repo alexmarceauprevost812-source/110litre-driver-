@@ -36,7 +36,9 @@ Sur téléphone, tout se fait avec les boutons à l'écran.
 
 ## La loi des ponts
 
-Le pont prend 172 000 livres avec les 2 béquilles à terre, moins si tu les lèves. Arrête la pelle quand c'est assez pesant, sinon le contrôleur peut te pogner. Les limites avec les béquilles levées sont des estimations. L'amende suit l'ordre de grandeur du Code de la sécurité routière du Québec, doublée sur un pont.
+Le pont prend 172 000 livres avec les 2 béquilles à terre. Chargé, garde-les à terre le plus possible. Le poids est vérifié à la balance, à l'arrivée. Trop pesant, le surplus est pas payé, c'est noté à ton dossier et, des fois, y a une amende. Les montants sont des chiffres de jeu, dans l'ordre de grandeur du Code de la sécurité routière du Québec.
+
+Ce qui compte le plus sur le chantier, c'est la sécurité : 30 km/h sur les ponts. À 37, c'est deux semaines off sans paye.
 
 ## Le rond de course
 
