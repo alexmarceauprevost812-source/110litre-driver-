@@ -26,7 +26,7 @@ Sur téléphone, tout se fait avec les boutons à l'écran.
 
 ## Mon camion
 
-Trois modèles (classique, hors-route, long nez), Cummins 600 ou Caterpillar, tes couleurs, tes lumières, ton nom sur la porte. Le moteur change les prix de réparation, le son pis la conduite : gros torque à 1600 tours pour le Cummins, 1250 pour le Cat. Un moteur toffe environ 5 ans.
+Trois modèles (classique, hors-route, long nez), Cummins 600 ou Caterpillar, tes couleurs, tes lumières, ton nom sur la porte. Le moteur change les prix de réparation, le son pis la conduite : gros torque à 1600 tours pour le Cummins, qui monte vite en tours, 1250 pour le Cat, plus gros pis plus lent. Un moteur toffe environ 5 ans.
 
 ## Mode propriétaire
 

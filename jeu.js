@@ -589,7 +589,7 @@ function charge(dt){
 // l'auxiliaire : une boîte de gears derrière la transmission. Low 60 %, High 140 % (120 au bout) : estimations
 const AXN=['Low','Medium','High'],AXF=[.6,1,1.4],axf=()=>V===CAMION&&save.aux&&P?AXF[P.ax]:1;
 // gros torque : 1600 tours le Cummins, 1250 le Caterpillar. b, m : où il meurt, q : force au gros torque. En haut de 1600, les deux se valent
-const MT={cum:{t:1600,p:1600/2300,b:.3,m:.42,q:1},cat:{t:1250,p:1250/2300,b:.2,m:.32,q:1.08}},mt=()=>MT[save.mot]||MT.cum;
+const MT={cum:{t:1600,p:1600/2300,b:.3,m:.42,q:1,u:.95,d:.5,r:6,tb:3.4,cut:.36},cat:{t:1250,p:1250/2300,b:.2,m:.32,q:1.08,u:.48,d:.36,r:2.2,tb:1.9,cut:.5}},mt=()=>MT[save.mot]||MT.cum;
 const topOf=g=>(g<0?V.rev/3.6:V.tops[g-1]/3.6)*axf();
 function axB(){const on=!!(V===CAMION&&save.aux&&P);$('aux').hidden=!on;if(on)$('aux').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.x===P.ax));if(poste.ax){poste.ax.visible=on;poste.ax.rotation.x=on?(1-P.ax)*.42:0}}
 function aux(n){if(!P||P.over||P.ch||mode!=='play'||V!==CAMION||!save.aux||n<0||n>2||n===P.ax)return;const m=Math.abs(P.v)>1;
@@ -604,7 +604,7 @@ function shift(dir){
  if(n===-1&&P.v>.6){say('Arrête avant de reculer');return}
  if(n===1&&g===0&&P.v<-.6){say('Arrête avant de repartir');return}
  if(n>0&&P.v/topOf(n)>1.22){say('Trop vite, ça rentre pas');snd.grind();return}
- P.gear=n;P.sh=V.cut;snd.clunk();knob()}
+ P.gear=n;P.sh=V===CAMION?mt().cut:V.cut;snd.clunk();knob()}
 function range(){if(!P||mode!=='play'||V!==CAMION)return;P.hi=!P.hi;snd.air();$('rng').classList.toggle('hi',P.hi);$('rng').textContent=P.hi?'Haute':'Basse';drawStick();knob()}
 /* ---------- Bras de vitesse : on le tient, on le rentre au fond ---------- */
 const K={x:0,y:0,tx:0,ty:0,held:false,gr:0,blk:0,msg:0};
@@ -647,14 +647,14 @@ function step(dt){
  if(dec||g===0||P.sh>0||P.stall>0){rt=P.stall>0?0:Math.max(.29,g&&P.sh>0?clamp(P.v*dir/topOf(g),.29,1.05):.29+gz*.55)}
  else{const top=topOf(g),w=P.v*dir/top;rt=clamp(w,.29+gz*.12*(w<.4),1.12);
   const K=mt();let tq=isT?(w<K.b?.85:w<K.p?mix(.34,K.q,Math.pow((w-K.b)/(K.p-K.b),1.25)):mix(K.q,.84,(w-K.p)/(1-K.p))):w<.3?.85:w<.6?mix(.85,1,(w-.3)/.3):mix(1,.86,(w-.6)/.4);if(w>1)tq*=clamp(1-(w-1)*28,0,1);if(g>V.split&&w<(isT?K.m:.42))tq*=.45;else if(g>2&&w<.3)tq*=.6;
-  const kp=(P.pfo||1)/P.m*V.k*(isT?1+.55*(1-P.logs/LOGS):1)/top,f=Math.min(V.cap,kp);a+=dir*gz*Math.min(V.cap/P.m*(P.pfo?.88:1),kp*tq);
+  const kp=(P.pfo||1)/P.m*V.k*(isT?1+.55*(1-P.logs/LOGS):1)/top,f=Math.min(V.cap,kp);P.rp=(P.rp||0)+(gz-(P.rp||0))*Math.min(1,dt*K.r);a+=dir*gz*(isT?.6+.4*P.rp:1)*Math.min(V.cap/P.m*(P.pfo?.88:1),kp*tq);
   if(!gz&&w>.3)a-=dir*V.eb*f*w;if(w>1)a-=dir*(w-1)*9;if(w<.28&&!fr&&!P.hold)a+=dir*.55*(.28-w)/.28;
   if(isT&&g>V.split&&w<.17&&!P.hold){P.stall=1.3;P.gear=save.easy?1:0;knob();if(P.hi)range();say("T'as étouffé ! Clutch, première, pis repars",2);snd.thud()}
   else if(!isT&&g>2&&w<.1&&!P.hold){P.stall=.9;P.gear=save.easy?1:0;knob();say("T'as étouffé ! Clutch, première, pis repars",2)}
   P.hint-=dt;if(P.hint<=0&&msgT<=0){if(w>.95&&gz&&g<V.tops.length&&g>0){say(isT&&g===V.split&&!P.hi?'Lève la haute, pis rentre en 5':'Monte une vitesse',1);P.hint=3.5}else if(gz&&g>2&&w<(isT?mt().p-.096:.45)&&a<.05&&P.v>1){say(isT?(P.pitch>.03?`Il tombe en bas de ${mt().t} ! Baisse une vitesse avant qu'il meure`:`En bas de ${mt().t}, t'as pu de torque : baisse une vitesse`):'Baisse une vitesse, ça force',1.6);P.hint=3}}}
- if((dec||g===0)&&P.stall<=0){const go=.29+gz*.75;P.rpm+=clamp(go-P.rpm,-dt*.62,dt*1.7)}else P.rpm+=(rt-P.rpm)*Math.min(1,dt*10);
+ if((dec||g===0)&&P.stall<=0){const go=.29+gz*.75;P.rpm+=clamp(go-P.rpm,-dt*(isT?mt().d:.62),dt*(isT?mt().u:1.7))}else P.rpm+=(rt-P.rpm)*Math.min(1,dt*10);
  const jk=isT&&inp.jk&&!gz&&!dec&&g>0&&P.sh<=0&&P.rpm>.42&&P.v>1?inp.jk:0;if(jk&&!P.jk&&P.pitch<-.02&&P.gzT<.9){P.cc=(P.cc||0)+[0,.15,.4,1][jk];P.ccT=(P.ccT||0)*.8+[0,.15,.4,1][jk];P.bump=Math.max(P.bump,.09*jk);if(P.ccT>3&&msgT<=0){say('On-off sur le fuel, ça cogne dans la driveline. Baisse tes têtes de Jacob',2.4);P.ccT=0}}P.gzT=gz?0:(P.gzT||0)+dt;P.jk=jk;if(jk)a-=1.55*jk/3*Math.min(V.cap,V.k/topOf(g))*P.rpm;
- P.air=clamp(P.air+(fr?-.08*fr:P.mort?0:.045)*dt,0,1);P.bst+=((g>0&&!dec?gz*clamp((P.rpm-.4)/.35,0,1):0)-P.bst)*Math.min(1,dt*3);if(isT&&P.air<.42&&fr&&msgT<=0)say("T'as pus d'air ! Lâche le frein un peu",1.5);
+ P.air=clamp(P.air+(fr?-.08*fr:P.mort?0:.045)*dt,0,1);P.bst+=((g>0&&!dec?gz*clamp((P.rpm-.4)/.35,0,1):0)-P.bst)*Math.min(1,dt*(isT?mt().tb:3));if(isT&&P.air<.42&&fr&&msgT<=0)say("T'as pus d'air ! Lâche le frein un peu",1.5);
  let v=P.v+a*dt;const fade=(isT&&P.air<.42?.5:1)*(1-.75*ss((P.heat-.65)/.35));
  let f=.09+(isT?.0003:.00055)*P.v*P.v+(off?1.3+Math.abs(P.v)*.12:0)+(P.hold?6:0)+(P.kv||0)*(isT?5:3)+(P.lam||0)+fr*V.brake/P.m*fade*(P.pfr||1)*(P.gl?.38:c.snow?.68:c.wet?.8:1);
  v=Math.abs(v)<=f*dt?0:v-Math.sign(v)*f*dt;P.v=v;
