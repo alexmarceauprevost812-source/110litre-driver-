@@ -97,6 +97,10 @@ Au bout du grand chemin, tu rentres dans la cour. Embarque sur la balance, à dr
 
 En carrière, tu choisis : regarder l'animation du grand chemin ou le conduire toi-même, vide jusqu'à la sortie du chemin secondaire, pis chargé jusqu'au moulin.
 
+## Dans l'clos
+
+T'as pris le fossé, ou ben t'es viré sur le côté ? Pèse sur « Chus dans l'clos ! » ou sur R. La chargeuse s'en vient, elle te vide, elle te sort de là, pis elle te recharge. Ça te coûte une minute. En carrière, le dépannage sort de ta caisse, pis virer sur le côté brise du stock.
+
 ## La sortie à gauche
 
 Le chemin le plus dur, copié à l'oeil d'un vrai trajet de nuit. Les virages pis les distances sont estimés. Après la pelle pis les buttes de terre, tu sors à gauche dans un petit chemin de terre.

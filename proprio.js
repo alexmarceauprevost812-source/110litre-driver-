@@ -64,6 +64,7 @@ const sansU=()=>{if(save.mot==='ure')return;const s=S();for(const k of['dpf','no
 function turbo(){if(!T)return;S().b.turbo=1;S().e.turbo[0]=0;choc('turbo');keep()}
 function fil(){if(T)T.dep+=FILPRIX}
 function roue(tire){if(!T)return;const e=S().e.pr;T.dep+=JANTE*(tire?1:2);e[0]=Math.max(3,e[0]-25);keep()}
+function clos(v){if(T){T.dep+=v?PRIX.recup:PRIX.remorque;if(v)T.vir=1}}
 function depanne(){if(T){T.dep+=PRIX.remorque;}}
 const choc=k=>{const s=S(),c=PC(k).coup;for(const a in c)if(!s.b[a]){s.e[a][0]=Math.max(3,s.e[a][0]-c[a]);s.j[a]=k}};
 /* ---------- Fin de voyage : la paye, les dépenses, l'usure ---------- */
@@ -81,7 +82,7 @@ function fin(over){const box=$('argent');box.hidden=true;$('baff').hidden=true;i
   e[0]=clamp(e[0]-78*km/p.vie*f,0,100)}
  sansU();const cut=(k,v)=>{s.e[k][0]=clamp(s.e[k][0]-v,0,100)};
  cut('trans',P.dents*1.1);if(P.brT)cut('emb',Math.min(8,P.brT*.5));if(P.cuit){cut('moteur',Math.min(12,P.cuit*.2));cut('turbo',Math.min(25,P.cuit*.6))}if(P.degF>228)cut('moteur',3);cut('pd',P.hits*2);cut('ch',P.hits*2.5);if(s.b.turbo||s.b.inj)cut('moteur',12*sem);
- if(vir){cut('lame',28);cut('pd',22);cut('pr',18);cut('moteur',5);cut('diff',8)}
+ if(vir||t.vir){cut('lame',28);cut('pd',22);cut('pr',18);cut('moteur',5);cut('diff',8)}
  if(over==='trans'){s.b.trans=1;s.e.trans[0]=0;choc('trans');t.casse='trans'}
  const cass=[];for(const p of PIECES)if(s.e[p.k][0]<=0&&!s.b[p.k]){s.b[p.k]=1;choc(p.k);cass.push(p)}
  for(const p of PIECES)if(p.cour&&!s.b[p.k]&&s.e[p.k][0]<22&&Math.random()<.35*Math.sqrt(n/PRIX.voy)*(W.c.snow?1.6:1)){s.b[p.k]=1;s.e[p.k][0]=0;choc(p.k);cass.push(p)}
@@ -140,5 +141,5 @@ $('affaire').addEventListener('click',e=>{if(GAR.G){GAR.clic(e);return}const b=e
  else if(a==='vend'){if(confirme==='vend'){confirme='';S().camion=null;S().fail=0;keep();dessine();$('affaire').scrollTop=0}else{confirme='vend';dessine();$('affaire').scrollTop=y}}bouton()});
 $('affaire').addEventListener('change',e=>{const t=e.target,v=parseFloat(t.value);if(t.dataset.r==='sect'){const q=PRIX.secteurs[t.value];Object.assign(S().r,{sect:t.value,tour:q.tour,litres:q.litres});keep();dessine();return}if(t.dataset.mp){if(v>0)S().mp[t.dataset.mp]=v;else delete S().mp[t.dataset.mp]}else if(t.dataset.r){const k=t.dataset.r,ok=v>=0&&isFinite(v)&&(k==='chauf'||v>0);if(ok)S().r[k]=k==='km'?clamp(v,1,1500):v;const y=$('affaire').scrollTop;dessine();$('affaire').scrollTop=y}keep()});
 $('bprop').onclick=()=>{if(S()&&S().camion!=null&&!S().on){S().on=1;keep()}ouvre('caisse')};$('baffok').onclick=()=>{show('pick');list()};$('baff').onclick=()=>ouvre(PIECES.some(p=>S().b[p.k])?'pieces':ENTRETIEN.some(x=>ratio(x)>=1)?'entretien':'caisse');
-return{carriere(){achete(1);const s=S();s.passe='normal';s.vu=1;s.r.ryth=4;keep()},on,fil,turbo,rock,debut,tick,fin,bloque,bouton,roue,depanne,ouvre,ratio,get T(){return T}}})();
+return{carriere(){achete(1);const s=S();s.passe='normal';s.vu=1;s.r.ryth=4;keep()},on,fil,turbo,rock,debut,tick,fin,bloque,bouton,roue,depanne,clos,ouvre,ratio,get T(){return T}}})();
 PROP.bouton();
