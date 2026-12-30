@@ -55,11 +55,11 @@ Elle gratte le chemin devant toi. Derrière elle, plus de trous ni de planche à
 
 3 tours dans le jeu, c'est une semaine pleine. Tu commences avec un camion de base, pis les morceaux se débarrent avec les semaines.
 
-1. Tu regardes ton camion rouler vide sur le grand chemin.
+1. Tu regardes ton camion rouler vide sur le grand chemin. Écoute la radio : le chargeur et les gars chargés te disent comment est la virée et qui écoute pas.
 2. Au chemin secondaire, tu prends le volant. Là, deux trucks se rencontrent pas.
 3. Au bout, une virée en T : fais ta loupe, dépasse le T, recule ton trailer dedans, ressors le nez vers le moulin. Des fois elle est trop courte : à vide, mets ta lift en pivot, le trailer vire plus serré.
 4. Le chargeur arrive en arrière de toi. C'est lui le boss : il fait une arrime, pis il te dit recule, avance ou prochaine roule. Étire tes miroirs pour voir plus large que le trailer.
-5. Chargé, tu donnes ton km à la radio. Ceux qui t'entendent se parquent. Y en a qui écoutent pas.
+5. Chargé, tu fais 10 km de chemin secondaire. Donne ton km à la radio. Des gars se tassent, d'autres te disent quelle loupe prendre : tu rentres de face, t'attends, tu ressors par l'autre bout. Y en a qui écoutent pas, et des fois ça passe proche du face à face.
 6. Tu regardes ton voyage descendre au moulin, pis tu vois ta paye et ta note de recul sur 10.
 
 Au début, tu passes à l'atelier : l'image de ta compagnie, des stickers, du chrome et des lumières LED blanches. Plus t'en mets, plus tu vois loin la nuit. En carrière ça se paye, en mode libre c'est gratuit.

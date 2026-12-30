@@ -11,10 +11,17 @@ const LIEUX=[[0,'Chemin de coupe du 42',[[0,1,170],[26,110,90],[-40,85,100],[34,
  [8,'Chemin du nord, au petit jour',[[0,1,170],[30,95,100],[36,85,90],[-48,80,100],[28,115,110],[-34,95,90],[42,85,100],[-26,120,110],[38,90,90],[20,200,400]]],
  [5,'Chemin d\'hiver, en pleine nuit',[[0,1,170],[30,110,90],[-36,90,100],[28,120,100],[-44,85,100],[38,95,90],[-28,110,110],[42,85,90],[-30,100,100],[22,200,400]],{sky:7,nuit:1}],
  [5,'Chemin d\'hiver, une largeur',[[0,1,170],[-28,110,100],[38,90,90],[-42,85,110],[30,105,90],[34,95,100],[-50,80,90],[26,120,110],[-32,100,90],[20,200,400]]]];
-LIEUX.forEach(([k,nom,script,plus],i)=>{const B=Object.assign({},CH[k],plus);CH['c'+i]=Object.assign({},B,{nom,txt:'Une seule largeur',rond:1,car:1,main:0,suit:0,wet:0,half:3.9,L:2100,slope:.1,win:20,seed:905+i*7,script});
- CH['f'+i]=Object.assign({},B,{film:1,suit:0,seed:300+i});CH['g'+i]=Object.assign({},B,{suit:0,seed:300+i})});
+LIEUX.forEach(([k,nom,script,plus],i)=>{const B=Object.assign({},CH[k],plus);CH['c'+i]=Object.assign({},B,{nom,txt:'Une seule largeur',rond:1,car:1,main:0,suit:0,wet:0,half:3.9,L:2100,ech:10000/2100,slope:.1,win:20,seed:905+i*7,script});
+ CH['f'+i]=Object.assign({},B,{film:1,ech:60000/B.L,suit:0,seed:300+i});CH['g'+i]=Object.assign({},B,{ech:60000/B.L,suit:0,seed:300+i})});
 const C=()=>save.car,on=()=>!!(C()&&C().on),lieu=()=>C().n%LIEUX.length;
 let F=null,cash0=0;
+/* La voix : celle du téléphone ou de l'ordinateur, en français d'ici si elle existe */
+const VX=(()=>{const S=window.speechSynthesis,ok=!!(S&&window.SpeechSynthesisUtterance);let v=null;
+ const cherche=()=>{if(!ok)return;const l=S.getVoices().filter(x=>/^fr/i.test(x.lang)),n=x=>(/ca/i.test(x.lang.slice(3))?4:0)+(/claude|antoine|jean|thierry|nicolas|thomas|henri|male|homme/i.test(x.name)&&!/female/i.test(x.name)?2:0)+(x.localService?1:0);v=l.sort((a,b)=>n(b)-n(a))[0]||null};if(ok){cherche();S.addEventListener&&S.addEventListener('voiceschanged',cherche)}
+ const mots=t=>t.replace(/Chus/g,"J'suis").replace(/chus/g,"j'suis").replace(/\bpis\b/g,'pi').replace(/Woh/g,'Wo').replace(/[«»]/g,'').replace(/(\d),(\d)/g,'$1 virgule $2'),non=()=>!ok||save.muet;
+ return{ok,get v(){return v},prete(){if(non())return;const u=new SpeechSynthesisUtterance(' ');u.volume=0;S.speak(u)},
+  dit(t,ton=.78,vite=1.08,force=1){if(non()||document.hidden)return;if(force)S.cancel();else if(S.speaking||S.pending)return;const u=new SpeechSynthesisUtterance(mots(t));u.lang=v?v.lang:'fr-CA';if(v)u.voice=v;u.pitch=ton;u.rate=vite;u.volume=1;S.speak(u)},stop(){ok&&S.cancel()}}})();
+const vxTxt=()=>!VX.ok?'Voix : pas disponible ici':save.muet?'Voix du chargeur : fermée':'Voix du chargeur : ouverte';
 /* Trois sortes de virées. Dans la vraie vie, des fois elles sont de la marde */
 const VIR=[{n:'Une belle virée, t\'as de la place',w:4.7,len:27,fl:9,room:46},{n:'Une p\'tite virée. Fais ta loupe comme du monde',w:4,len:22,fl:7,room:39},{n:'Une virée de la marde, vraiment trop courte ! Mets ta lift en pivot',w:3.7,len:18,fl:6,room:27}];
 /* Le camion de carrière et ton camion libre se mélangent pas */
@@ -31,30 +38,41 @@ function dessine(){const c=C(),b=$('cara');if(!b)return;
  :`<h2>Semaine ${c.sem+1}</h2><div class="trs" role="img" aria-label="Tour ${c.tour+1} sur ${TOURS}">${[0,1,2].map(i=>`<i class="${i<c.tour?'f':i===c.tour?'a':''}">Tour ${i+1}</i>`).join('')}</div>
  <dl><div><dt>Dans la caisse</dt><dd>${$$(s.cash||0)}</dd></div><div><dt>Cette semaine</dt><dd>${c.net<0?'':'+'}${$$(c.net)}</dd></div><div><dt>Prochain chemin</dt><dd>${LIEUX[lieu()][1]}</dd></div></dl>
  ${pro?`<p>Encore ${pro[0]-c.sem} semaine${pro[0]-c.sem>1?'s':''} pour débarrer : ${pro[1].toLowerCase()}.</p>`:'<p>Tout est débarré. Monte ton truck comme tu veux.</p>'}
- <button class="go" data-c="tour" style="width:100%">Commence le tour ${c.tour+1}</button><div class="row" style="margin-top:8px"><button class="alt" data-c="affaire">Au garage</button><button class="alt" data-c="camion">Mon camion</button></div><div class="row" style="margin-top:8px"><button class="alt" data-c="atelier">L'atelier</button><button class="alt" data-c="libre">Mode libre</button></div>`}
+ <button class="go" data-c="tour" style="width:100%">Commence le tour ${c.tour+1}</button><div class="row" style="margin-top:8px"><button class="alt" data-c="affaire">Au garage</button><button class="alt" data-c="camion">Mon camion</button></div><div class="row" style="margin-top:8px"><button class="alt" data-c="atelier">L'atelier</button><button class="alt" data-c="libre">Mode libre</button></div><button class="alt" data-c="voix" style="width:100%;margin-top:8px;min-height:46px"${VX.ok?'':' disabled'}>${vxTxt()}</button>`}
 $('carriere').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.c;
- if(a==='tour')tour();else if(a==='atelier')ATL.ouvre();else if(a==='affaire')PROP.ouvre('caisse');else if(a==='camion'){$('bgar').click();barre()}else if(a==='libre'){echange(0);pick(save.ch,1);show('pick')}else if(a==='neuve')neuve()});
+ if(a==='tour')tour();else if(a==='atelier')ATL.ouvre();else if(a==='voix'){save.muet=save.muet?0:1;keep();VX.stop();b.textContent=vxTxt();VX.dit('T\'es le prochain ! Recule, envoye, envoye. Woh ! Bouge pus')}else if(a==='affaire')PROP.ouvre('caisse');else if(a==='camion'){$('bgar').click();barre()}else if(a==='libre'){echange(0);pick(save.ch,1);show('pick')}else if(a==='neuve')neuve()});
 $('bcar').onclick=()=>{if(!C())neuve();else{if(!on())echange(1);ouvre()}};
 /* Mon camion : ce qui est encore barré */
 const barreDe=b=>{if(!on())return 0;const p=b.parentElement.id,m=b.dataset;return p==='tune'?(m.t==='2'?6:m.t==='1'?3:0):p==='mods'?(m.m!=='0'?4:0):p==='mots'?(m.m!=='cum'?5:0):p==='fan'?(m.f==='12'?1:0):b.id==='rad'?1:b.id==='ga'||b.id==='gv'?2:0};
 const barre=()=>$('garage').querySelectorAll('button').forEach(b=>b.classList.toggle('barre',barreDe(b)>(C()?C().sem:0)));
 $('garage').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&on()&&barreDe(b)>C().sem){e.stopPropagation();e.preventDefault();$('gbar').hidden=false;$('gbar').textContent=`Ça se débarre après ta semaine ${barreDe(b)}`;return}$('gbar').hidden=true;setTimeout(barre)},true);
 /* ---------- Le tour ---------- */
+/* Le plan du tour se décide avant de partir : comme ça, ce que tu entends à la radio est vrai rendu là */
+let PL=null;
+const plan=()=>{const n=C().n,i=n<1?0:[1,0,2,1,2][n%5],so=[0,1,2,3].map(()=>Math.random()<.3?1:0);if(!so.includes(1))so[Math.random()*4|0]=1;if(!so.includes(0))so[0]=0;const toi=so.map((x,j)=>x?0:Math.random()<.6?1:0);if(!toi.includes(1))toi[so.indexOf(0)]=1;
+ // un tour sur cinq à peu près, jamais au premier
+ const face=n>0&&Math.random()<.2?so.lastIndexOf(1):-1;return PL={toi,face,n,i,sd:n%2?-1:1,so,bois:BOIS[Math.random()*BOIS.length|0]}};
+const cote=s=>s>0?'gauche':'droite',VT=['une belle virée, t\'as de la place','une p\'tite virée, fais ta loupe comme du monde','une virée de la marde, ben trop courte. Mets ta lift en pivot'];
+const resume=()=>`T à ta ${cote(PL.sd)}, moi à ta ${cote(-PL.sd)}. ${['Belle virée','P\'tite virée','Virée trop courte, lift en pivot'][PL.i]}`;
 const fondu=f=>{$('noir').classList.add('on');setTimeout(()=>{f();setTimeout(()=>$('noir').classList.remove('on'),120)},380)};
-function tour(){if(PROP.bloque())return;snd.init();document.activeElement&&document.activeElement.blur();cash0=save.pr.cash;fondu(()=>film('f'+lieu(),0,22,conduire))}
+function tour(){if(PROP.bloque())return;snd.init();VX.prete();document.activeElement&&document.activeElement.blur();cash0=save.pr.cash;plan();fondu(()=>film('f'+lieu(),0,33,conduire))}
 function vide(){const z=new T.Matrix4().makeScale(0,0,0);for(let i=0;i<LOGS;i++)trailer.inst.setMatrixAt(i,z);trailer.inst.instanceMatrix.needsUpdate=true;P.logs=0}
 /* L'animation : le camion suit le chemin, la caméra change de place */
 function film(k,ld,dur,apres){build(k);reset();if(!ld)vide();mode='film';$('menu').hidden=true;$('hud').hidden=true;$('film').hidden=false;$('ftit').textContent=ld?'Chargé, vers le moulin':'Vide, vers le bois';$('fpas').textContent=ld?'Passe au moulin':'Prends le volant';
  const v=ld?15:17,e=W.ents.find(e=>e.kind==='truck'),s=clamp(e?e.s0-(v+14)*8:120,60,W.c.L-dur*v-60);F={s,v,t:0,ld,dur,apres,k:-1,dit:0};filmTick(0);size()}
-const L1=[[1,()=>`Toi : Vide au ${kmTxt(P.s)}, j'm'en va charger`],[6,()=>`Radio : 10-4, chargé au ${kmTxt(P.s+190)}, belle rencontre`],[14,()=>'Le chemin secondaire s\'en vient. Là, deux trucks se rencontrent pas : écoute ta radio']],
- L2=[[1,()=>`Toi : Chargé au ${kmTxt(P.s)}, j'descends au moulin`],[7,()=>`Radio : 10-4, vide au ${kmTxt(P.s+170)}`]];
+// [moment, qui, quoi] : 0 toi, 1 un camion, 2 le chargeur
+const L1=[[1,0,()=>`Vide au ${kmTxt(P.s)}, j'm'en va charger`],[4,2,()=>`10-4. Chus au bout du ${LIEUX[lieu()][1].split(',')[0].toLowerCase()}. À matin, c'est de l${/^[aeiouéè]/.test(PL.bois)?'\'':'e '}${PL.bois==='bouleau'||PL.bois==='sapin'||PL.bois==='tremble'||PL.bois==='pin gris'?PL.bois:PL.bois}`.replace('de le ','du ')],
+ [10,1,()=>`Chargé au ${kmTxt(P.s+170)}, j'en r'viens. C'est ${VT[PL.i]}`],[17,2,()=>`Le T est à ta ${cote(PL.sd)}, pis moi chus à ta ${cote(-PL.sd)}. Vire en premier, j'te charge après`],
+ [23.5,1,()=>{const n=PL.so.filter(x=>x).length;return`Fais attention en r'venant chargé, y en a ${['','un qui écoute','deux qui écoutent','trois qui écoutent'][n]} pas la radio. Parque-toi quand on te le dit`}],[29,0,()=>'10-4 les gars, merci']],
+ L2=[[1,0,()=>`Chargé au ${kmTxt(P.s)}, j'descends au moulin`],[6,1,()=>`10-4, vide au ${kmTxt(P.s+170)}. Belle rencontre`]];
+const QUI=['Toi','Radio','Chargeur'];
 function filmTick(dt){if(!F)return;F.t+=dt;const pont=W.ponts.some(([a,b])=>F.s>a-35&&F.s<b+16);F.v+=clamp((pont?8:F.ld?15:17)-F.v,-dt*3.5,dt*1.2);F.s+=F.v*dt;
  const q=at(W,F.s,2.7),r=at(W,F.s-9,2.7);Object.assign(P,{s:F.s,d:2.7,x:q.x,z:q.z,y:q.y+crown(W.c.half,2.7),H:q.h,Ht:r.h,pitch:q.p,v:F.v,roll:0,vib:.07,bst:.6,rpm:.62+.12*Math.sin(F.t*.5),st:clamp(wrap(at(W,F.s+7,0).h-q.h)*2,-1,1),t:P.t+dt,yt:undefined,run:true,egt:900});P.yt=r.y+crown(W.c.half,2.7);P.spin+=F.v*dt;P.hv=.008*Math.sin(F.s*.9);P.tilt=.012*Math.sin(F.t*1.3);
  for(const e of W.ents){if(e.kind!=='truck'&&e.kind!=='pick')continue;const g=e.s-F.s;if(g<320&&g>-90){e.s-=e.v*dt;const p=at(W,e.s,-2.9);e.g.visible=true;e.g.position.set(p.x,p.y+crown(W.c.half,2.9),p.z);e.g.rotation.order='YXZ';e.g.rotation.set(-p.p,-p.h+PI,0)}else e.g.visible=false}
  F.pf=(F.pf||0)+dt*9;if(F.pf>1&&!W.c.nuit){F.pf=0;const n=dust.find(n=>n.t>=n.L)||dust[0],k=at(W,F.s-13,2.7+(Math.random()-.5)*2.4);n.t=0;n.L=1.6;n.m.visible=true;n.m.position.set(k.x,k.y+.5,k.z);n.v.set(Math.random()-.5,.8,Math.random()-.5);n.a=.3}
- const l=(F.ld?L2:L1)[F.dit];if(l&&F.t>l[0]){F.dit++;$('frad').textContent=l[1]();if(F.dit<3)snd.cb()}
+ const l=(F.ld?L2:L1)[F.dit];if(l&&F.t>l[0]){F.dit++;const t=l[2]();$('fav').textContent=$('frad').textContent;$('frad').textContent=QUI[l[1]]+' : '+t;snd.cb();if(l[1])VX.dit(t,l[1]===2?.78:1.12)}
  if(F.t>F.dur)suite()}
-function suite(){if(!F||F.fin)return;F.fin=1;fondu(()=>{const a=F.apres;F=null;$('film').hidden=true;$('frad').textContent='';P.v=0;a()})}
+function suite(){if(!F||F.fin)return;F.fin=1;fondu(()=>{const a=F.apres;F=null;VX.stop();$('film').hidden=true;$('frad').textContent=$('fav').textContent='';P.v=0;a()})}
 $('fpas').onclick=suite;
 /* Cinq places de caméra, à peu près 4,5 secondes chacune */
 function filmCam(){const k=Math.floor(F.t/4.5)%5,u=F.t-Math.floor(F.t/4.5)*4.5,H=W.c.half,po=cam.aspect<1?1.35:1;if(k!==F.k){F.k=k;F.a=F.s}
@@ -63,9 +81,9 @@ function filmCam(){const k=Math.floor(F.t/4.5)%5,u=F.t-Math.floor(F.t/4.5)*4.5,H
  cam.up.set(0,1,0);cam.position.set(...c);cam.lookAt(...l)}
 /* Au chemin secondaire : tu rentres vide, tu vires dans la cour, le nez du bon bord */
 let camAv=0;
-function conduire(){const c=C(),i=c.n<1?0:[1,0,2,1,2][c.n%5],sd=c.n%2?-1:1;CH['c'+lieu()].te=Object.assign({sd,i},VIR[i]);build('c'+lieu());reset();vide();mode='play';PROP.debut();const s=235,q=at(W,s,0);Object.assign(P,{s,d:0,x:q.x,z:q.z,y:q.y+.05,H:q.h+PI,Ht:q.h+PI,pitch:-q.p,yt:undefined,vire:1,m:1,fil:0,pal:0,coups:0,et:0});inp.jk=0;window.jacB&&jacB();
+function conduire(){if(!PL||PL.n!==C().n)plan();const{i,sd}=PL;CH['c'+lieu()].te=Object.assign({sd,i},VIR[i]);build('c'+lieu());reset();vide();mode='play';PROP.debut();const s=235,q=at(W,s,0);Object.assign(P,{s,d:0,x:q.x,z:q.z,y:q.y+.05,H:q.h+PI,Ht:q.h+PI,pitch:-q.p,yt:undefined,vire:1,m:1,fil:0,pal:0,coups:0,et:0});inp.jk=0;window.jacB&&jacB();
  {const S=-W.te.sd,p=at(W,TS0+36,S*7.6);W.scene.add(pelle);pelle.position.set(p.x,groundH(W,p.x,p.z)+.05,p.z);pelle.rotation.set(0,-p.h+(S>0?PI/2:-PI/2),0);pelle.poser(PI*.75,9,6,false);W.cha=TS0+36}
- const E=W.ents.filter(e=>e.rond);E.forEach(e=>e.sourd=Math.random()<.3);if(E.length&&!E.some(e=>e.sourd))E[Math.random()*E.length|0].sourd=1;else if(E.every(e=>e.sourd))E[0].sourd=0;
+ const E=W.ents.filter(e=>e.rond);E.forEach((e,j)=>{e.sourd=PL.so[j]||0;e.toi=PL.toi[j]||0;e.face=j===PL.face?1:0;e.att=0});
  $('bpiv').textContent='Lift en pivot';$('bpiv').setAttribute('aria-pressed',false);camAv=camI;camI=3;$('menu').hidden=true;$('hud').hidden=false;$('bvire').hidden=$('brec').hidden=$('bpiv').hidden=false;cSnap=true;hudStatic();size();boss('T\'es le prochain ! Va virer au bout, pis viens te placer',5)}
 function place2(){const s=clamp(P.s,TS0+14,112),co=P.aide?0:Math.max(1,P.coups),h=P.hits,bo=P.bois||0;camI=camAv;fondu(()=>{const q=at(W,s,0);reset();mode='play';Object.assign(P,{s,d:0,x:q.x,z:q.z,y:q.y+.05,H:q.h,Ht:q.h,pitch:q.p,yt:undefined,hits:h,appN:0,virC:co,virH:h,virB:bo});$('bvire').hidden=$('brec').hidden=$('bpiv').hidden=true;chargeStart();vue();cSnap=true;size()})}
 /* Où est le derrière du trailer */
@@ -74,7 +92,7 @@ const cul=()=>near(W,P.x-Math.sin(P.Ht)*12.5,P.z+Math.cos(P.Ht)*12.5,46);
 $('bpiv').onclick=()=>{if(!P||P.vire!==1)return;if(Math.abs(P.v)>1.6){say('Arrête-toi avant de jouer avec ta lift',1.6);return}P.pv=P.pv?0:1;snd.air();$('bpiv').textContent=P.pv?'Lift en pivot : oui':'Lift en pivot';$('bpiv').setAttribute('aria-pressed',!!P.pv);say(P.pv?'De l\'air dans ta lift : les essieux d\'en arrière lèvent, ton trailer pivote':'Essieux d\'en arrière à terre',2.4)};
 $('bmir').onclick=()=>{save.mir=save.mir?0:1;keep();$('bmir').textContent=save.mir?'Rentre tes miroirs':'Étire tes miroirs';snd.clunk();say(save.mir?'Miroirs sortis plus large que le trailer : tu vois en arrière':'Miroirs rentrés',1.8)};
 /* Le gars du chargeur, c'est le boss : il te place, il te dit avance, recule ou prochaine roule. Écoute-le */
-const boss=(t,d=2.4)=>{say('Chargeur : '+t,d);snd.cb()},BOIS=['épinette','sapin','pin gris','tremble','bouleau'];
+const boss=(t,d=2.4)=>{say('Chargeur : '+t,d);snd.cb();VX.dit(t)},BOIS=['épinette','sapin','pin gris','tremble','bouleau'];
 let att=null;
 function recule(){att=P.ch;P.ch=null;const z=[10.6,6.1,1.6][att.n/4|0],roule=att.ps<86&&Math.random()<.5;
  if(roule){att.ps+=9+Math.random()*3;P.but=att.ps+z}else P.but=P.s-4.5;
@@ -105,9 +123,9 @@ function tick(dt){if(!W.c.car||mode!=='play')return;
 $('bvire').onclick=()=>{if(P&&P.vire===1){P.vire=2;P.v=0;inp.gaz=0;P.aide=1;place2()}};
 /* Fin du tour : l'animation jusqu'au moulin, pis les comptes */
 function fin(over){const box=$('carfin');box.hidden=true;$('bmenu').textContent=on()?'Ma carrière':'Autre chemin';$('bagain').textContent=on()?'Prochain tour':'Recommence';if(!on()||!W.c.car)return;
- $('bvire').hidden=$('brec').hidden=$('bpiv').hidden=true;if(P.vire)camI=camAv;const c=C(),d=save.pr.cash-cash0,ap=P.appN||0,vise=Math.max(1,Math.round(P.t/60)),E=W.ents.filter(e=>e.rond),so=E.filter(e=>e.sourd).length;cash0=save.pr.cash;c.net+=d;c.n++;c.tour++;const nr=P.virC?Math.max(0,Math.min(10,Math.round(8-(P.virC-1)*1.5-(P.virH||0)-Math.min(3,(P.virB||0)*.4)-(P.loin?1:0)+(P.juste||0)))):-1;if(nr>=0)c.rec=Math.max(c.rec||0,nr);let t=over?'':`${nr>=0?`<p><b>Recul : ${nr} sur 10.</b> ${P.virC===1?'Viré du premier coup':`Viré en ${P.virC} coups`}. ${nr>=9?'Toi, tu sais reculer un trailer.':nr>=6?'Pas pire pantoute.':'Prends plus large, pis étire tes miroirs.'}</p>`:''}${P.virC!=null?`<p>${P.lune?`Le chargeur : « T'étais dans lune ${P.lune} fois. »`:'Le chargeur : « Toi, tu m\'écoutes. C\'est de même que ça va ben. »'}</p>`:''}<p>À la radio : ${ap} appel${ap>1?'s':''}. ${ap>=vise?'T\'es à l\'écoute, les gars sont contents de travailler avec toi.':'Donne ton km plus souvent, les autres te voyaient pas venir.'}${so?` ${so} truck${so>1?'s':''} écoutai${so>1?'ent':'t'} pas : ceux-là, tu les vois quand y sont rendus sur toi.`:''}</p>`;
+ $('bvire').hidden=$('brec').hidden=$('bpiv').hidden=true;if(P.vire)camI=camAv;const c=C(),d=save.pr.cash-cash0,ap=P.appN||0,vise=Math.max(1,Math.round(P.t/60)),E=W.ents.filter(e=>e.rond),so=E.filter(e=>e.sourd).length;cash0=save.pr.cash;c.net+=d;c.n++;c.tour++;const nr=P.virC?Math.max(0,Math.min(10,Math.round(8-(P.virC-1)*1.5-(P.virH||0)-Math.min(3,(P.virB||0)*.4)-(P.loin?1:0)+(P.juste||0)))):-1;if(nr>=0)c.rec=Math.max(c.rec||0,nr);let t=over?'':`${P.face?`<p><b>T'as passé proche !</b> ${P.face<6?P.face.toFixed(1).replace('.',','):Math.round(P.face)} mètre${P.face<2?'':'s'} du face à face. Une chance que tes freins étaient bons.</p>`:''}${P.parque?`<p>Tu t'es parqué ${P.parque} fois pour laisser passer les gars.</p>`:''}${nr>=0?`<p><b>Recul : ${nr} sur 10.</b> ${P.virC===1?'Viré du premier coup':`Viré en ${P.virC} coups`}. ${nr>=9?'Toi, tu sais reculer un trailer.':nr>=6?'Pas pire pantoute.':'Prends plus large, pis étire tes miroirs.'}</p>`:''}${P.virC!=null?`<p>${P.lune?`Le chargeur : « T'étais dans lune ${P.lune} fois. »`:'Le chargeur : « Toi, tu m\'écoutes. C\'est de même que ça va ben. »'}</p>`:''}<p>À la radio : ${ap} appel${ap>1?'s':''}. ${ap>=vise?'T\'es à l\'écoute, les gars sont contents de travailler avec toi.':'Donne ton km plus souvent, les autres te voyaient pas venir.'}${so?` ${so} truck${so>1?'s':''} écoutai${so>1?'ent':'t'} pas : ceux-là, tu les vois quand y sont rendus sur toi.`:''}</p>`;
  if(c.tour>=TOURS){c.sem++;c.tour=0;const x=DEB.find(z=>z[0]===c.sem);t+=`<p class="ga">Semaine ${c.sem} finie : ${c.net<0?'':'+'}${$$(c.net)}.${x?` Débarré : ${x[1].toLowerCase()}. Va voir dans « Mon camion ».`:''}</p>`;c.net=0}else t+=`<p>Reste ${TOURS-c.tour} tour${TOURS-c.tour>1?'s':''} pour finir ta semaine.</p>`;
  keep();box.innerHTML=t;box.hidden=false;if(!over&&!P.susp){const k='g'+((c.n-1)%LIEUX.length);fondu(()=>film(k,1,14,()=>{mode='fin';P.v=0;$('menu').hidden=false;show('fin');size()}))}}
 const again=$('bagain').onclick;$('bagain').onclick=e=>on()?tour():again(e);
 if(on())show('pick');dessine();
-return{recule,on,ouvre,dessine,tick,fin,filmTick,filmCam,barre,tour,suite,conduire,neuve,echange,get F(){return F},DEB}})();
+return{resume,VX,boss,recule,on,ouvre,dessine,tick,fin,filmTick,filmCam,barre,tour,suite,conduire,neuve,echange,get F(){return F},DEB}})();
