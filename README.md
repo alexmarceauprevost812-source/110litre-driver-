@@ -25,7 +25,7 @@ Ouvre `index.html` dans un navigateur. Garde tous les fichiers dans le même dos
 | Touche | Ce que ça fait |
 |---|---|
 | W ou flèche du haut | Gaz |
-| S | Clutch, juste pour partir |
+| S | Clutch : arrêté, pèse dessus pour rentrer une vitesse, en avant ou sur le reculons. En roulant, t'en as pas besoin |
 | A et D, ou les flèches | Tourner |
 | Flèche du bas | Frein. Un petit coup donne 10 PSI, tiens-le pour monter à 90 |
 | Espace, F ou clic sur le pommeau | Lève ou descend la clanche, basse ou haute |
@@ -122,6 +122,18 @@ Dans le menu, « Studio : crée ton chemin ». Dessine ton chemin sur la carte, 
 Au bout du grand chemin, tu rentres dans la cour. Embarque sur la balance, à droite, pis arrête : ton poids s'affiche au tableau. Après, va te placer à côté de la grosse pelle. Elle te vide en trois bouchées.
 
 En carrière, tu choisis : regarder l'animation du grand chemin ou le conduire toi-même, vide jusqu'à la sortie du chemin secondaire, pis chargé jusqu'au moulin.
+
+## La chaîne
+
+Une fois chargé, le gars de la chargeuse te le dit : baisse le p'tit bras. La chaîne passe par-dessus ton bois, pis tu barres ton tendeur en trois coups (bouton orange, ou Entrée). Si tu pars sans t'attacher, tu perds du bois pis t'as un avis. Au moulin, ôte ta chaîne avant de te faire vider.
+
+## Manquer sa vitesse dans une grosse côte
+
+Chargé, dans une côte de plus de 8 % (7 % l'hiver), si t'arrêtes, tu redécolles pas. Pèse sur « Viens me pousser ! » ou sur Y : la chargeuse monte en arrière de toi pis te pousse jusqu'en haut. Ou ben recule en bas, prends ton élan, pis manque pas ton coup. Se faire pousser coûte 240 $ en carrière.
+
+## Nez à nez
+
+T'es chargé, l'autre est vide : c'est lui qui recule jusqu'au parking en arrière. Il lève sa clanche pour aller plus vite. Toi aussi, sur le reculons, lève la tienne avec Espace : tu recules plus vite, pis ta clutch glisse un peu.
 
 ## Dans l'clos
 

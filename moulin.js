@@ -69,7 +69,7 @@ function tick(dt){
    else if(P.mh<=0&&msgT<=0){P.mh=4;say(Math.abs(P.d-2.7)>=1.5&&u>PES-22?'T\'es à côté de la balance':u<PES-4?'Balance : avance encore':u>PES+4?'Trop loin, recule un peu':v>=.25?'Woh ! Arrête, t\'es dessus':'',2)}}}
  else if(P.mo===1){
   if(P.mh<=0&&msgT<=0){P.mh=7;say(u<VID-4?'Va te placer à côté de la grosse pelle, à droite':u>VID+5?'Trop loin, recule à la hauteur de la pelle':Math.abs(P.d-3)>4?'Approche-toi de la pelle':'C\'est beau, arrête icitte',2.4)}
-  if(Math.abs(u-VID)<6&&Math.abs(P.d-3)<4.5&&v<.25)vide()}}
+  if(Math.abs(u-VID)<6&&Math.abs(P.d-3)<4.5&&v<.25){if(!(window.CHAINE&&P.chn&&CHAINE.ote()))vide()}}}
 function pesee(vite){const t=livres()+TARE;P.mo=1;P.mh=4;affiche(espace(t));const ex=t-LIMP;if(ex>0&&!P.gc){P.trop=ex;avis('Trop pesant à la balance','poids');if(Math.random()<.08)P.amende+=amendeDe(ex)}
  if(vite&&!P.gc)avis('T\'as pas arrêté sur la balance','balance');setTimeout(()=>{if(W&&W.moul&&mode==='play')dit(vite?'Hey ! La balance, c\'est pour toi aussi. Pesé en roulant':`${espace(t)} livres${ex>0?`, ${espace(ex)} de trop`:''}. Va te faire vider`,4)},120);
  poseP()}
