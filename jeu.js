@@ -694,6 +694,17 @@ function shift(dir){
  if(n>0&&g===0&&P.v<-.6){say('Arrête avant de repartir');return}
  if(n>0&&P.v/topOf(n)>1.22){say('Trop vite, ça rentre pas');snd.grind();return}
  const cu=V===CAMION?mt().cut:V.cut;P.gear=n;P.sh=dbl?Math.max(P.sh,cu*.55):cu;snd.clunk();knob();if(dbl)say(`Deux d'un coup ! T'es en ${gn(n)}`,1.1)}
+/* R pour monter : un p'tit coup, une demie. Une seconde, une vitesse pleine. Deux secondes, il en saute une (1re à 3e) */
+function monte(k){if(!P||P.clos||P.over||P.ch||mode!=='play'||K.held)return;if(V!==CAMION){shift(1);return}
+ const g=P.gear,sp=V.split,mx=V.tops.length;if(g<0||P.v<-.6){say('T\'es sur le reculons. Mets-toi au neutre avant',1.8);return}
+ const dl=demiL(),S=P.hi&&!g?[]:[.5];for(let n=P.hi&&!g?sp+1:1;n<=mx;n++)S.push(n);const i=S.indexOf(g);
+ if(k<1&&dl&&g>0){demi();return}
+ if(g===mx){say(dl?'Un p\'tit coup pour la dernière demie':'T\'es dans la plus haute',1.4);return}
+ const n=S[Math.min(S.length-1,i+(k>1?2:1))];if(P.v/topOf(n)>1.22){say('Trop vite, ça rentre pas');snd.grind();return}
+ if(n>sp&&!P.hi)range();if(k<1)P.sp=save.bo!==13||n>sp?0:1;
+ P.gear=n;P.sh=mt().cut;snd.clunk();knob();say(`${gn(n)}${save.bo!==13||n>sp?P.sp===0?' basse':' haute':''}`,.9)}
+const RK={t:0,a:0,b:0};
+function toucheR(v){clearTimeout(RK.a);clearTimeout(RK.b);if(v){RK.t=performance.now();RK.a=setTimeout(()=>say('Lâche : une vitesse pleine. Tiens : il en saute une',1.2),850);RK.b=setTimeout(()=>{RK.t=0;monte(2)},2000)}else if(RK.t){const d=performance.now()-RK.t;RK.t=0;monte(d<850?.5:1)}}
 function range(){if(!P||mode!=='play'||V!==CAMION)return;P.hi=!P.hi;snd.air();$('rng').classList.toggle('hi',P.hi);$('rng').textContent=P.hi?'Haute':'Basse';drawStick();knob()}
 /* ---------- Bras de vitesse : on le tient, on le rentre au fond ---------- */
 const K={x:0,y:0,tx:0,ty:0,held:false,gr:0,blk:0,msg:0};
@@ -1010,10 +1021,10 @@ for(const[i,f]of[['up',()=>shift(1)],['dn',()=>shift(-1)],['rng',range]])$(i).ad
  s.addEventListener('pointerdown',e=>{e.preventDefault();if(e.button===2){range();return}if(!P||mode!=='play'||id!==null)return;id=e.pointerId;s.setPointerCapture(id);const[x,y]=pos(e);ox=K.x-x;oy=K.y-y;if(Math.hypot(ox*36,oy*42)>34)ox=oy=0;K.held=true;K.tx=x+ox;K.ty=y+oy;s.classList.add('on')});
  s.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const[x,y]=pos(e);K.tx=x+ox;K.ty=y+oy});
  for(const t of['pointerup','pointercancel'])s.addEventListener(t,e=>{if(e.pointerId===id){id=null;s.classList.remove('on');leverDrop()}})}
-const KEY={ArrowLeft:v=>inp.kl=v,KeyA:v=>inp.kl=v,ArrowRight:v=>inp.kr=v,KeyD:v=>inp.kr=v,ArrowUp:v=>inp.gaz=v,KeyW:v=>inp.gaz=v,ArrowDown:v=>inp.fr=v,KeyS:v=>setClu(v),Space:v=>{inp.fr=v;$('fr').classList.toggle('on',!!v)},KeyH:honk,KeyE:v=>v&&shift(1),KeyQ:v=>v&&shift(-1),KeyF:v=>v&&range(),KeyV:v=>v&&demi(),KeyX:v=>v&&jac(),KeyJ:v=>v&&jac(),Digit1:v=>v&&jac(1),Digit2:v=>v&&jac(2),Digit3:v=>v&&jac(3),Digit0:v=>v&&jac(0),KeyT:v=>v&&aux(P.ax+1),KeyG:v=>v&&aux(P.ax-1),KeyB:v=>v&&$('bbq').onclick(),KeyR:v=>v&&annonce(),KeyC:v=>v&&$('bcam').onclick()};
+const KEY={ArrowLeft:v=>inp.kl=v,KeyA:v=>inp.kl=v,ArrowRight:v=>inp.kr=v,KeyD:v=>inp.kr=v,ArrowUp:v=>inp.gaz=v,KeyW:v=>inp.gaz=v,ArrowDown:v=>inp.fr=v,KeyS:v=>setClu(v),Space:v=>{inp.fr=v;$('fr').classList.toggle('on',!!v)},KeyH:honk,KeyE:v=>v&&shift(1),KeyQ:v=>v&&shift(-1),KeyF:v=>v&&range(),KeyV:v=>v&&demi(),KeyX:v=>v&&jac(),KeyJ:v=>v&&jac(),Digit1:v=>v&&jac(1),Digit2:v=>v&&jac(2),Digit3:v=>v&&jac(3),Digit0:v=>v&&jac(0),KeyT:v=>v&&aux(P.ax+1),KeyG:v=>v&&aux(P.ax-1),KeyB:v=>v&&$('bbq').onclick(),KeyR:toucheR,KeyY:v=>v&&annonce(),KeyC:v=>v&&$('bcam').onclick()};
 addEventListener('keydown',e=>{if(mode!=='play'||e.repeat||!KEY[e.code])return;e.preventDefault();KEY[e.code](1)});addEventListener('keyup',e=>{if(KEY[e.code])KEY[e.code](0)});
 addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('blur',()=>{inp.clu=0;leverDrop();inp.gaz=inp.fr=inp.kl=inp.kr=inp.stT=0;snd.horn(0)});
+addEventListener('blur',()=>{clearTimeout(RK.a);clearTimeout(RK.b);RK.t=0;inp.clu=0;leverDrop();inp.gaz=inp.fr=inp.kl=inp.kr=inp.stT=0;snd.horn(0)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)snd.up(false)});
 function size(){const w=innerWidth||360,h=innerHeight||640;R.setSize(w,h,false);cam.aspect=w/h;const po=w<h;cam.fov=po?66:52;const up=mode==='play'?(po?.13:.09):(po?.16:0),sd=mode!=='play'?(po?0:.2):V===CAMION&&V.cams[camI%V.cams.length].p&&w>=900&&h>=560?-.2:0;cam.setViewOffset(w,h,-w*sd,h*up,w,h);cam.updateProjectionMatrix()}
 addEventListener('resize',size);

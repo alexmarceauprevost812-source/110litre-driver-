@@ -41,7 +41,8 @@ La Low est en bas à gauche sur le bras, sous le reculons. Deux km/h, mais c'est
 
 | Touche | Ce que ça fait |
 |---|---|
-| R | Parler au CB |
+| R | Monte tes vitesses. Un p'tit coup : une demie. Une seconde : une vitesse pleine. Deux secondes : il en saute une, de la 1re à la 3e. Il lève la haute tout seul |
+| Y | Parler au CB |
 | B | Béquilles du trailer |
 | T et G | Auxiliaire : monte ou baisse |
 | H | Criard |
@@ -120,7 +121,7 @@ En carrière, tu choisis : regarder l'animation du grand chemin ou le conduire t
 
 ## Dans l'clos
 
-T'as pris le fossé, ou ben t'es viré sur le côté ? Pèse sur « Chus dans l'clos ! » ou sur R. La chargeuse s'en vient, elle te vide, elle te sort de là, pis elle te recharge. Chargé, la niveleuse est pas capable de te sortir. Si t'es vide, elle te tire avec une chaîne. Ça te coûte une minute. En carrière, le dépannage sort de ta caisse, pis virer sur le côté brise du stock.
+T'as pris le fossé, ou ben t'es viré sur le côté ? Pèse sur « Chus dans l'clos ! » ou sur Y. La chargeuse s'en vient, elle te vide, elle te sort de là, pis elle te recharge. Chargé, la niveleuse est pas capable de te sortir. Si t'es vide, elle te tire avec une chaîne. Ça te coûte une minute. En carrière, le dépannage sort de ta caisse, pis virer sur le côté brise du stock.
 
 ## La sortie à gauche
 
