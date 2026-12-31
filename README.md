@@ -123,9 +123,9 @@ Au bout du grand chemin, tu rentres dans la cour. Embarque sur la balance, à dr
 
 En carrière, tu choisis : regarder l'animation du grand chemin ou le conduire toi-même, vide jusqu'à la sortie du chemin secondaire, pis chargé jusqu'au moulin.
 
-## La chaîne
+## Les trois chaînes
 
-Une fois chargé, le gars de la chargeuse te le dit : baisse le p'tit bras. La chaîne passe par-dessus ton bois, pis tu barres ton tendeur en trois coups (bouton orange, ou Entrée). Si tu pars sans t'attacher, tu perds du bois pis t'as un avis. Au moulin, ôte ta chaîne avant de te faire vider.
+Une fois chargé, tu passes une chaîne par arrime : en avant, dans l'milieu, en arrière. Pour chacune, baisse le p'tit bras, la chaîne passe par-dessus ton bois, pis barre ton tendeur en deux coups (bouton orange, ou Entrée). Si tu pars avant d'avoir fini, tu perds du bois pis t'as un avis ; plus y te manque de chaînes, plus t'en perds. Au moulin, ôte tes trois chaînes avant de te faire vider.
 
 ## Manquer sa vitesse dans une grosse côte
 
