@@ -360,3 +360,6 @@ Chargé, la côte est à glace vive pis t'arrêtes dedans : même les brakes au 
 
 ## Paramètres
 Le son, les voix, la caméra qui brasse, les vitesses, pis **toutes les touches** : pèse su' l'action, pèse su' la touche que tu veux. Si a servait déjà, les deux s'échangent.
+
+## Le moteur monté
+Crinqué ou au boutte, le moteur vire pas égal à bas régime : y boite, l'aiguille danse. Pis quand tu pèses su'l fuel, y crache noir le temps qu'le turbo se réveille.
