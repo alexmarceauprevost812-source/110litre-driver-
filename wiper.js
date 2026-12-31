@@ -24,8 +24,8 @@ function tick(dt){const ok=P&&V===CAMION&&(mode==='play'||mode==='film');if(!ok)
  save.salC=s<.05?Math.max(0,(save.salC||0)-dt*.8):Math.min(.9,Math.max(save.salC||0,s));const c=save.salC;coin.visible=c>.08;if(coin.visible&&G.visible){dessine();coin.material.opacity=Math.min(.72,c*.95)}
  if(mode==='play'&&!P.mort&&!P.over&&!main){if(P.wn<=0){P.wr-=dt;if(s>DEP&&(P.wr<=0||!P.wsec)){P.wsec=0;if(mouille)P.wn=2;else if(gicle())P.wn=3;else{P.wsec=1;P.wn=1;P.wr=13;if(!P.wsd){P.wsd=1;say(C().lavO?'Pus d\'lave-vitre ! Le mécanicien l\'a oublié vendredi. Arrête pis lave-les à main':'Pus d\'lave-vitre ! Tu l\'as pas rempli vendredi. Arrête pis lave tes vitres à main',4)}}}else if(mouille&&P.wr<=0&&Math.abs(P.v)>.5){P.wn=1;P.wr=2.2}}}else P.wn=Math.min(P.wn,P.wi>0?1:0);
  // un coup : y monte, y r'descend, y ramasse la saleté en passant
- if(P.wn>0){P.wi+=dt/(s>.6?.8:1.05);const gl=P.glw||0;if(s>RESTE+gl*.4&&!P.wsec)save.sale=Math.max(RESTE,s-dt*(mouille?.12:.095));if(P.wi>=1){P.wi=0;P.wn--}}
- const k=P.wi>0?.5-.5*Math.cos(P.wi*2*PI):0;bras.forEach((p,j)=>p.rotation.z=A0-k*(A0-A1[j]))}
+ if(P.wn>0&&!(P.glK>0)){P.wi+=dt/(s>.6?.8:1.05);const gl=P.glw||0;if(s>RESTE+gl*.4&&!P.wsec)save.sale=Math.max(RESTE,s-dt*(mouille?.12:.095));if(P.wi>=1){P.wi=0;P.wn--}}
+ const k=P.wi>0?.5-.5*Math.cos(P.wi*2*PI):0;const sec=P.glK>0||P.glS>0,ch=P.glS>0?Math.sin(Math.min(1,P.glS)*PI):0;bras.forEach((p,j)=>{p.rotation.z=sec?.5+ch*.12:A0-k*(A0-A1[j]);p.position.z=-4.17-(sec?.1+ch*.3:0);p.rotation.x=sec?-.05-ch*.22:0})}
 /* La glace su' les wipers : y grossissent pis y blanchissent */
 function glace(k){m.color.setRGB(mix(.043,.86,k),mix(.043,.92,k),mix(.047,.97,k));bras.forEach(p=>p.scale.set(1+k*1.7,1,1+k))}
 return{glace,tick,carte,vendredi,sale:()=>(save.sale||0)>.12||(save.salC||0)>.28}})();

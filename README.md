@@ -269,7 +269,7 @@ Les wipers partent tout seuls quand la vitre se salit ou quand y mouille. La sal
 
 L'hiver, touche K ou le bouton « Chaleur » : aux pieds, dans la vitre, ou les deux. Rien que aux pieds, la neige colle pis ta vitre givre à partir des bords. Rien que dans la vitre, tu finis par te geler les pieds. D'habitude, c'est les deux.
 
-La neige qui fond fait de l'eau, pis l'eau gèle su' les wipers. Pleins de glace, y laissent des barres d'eau pis tu vois mal. Arrête à bonne place, pis pèse sur « Fais claquer tes wipers ».
+La neige qui fond fait de l'eau, pis l'eau gèle su' les wipers. Pleins de glace, y laissent des barres d'eau pis tu vois mal. Arrête à bonne place, débarque, pis secoue-les dans la vitre : quatre coups pour casser la glace.
 
 ## Le calendrier
 
