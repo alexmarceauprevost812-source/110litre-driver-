@@ -27,15 +27,15 @@ Ouvre `index.html` dans un navigateur. Garde tous les fichiers dans le même dos
 | W ou flèche du haut | Gaz |
 | S | Clutch, juste pour partir |
 | A et D, ou les flèches | Tourner |
-| Espace | Frein. Un petit coup donne 10 PSI, tiens-le pour monter à 90 |
+| Flèche du bas | Frein. Un petit coup donne 10 PSI, tiens-le pour monter à 90 |
+| Espace, F ou clic sur le pommeau | Lève ou descend la clanche, basse ou haute |
+| Q | Descend tes vitesses. Un p'tit coup : une demie. Une seconde : une pleine. Deux secondes, ou deux coups vites : deux vitesses. Trois secondes : direct dans la bonne, de la 5e à la 1re |
 | X | Jacob : 6, 4, 2 têtes, fermé |
 | 1, 2, 3 | Jacob à 2, 4 ou 6 têtes. 0 le ferme |
-| E et Q | Monte ou baisse une vitesse. Q deux fois vite : deux vitesses d'un coup, il baisse la haute tout seul |
+| E | Monte une vitesse pleine |
 | Souris sur le bras | Dans la cabine, pogne le pommeau pis rentre ta vitesse. Tiens-le ferme jusqu'au fond |
-| Clic sur le pommeau, ou F | Basse ou haute |
 | Clic sur le bouton gris, ou V | Coupe ta vitesse en deux, comme sur une 18. Dans le garage, tu peux mettre une 13, bouton rouge : ça coupe juste en haute |
 | Switchs JACOB dans le dash | La première l'allume, la deuxième choisit 2, 4 ou 6 têtes |
-| F | Haute ou basse |
 
 La Low est en bas à gauche sur le bras, sous le reculons. Deux km/h, mais c'est elle qui décolle un voyage dans une côte.
 
@@ -111,7 +111,11 @@ Le pont prend 172 000 livres avec les 2 béquilles à terre. Chargé, garde-les 
 
 Ce qui compte le plus sur le chantier, c'est la sécurité : 30 km/h sur les ponts. À 37, c'est deux semaines off sans paye.
 
-Sur un ordinateur, y a pas de pédales à l'écran : gaz avec la flèche du haut, frein avec Espace, clutch avec S. Sur un téléphone, elles sont en bas à droite, pis tu tournes en glissant ton doigt sur le volant. Tu peux changer ça dans le garage.
+Sur un ordinateur, y a pas de pédales à l'écran : gaz avec la flèche du haut, frein avec la flèche du bas, clutch avec S. Sur un téléphone, elles sont en bas à droite, pis tu tournes en glissant ton doigt sur le volant. Tu peux changer ça dans le garage.
+
+## Le studio de chemins
+
+Dans le menu, « Studio : crée ton chemin ». Dessine ton chemin sur la carte, en glissant ou point par point. Lève des montagnes, creuse des vallées, mets des montées pis des descentes, ou tire la ligne du profil. Place tes ponts, tes parkings pis la pelle. Choisis la température pis la sorte de chemin, pis roule-le. Tu peux en garder 10. « Au hasard » t'en invente un.
 
 ## Le moulin
 

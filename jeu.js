@@ -44,7 +44,9 @@ const CH=[
   // copié à l'oeil du vidéo, à peu près 12 mètres par seconde. La sortie est à 3:22
   script:[[0,1,20],[-28,75,52],[-10,120,40],[-20,90,28],[24,75,22],[40,60,28],[-32,65,34],[-24,75,52],[-44,50,18],[38,65,48],[30,55,18],[-48,55,52],[42,60,38],[-20,75,18],[86,38,54],[-8,150,66],[-14,120,30],[-58,62,46],[30,80,44],[34,75,62],[20,110,46],[-46,65,50],[-28,75,60],[18,100,48],[14,130,52],[-56,42,26],[16,75,22],[-86,21,40],[24,45,28],[-40,32,28],[-30,40,24],[32,48,44],[-36,36,38],[28,45,34],[-22,60,400]]}];
 const noise=(x,z)=>Math.sin(x*.131+z*.071)*.5+Math.sin(x*.053-z*.117+1.3)*.3+Math.sin(x*.29+z*.23+4)*.2;
-const natRaw=(x,z,c)=>{const p=-z;if(c.mont)return 14-Math.sqrt((p-1080)**2+7000)+7*Math.sin(p/70+x/60)+5*Math.sin(x/38);return 15*Math.sin(p/125+.4)+7*Math.sin(p/57+x/80)+5*Math.sin(x/52+1)+(c.sky===1||c.sky===2?p*.03+6*Math.sin(p/38+x/44):4*Math.sin(p/310))};
+/* Le terrain du studio suit les montagnes que t'as dessinées */
+const hStu=(c,s)=>{const a=c.al,f=clamp(s/20,0,a.length-1.001),i=f|0,t=f-i,p=a[Math.max(0,i-1)],b=a[i],q=a[i+1],d=a[Math.min(a.length-1,i+2)];return b+.5*t*(q-p+t*(2*p-5*b+4*q-d+t*(3*(b-q)+d-p)))};
+const natRaw=(x,z,c)=>{const p=-z;if(c.al&&c.ech3){let n=0,m=0;for(const[a,b,y]of c.ech3){const d=(a-x)**2+(b-z)**2+500,k=1/(d*d);n+=k*y;m+=k}return n/m+2.6*Math.sin(p/57+x/80)+1.8*Math.sin(x/52+1)}if(c.mont)return 14-Math.sqrt((p-1080)**2+7000)+7*Math.sin(p/70+x/60)+5*Math.sin(x/38);return 15*Math.sin(p/125+.4)+7*Math.sin(p/57+x/80)+5*Math.sin(x/52+1)+(c.sky===1||c.sky===2?p*.03+6*Math.sin(p/38+x/44):4*Math.sin(p/310))};
 
 /* ---------- Copier un vrai trajet (GPX, KML ou GeoJSON) ---------- */
 function lireTrajet(txt){
@@ -66,7 +68,7 @@ function trace(c){
  const e=p[n-1];for(let i=1;i<=60;i++)p.push({x:e.x+Math.sin(e.h)*st*i,z:e.z-Math.cos(e.h)*st*i,h:e.h,k:0});
  for(let i=1;i<p.length-1;i++)p[i].k=clamp((p[i+1].h-p[i-1].h)/(2*st),-.07,.07);c.L=Math.max(300,(n-8)*st);return p}
 const AMBI=[['Automne au coucher du soleil',{sky:0}],['Nuit d\'automne',{sky:1,nuit:1}],['Matin de brume',{sky:3}],['Gros orage',{sky:4,wet:1}],['Matin frette d\'hiver',{sky:5,snow:1}],['Tempête de neige',{sky:6,snow:2}],['Nuit d\'hiver',{sky:7,nuit:1,snow:1}],['Heure bleue d\'hiver',{sky:8,snow:1}]];
-const perso=o=>Object.assign({nom:o.nom||'Mon chemin',txt:`Ton vrai trajet, ${o.km.toFixed(1).replace('.',',')} km`,v:CAMION,half:o.trail?3.9:5.6,step:2,L:1000,slope:.075,win:o.trail?14:26,birch:1,pts:o.pts,perso:1},o.trail?{trail:1}:{main:1},AMBI[o.amb||0][1]);
+const perso=o=>o.stu?Object.assign({nom:o.nom,txt:`Fait dans ton studio, ${o.km.toFixed(1).replace('.',',')} km`,v:CAMION,step:2,L:1000,slope:.075,win:14,birch:1,pts:o.pts,perso:1,al:o.al,poS:o.po||[],paS:o.pa||[],pel:o.pe||0,tf:o.tf},[{half:5.6,main:1},{half:3.9,rond:1},{half:3.8,trail:1}][o.ty||0],AMBI[o.amb||0][1]):Object.assign({nom:o.nom||'Mon chemin',txt:`Ton vrai trajet, ${o.km.toFixed(1).replace('.',',')} km`,v:CAMION,half:o.trail?3.9:5.6,step:2,L:1000,slope:.075,win:o.trail?14:26,birch:1,pts:o.pts,perso:1},o.trail?{trail:1}:{main:1},AMBI[o.amb||0][1]);
 const NB=CH.length;{const o=save.nb||(save.v9?9:8),d=NB-o;if(d>0){for(let k=o+12;k>=o;k--)if(save.best[k]){save.best[k+d]=save.best[k];delete save.best[k]}if(save.ch>=o)save.ch+=d}save.nb=NB;save.v9=1}if(save.trajets)save.trajets.forEach(o=>CH.push(perso(o)));
 
 let W=null; // monde courant
@@ -88,16 +90,16 @@ function sortie(c,p){const st=c.step;let i0=Math.round(c.sortie/st);
  // où l'arc a viré d'à peu près 66 degrés : tout droit en avant, c'est le gros chemin
  let j=i0;while(j<p.length-1&&wrap(p[j].h-p[i0].h)>-1.12)j++;c.te={s:j*st,sd:1,w:c.large||c.half,len:62,fl:15,room:0,so:i0*st}}
 function makeWorldPath(c){
- const p=genPath(c),mo=MOUL.oui(c);if(mo)MOUL.rallonge(c,p);if(c.sortie)sortie(c,p);const n=p.length;let ys=p.map(q=>natRaw(q.x,q.z,c));
+ const p=genPath(c),mo=MOUL.oui(c);if(mo)MOUL.rallonge(c,p);if(c.sortie)sortie(c,p);const n=p.length;if(c.al){c.ech3=[];const sg=c.L+8*c.step;for(let i=0;i<n;i+=22)c.ech3.push([p[i].x,p[i].z,hStu(c,Math.min(i*c.step,sg)*(c.al.length-1)*20/sg)])}let ys=p.map(q=>natRaw(q.x,q.z,c));
  for(let r=0;r<3;r++){const w=c.win,o=ys.slice(),pre=[0];for(const y of o)pre.push(pre[pre.length-1]+y);for(let i=0;i<n;i++){const a=Math.max(0,i-w),b=Math.min(n-1,i+w);ys[i]=(pre[b+1]-pre[a])/(b-a+1)}}
  let ms=0;for(let i=1;i<n;i++)ms=Math.max(ms,Math.abs(ys[i]-ys[i-1])/c.step);
- const amp=c.slope/ms;p.forEach((q,i)=>{q.y=ys[i]*amp;q.s=i*c.step});
+ const amp=c.al?1:c.slope/ms;p.forEach((q,i)=>{q.y=ys[i]*amp;q.s=i*c.step});if(c.al){const sg=c.L+8*c.step,g=(c.al.length-1)*20/sg,o=p.map(q=>hStu(c,Math.min(q.s,sg)*g));for(let i=0;i<n;i++){let y=0,m=0;for(let u=-8;u<=8;u+=2){y+=o[clamp(i+u,0,n-1)];m++}p[i].y=y/m}}
  const hash=new Map();p.forEach((q,i)=>{const key=Math.floor(q.x/12)*4096+Math.floor(q.z/12);let a=hash.get(key);a?a.push(i):hash.set(key,[i])});
- const hv=p.map(q=>c.trail?c.half*(1+.1*Math.sin(q.s/31)+.07*Math.sin(q.s/13+2))+Math.min(.9,Math.abs(q.k)*16):c.main?c.half:c.half*(1+.08*Math.sin(q.s/40)));const ponts=[];if(c.main)for(const f of[.3,.68]){let i=Math.round(c.L*f/c.step);const tol=c.pts?.0035:.0004;while(i<p.length-60&&[-9,-5,0,5,9].some(o=>Math.abs(p[i+o].k)>tol))i++;if(i<p.length-90&&i*c.step<c.L-60&&!ponts.some(z=>Math.abs(z[0]-i*c.step)<200))ponts.push([i*c.step-15,i*c.step+15])}
- const parcs=[];if(c.rond){const r=rngOf(91);for(let s=c.car?350:210;s<c.L-150;s+=250+r()*110)parcs.push(Math.round(s));
+ const hv=p.map(q=>c.trail?c.half*(1+.1*Math.sin(q.s/31)+.07*Math.sin(q.s/13+2))+Math.min(.9,Math.abs(q.k)*16):c.main?c.half:c.half*(1+.08*Math.sin(q.s/40)));const ponts=[];if(c.poS)for(const s of c.poS){if(s>60&&s<c.L-60)ponts.push([s-15,s+15])}else if(c.main)for(const f of[.3,.68]){let i=Math.round(c.L*f/c.step);const tol=c.pts?.0035:.0004;while(i<p.length-60&&[-9,-5,0,5,9].some(o=>Math.abs(p[i+o].k)>tol))i++;if(i<p.length-90&&i*c.step<c.L-60&&!ponts.some(z=>Math.abs(z[0]-i*c.step)<200))ponts.push([i*c.step-15,i*c.step+15])}
+ const parcs=[];if(c.rond&&c.paS&&c.paS.length)parcs.push(...c.paS.filter(s=>s<c.L-110));if(c.rond){const r=rngOf(91);if(!parcs.length)for(let s=c.car?350:210;s<c.L-150;s+=250+r()*110)parcs.push(Math.round(s));
   // les loupes se font sur le plat, pas dans la côte
   if(c.car){const Y=s=>p[clamp(Math.round(s/c.step),0,n-1)].y,pen=s=>Math.max(...[-30,-10,10,30].map(k=>Math.abs(Y(s+k+8)-Y(s+k-8))));parcs.forEach((a,i)=>{let b=a,m=1e9;for(let k=-70;k<=70;k+=10){const z=pen(a+k)+Math.abs(k)*.004;if(a+k>335&&a+k<c.L-130&&(!i||a+k-parcs[i-1]>150)&&!ponts.some(([x,y])=>a+k>x-50&&a+k<y+50)&&z<m){m=z;b=a+k}}parcs[i]=b})}
-  for(const a of parcs)for(let i=0;i<n;i++){const u=Math.abs(p[i].s-a);if(u<48&&!c.car)hv[i]+=3.9*ss((48-u)/13)}if(c.car){const y0=p[Math.round(TS0/c.step)].y;for(let i=0;i<n;i++)p[i].y=mix(y0,p[i].y,ss((Math.abs(p[i].s-TS0)-52)/95))}}if(mo)MOUL.aplat(c,p,hv);if(c.sortie){const t=c.te.s,y0=p[Math.round(t/c.step)].y;for(let i=0;i<n;i++){p[i].y=mix(y0,p[i].y,ss((Math.abs(p[i].s-t)-26)/85));if(c.large)hv[i]+=(c.large-c.half)*ss((t+6-p[i].s)/16)}}return{p,amp,hash,c,hv,ponts,parcs,moul:mo?1:0,te:c.te&&Object.assign({s:TS0},c.te)};
+  for(const a of parcs)for(let i=0;i<n;i++){const u=Math.abs(p[i].s-a);if(u<48&&!c.car)hv[i]+=3.9*ss((48-u)/13)}if(c.car){const y0=p[Math.round(TS0/c.step)].y;for(let i=0;i<n;i++)p[i].y=mix(y0,p[i].y,ss((Math.abs(p[i].s-TS0)-52)/95))}}if(mo)MOUL.aplat(c,p,hv);if(c.sortie){const t=c.te.s,y0=p[Math.round(t/c.step)].y;for(let i=0;i<n;i++){p[i].y=mix(y0,p[i].y,ss((Math.abs(p[i].s-t)-26)/85));if(c.large)hv[i]+=(c.large-c.half)*ss((t+6-p[i].s)/16)}}if(c.al){const m=.15*c.step,e=clamp(Math.round(c.L/c.step),0,n-1);for(let i=e-1;i>=0;i--)p[i].y=clamp(p[i].y,p[i+1].y-m,p[i+1].y+m);for(let i=e+1;i<n;i++)p[i].y=clamp(p[i].y,p[i-1].y-m,p[i-1].y+m)}return{p,amp,hash,c,hv,ponts,parcs,moul:mo?1:0,te:c.te&&Object.assign({s:TS0},c.te)};
 }
 /* La virée : un petit T au bout du chemin. te : sd côté, w demi-largeur, len longueur, fl gueule, room place en avant. Négatif : dedans */
 const TS0=62,distT=(w,s,d)=>{const t=w.te;if(!t)return 99;const a=t.sd*d-w.c.half;if(a<-.05)return 99;const f=Math.max(0,1-a/t.fl);return Math.max(Math.abs(s-t.s)-t.w-t.fl*.8*f*f,a-t.len)};
@@ -521,10 +523,10 @@ function build(ci){
  if(c.trail&&c.snow)for(let s=20;s<c.L;s+=1.5)for(const sd of[-1,1])if(r()<.75){const q=at(w,s+r(),sd*(hAt(w,s)+.6+r()*1.5));rk.push([q.x,q.y+.85+r()*.35,q.z,.16+r()*.34,r()*7])}
  for(let s=20;s<c.L;s+=c.sky===1?2.6:6)for(const sd of[-1,1])if(r()<.7)rock(s+r()*3,sd*(H+.9+r()*2.2),.14+r()*.3);
  if(c.gates)for(let s=95;s<c.L-40;s+=52+r()*46){const sd=r()<.5?-1:1;rock(s,sd*(H+.55),.72+r()*.25);if(r()<.6)rock(s+2,-sd*(H+.6),.7+r()*.25)}
- if(c.sky===1)for(let s=(c.pel||335)-85;s<(c.pel||335)+5;s+=2.3)for(let j=0;j<3;j++)rock(s+r()*2,-(H+2+r()*6),.4+r()*.8);
+ if(c.sky===1&&(c.pel||!c.al))for(let s=(c.pel||335)-85;s<(c.pel||335)+5;s+=2.3)for(let j=0;j<3;j++)rock(s+r()*2,-(H+2+r()*6),.4+r()*.8);
  {const im=new T.InstancedMesh(c.snow?HIV.rock:rockG,vm,rk.length);im.frustumCulled=false;rk.forEach(([x,y,z,s,ry],i)=>{o.position.set(x,y,z);o.rotation.set(0,ry,0);o.scale.setScalar(s);o.updateMatrix();im.setMatrixAt(i,o.matrix)});sc.add(im);own.push(im)}
- if(c.pel){const g=new T.SphereGeometry(1,11,7,0,PI*2,0,PI/2),m=new T.MeshLambertMaterial({color:0x8d8272,flatShading:true});own.push(g,m);for(const[s,d,x,y]of[[352,-9.5,4,2.2],[372,-12,5,2.6],[430,9.8,4.4,2.4],[472,10.5,5,2.9],[486,-10.5,5.4,3],[498,-11.5,5,2.6]]){const q=at(w,s,d),k=new T.Mesh(g,m);k.position.set(q.x,groundH(w,q.x,q.z)-.3,q.z);k.scale.set(x*.9,y,x*1.1);k.rotation.y=-q.h+s;sc.add(k);solidAdd(q.x,q.z,x*.8,1)}}
- if(c.sky===1){const q=at(w,c.pel||335,H+9+(c.pel?3:0)),d=makeDigger();d.position.set(q.x,groundH(w,q.x,q.z),q.z);d.rotation.y=-q.h+1.2;sc.add(d);solidAdd(q.x,q.z,2.5,1)}
+ if(c.pel&&c.sortie){const g=new T.SphereGeometry(1,11,7,0,PI*2,0,PI/2),m=new T.MeshLambertMaterial({color:0x8d8272,flatShading:true});own.push(g,m);for(const[s,d,x,y]of[[352,-9.5,4,2.2],[372,-12,5,2.6],[430,9.8,4.4,2.4],[472,10.5,5,2.9],[486,-10.5,5.4,3],[498,-11.5,5,2.6]]){const q=at(w,s,d),k=new T.Mesh(g,m);k.position.set(q.x,groundH(w,q.x,q.z)-.3,q.z);k.scale.set(x*.9,y,x*1.1);k.rotation.y=-q.h+s;sc.add(k);solidAdd(q.x,q.z,x*.8,1)}}
+ if(c.pel||c.sky===1&&!c.al){const q=at(w,c.pel||335,H+9+(c.pel?3:0)),d=makeDigger();d.position.set(q.x,groundH(w,q.x,q.z),q.z);d.rotation.y=-q.h+1.2;sc.add(d);solidAdd(q.x,q.z,2.5,1)}
  // pancartes de kilomètre
  for(let s=c.ech?c.L/10:250;s<c.L-5;s+=c.ech?c.L/10:250){const q=at(w,s,H+2.6),g=document.createElement('canvas');g.width=g.height=64;const k=g.getContext('2d');k.fillStyle='#f27a2a';k.fillRect(0,0,64,64);k.fillStyle='#160c06';k.font='700 38px "Barlow Condensed",sans-serif';k.textAlign='center';k.textBaseline='middle';k.fillText(((c.L-s)/1000*(c.ech||1)).toFixed(c.ech?0:1).replace('.',','),32,34);
   const t=new T.CanvasTexture(g),mt=new T.MeshLambertMaterial({map:t}),m=new T.Mesh(new T.BoxGeometry(.8,.8,.05),mt),po=new T.Mesh(new T.BoxGeometry(.08,2,.08),vmPost);m.position.set(q.x,q.y+1.9,q.z);m.rotation.y=-q.h;po.position.set(q.x,q.y+.7,q.z);sc.add(m,po);own.push(t,mt,m.geometry)}
@@ -568,9 +570,9 @@ function build(ci){
  {const l=[];for(const[a,b]of w.wash)for(let s=a;s<b;s+=1.15)l.push(s);const g=new T.PlaneGeometry(1,.42);g.rotateX(-PI/2);const m=new T.MeshBasicMaterial({color:0x2c2521,transparent:true,opacity:.3,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}),im=new T.InstancedMesh(g,m,Math.max(1,l.length));im.frustumCulled=false;o.rotation.order='YXZ';l.forEach((s,i)=>{const q=at(w,s,0);o.position.set(q.x,q.y+crown(H,0)+.015,q.z);o.rotation.set(q.p,-q.h,0);o.scale.set(hAt(w,s)*1.75,1,1);o.updateMatrix();im.setMatrixAt(i,o.matrix)});o.rotation.order='XYZ';sc.add(im);own.push(g,m,im)}
  // rencontres (chemin principal seulement) et orignaux. Les chargés vont tous au même moulin : ceux d'en face sont vides
  const ent=(kind,s,g,o)=>{g.visible=false;sc.add(g);w.ents.push(Object.assign({kind,s0:s,s,d:0,on:0,done:0,g},o))};
- if(c.main){const cs=[0x23262b,0x7b1d1a,0xd9d9d6,0x2c4560,0x3c5a3a,0x8a8d90,0xb5651d];let i=0;for(let s=330;s<c.L-120;s+=235+r()*90,i++){if(i%3===2||c.snow===1&&i%2){const ld=!!c.film,x=autre(r,own,ld,c.snow),g=x.g;ent('truck',s,g,{tune:x.tune,ure:x.ure,v:(ld?12:14)+x.tune*1.1,d:-2.7,hw:ld?1.85:1.35,f:6.8,b:13,ld})}else ent('pick',s,makePickup(cs[i%7]).g,{v:19,d:-2.4,hog:r()<.5,hw:1,f:2.9,b:2.9})}}
+ if(c.main&&c.tf!==0){const cs=[0x23262b,0x7b1d1a,0xd9d9d6,0x2c4560,0x3c5a3a,0x8a8d90,0xb5651d];let i=0;for(let s=330;s<c.L-120;s+=235+r()*90,i++){if(i%3===2||c.snow===1&&i%2){const ld=!!c.film,x=autre(r,own,ld,c.snow),g=x.g;ent('truck',s,g,{tune:x.tune,ure:x.ure,v:(ld?12:14)+x.tune*1.1,d:-2.7,hw:ld?1.85:1.35,f:6.8,b:13,ld})}else ent('pick',s,makePickup(cs[i%7]).g,{v:19,d:-2.4,hog:r()<.5,hw:1,f:2.9,b:2.9})}}
  if(w.niv)ent('niv',w.niv[1],makeNiv(own),{hw:1.75,f:4.2,b:5.2,dd:.9,u:0});
- if(c.rond)(c.car?[.4,.6,.78,.94].map(f=>f*c.L|0):[950,1650,2400,3050]).forEach((s,i)=>{const ld=false,x=autre(r,own,ld,c.snow),g=x.g;ent('truck',s,g,{rond:1,poli:i===1||i===2,hw:ld?1.85:1.45,f:6.8,b:13,ld,u:8,tune:x.tune,ure:x.ure})});
+ if(c.rond&&c.tf!==0)(c.car?[.4,.6,.78,.94].map(f=>f*c.L|0):c.al?[.32,.55,.78,.95].map(f=>f*c.L|0):[950,1650,2400,3050]).forEach((s,i)=>{const ld=false,x=autre(r,own,ld,c.snow),g=x.g;ent('truck',s,g,{rond:1,poli:i===1||i===2,hw:ld?1.85:1.45,f:6.8,b:13,ld,u:8,tune:x.tune,ure:x.ure})});
  if(ci!==1&&!c.rond)for(const f of c.main?[.42,.78]:[.5]){const m=new T.Mesh(mooseG,vm);ent('moose',c.L*f,m,{d:H*.2,hw:.9,f:.9,b:.9})}
  if(c.suit){const x=autre(r,own,1,c.snow),g=x.g;ent('devant',120,g,{dd:c.main?2.7:0,hw:1.8,f:13.4,b:6.9})}
  if(c.car){const lm=rm.clone(),mg=new T.SphereGeometry(1,8,5,0,PI*2,0,PI/2),mm3=new T.MeshLambertMaterial({color:c.snow?0xe9eef4:0x56462f,flatShading:true});lm.side=T.DoubleSide;own.push(lm,mg,mm3);
@@ -688,8 +690,8 @@ function shift(dir){
  const sp=V.split,tn=performance.now(),dbl=dir<0&&shift.t&&tn-shift.t<420&&!shift.d&&g>.5;shift.t=dir<0?tn:0;shift.d=dbl;
  // Q, Q vite : deux vitesses d'un coup. Il baisse la haute tout seul en passant
  if(dbl&&n<1&&Math.abs(P.v)>.6)return;if(dir<0&&g===sp+1&&P.hi&&(dbl||tn-(shift.g5||-9e9)<420)){if(tn-(shift.g5||-9e9)<420)n=sp-1;shift.g5=0;if(P.v/topOf(n)>1.22){say('Trop vite, ça rentre pas');snd.grind();return}range();P.gear=sp}
- if(dir>0&&g===sp&&!P.hi){say('Lève la haute pour embarquer en 5');return}
- if(dir<0&&g===sp+1&&P.hi){say('Baisse la haute pour retomber en 4');shift.g5=tn;return}
+ if(dir>0&&g===sp&&!P.hi){say('Lève la clanche pour embarquer en 5');return}
+ if(dir<0&&g===sp+1&&P.hi){say('Descends la clanche pour retomber en 4');shift.g5=tn;return}
  if(n===-1&&P.v>.6){say('Arrête avant de reculer');return}
  if(n>0&&g===0&&P.v<-.6){say('Arrête avant de repartir');return}
  if(n>0&&P.v/topOf(n)>1.22){say('Trop vite, ça rentre pas');snd.grind();return}
@@ -703,8 +705,16 @@ function monte(k){if(!P||P.clos||P.over||P.ch||mode!=='play'||K.held)return;if(V
  const n=S[Math.min(S.length-1,i+(k>1?2:1))];if(P.v/topOf(n)>1.22){say('Trop vite, ça rentre pas');snd.grind();return}
  if(n>sp&&!P.hi)range();if(k<1)P.sp=save.bo!==13||n>sp?0:1;
  P.gear=n;P.sh=mt().cut;snd.clunk();knob();say(`${gn(n)}${save.bo!==13||n>sp?P.sp===0?' basse':' haute':''}`,.9)}
+/* Q pour descendre, pareil comme R. Trois secondes : il tombe direct dans la bonne vitesse pour ta côte, de la 5e à la 1re */
+function descend(k){if(!P||P.clos||P.over||P.ch||mode!=='play'||K.held)return;const g=P.gear,sp=V.split,mv=Math.abs(P.v)>.6;if(V!==CAMION||g<=0&&!(g===0&&mv&&k>2)||g===.5&&(demiL()||k>=1)){if(g===.5&&mv){say('T\'es dans la plus basse',1.4);return}shift.t=0;shift(-1);return}
+ const S=[.5];for(let n=1;n<=V.tops.length;n++)S.push(n);const i=S.indexOf(g),dl=demiL(),peut=n=>save.bo!==13||n>sp;let n,q=P.sp;
+ if(k<1){if(!dl&&peut(g)){demi();return}n=S[i-1];q=1}else if(k>2){const o=P.sp;n=g;P.sp=0;for(const m of S)if((!g||m<g)&&P.v/topOf(m)<=.93){n=m;break}P.sp=o;if(n===g){say('T\'es déjà dans la bonne',1.4);return}q=0}else n=S[Math.max(0,i-k)];
+ if(n==null)return;const o=P.sp;P.sp=q;if(P.v/topOf(n)>1.22){P.sp=o;say('Trop vite, ça rentre pas');snd.grind();return}
+ if(n<=sp&&P.hi)range();if(!peut(n))P.sp=1;P.gear=n;P.sh=mt().cut;snd.clunk();knob();say(`${k>2&&g?'De '+gn(g)+' à ':''}${gn(n)}${peut(n)?P.sp===0?' basse':' haute':''}`,1)}
+const QK={t:0,l:0,d:0,a:[]};
+function toucheQ(v){const lache=()=>{if(QK.c){QK.c=0;setClu(0)}};QK.a.forEach(clearTimeout);QK.a=[];if(!v)lache();const n=performance.now();if(v){if(n-QK.l<420&&!QK.d){QK.d=1;QK.t=0;QK.l=0;const[g,s,h]=QK.o;if(V===CAMION&&g>1){P.gear=g;P.sp=s;if(P.hi!==h)range();descend(2)}else descend(1);return}QK.d=0;QK.o=[P.gear,P.sp,P.hi];QK.t=n;QK.a=[setTimeout(()=>{QK.c=1;setClu(1);say('Lâche : une pleine. Tiens : deux, pis la bonne',1.1)},850),setTimeout(()=>say('Lâche : deux vitesses',1),1800),setTimeout(()=>{QK.t=0;lache();descend(3)},3000)]}else if(QK.t){const d=n-QK.t;QK.t=0;QK.l=d<300?n:0;descend(d<850?.5:d<1800?1:d<2850?2:3)}}
 const RK={t:0,a:0,b:0};
-function toucheR(v){clearTimeout(RK.a);clearTimeout(RK.b);if(v){RK.t=performance.now();RK.a=setTimeout(()=>say('Lâche : une vitesse pleine. Tiens : il en saute une',1.2),850);RK.b=setTimeout(()=>{RK.t=0;monte(2)},2000)}else if(RK.t){const d=performance.now()-RK.t;RK.t=0;monte(d<850?.5:1)}}
+function toucheR(v){clearTimeout(RK.a);clearTimeout(RK.b);if(v){RK.t=performance.now();RK.a=setTimeout(()=>say('Lâche : une vitesse pleine. Tiens : il en saute une',1.2),850);RK.b=setTimeout(()=>{RK.t=0;monte(2)},2000)}else if(RK.t){const d=performance.now()-RK.t;RK.t=0;monte(d<850?.5:d<1850?1:2)}}
 function range(){if(!P||mode!=='play'||V!==CAMION)return;P.hi=!P.hi;snd.air();$('rng').classList.toggle('hi',P.hi);$('rng').textContent=P.hi?'Haute':'Basse';drawStick();knob()}
 /* ---------- Bras de vitesse : on le tient, on le rentre au fond ---------- */
 const K={x:0,y:0,tx:0,ty:0,held:false,gr:0,blk:0,msg:0};
@@ -969,7 +979,7 @@ function hud(dt){
  gx.setTransform(1,0,0,1,130,118);gx.fillStyle='#14161c';gx.beginPath();gx.moveTo(0,-15);gx.lineTo(10,12);gx.lineTo(0,6);gx.lineTo(-10,12);gx.fill()}
 /* ---------- Menus ---------- */
 const parT=()=>{const c=W.c;return c.L/(c.rond?PAR.rond:c.mont?6.5:c.main?(c.wet||c.snow===2?8.7:9.3):c.v===CAMION?6.8:12)+W.insp.length*38},PAR={rond:7.7};
-const show=id=>{if(id==='pick'&&save.car&&save.car.on){id='carriere';window.CAR&&CAR.dessine()}for(const s of['pick','garage','trajet','fin','affaire','carriere','atelier'])$(s).hidden=s!==id;$('sub').hidden=id!=='pick'};
+const show=id=>{if(id==='pick'&&save.car&&save.car.on){id='carriere';window.CAR&&CAR.dessine()}for(const s of['pick','garage','trajet','fin','affaire','carriere','atelier','studio'])$(s).hidden=s!==id;$('sub').hidden=id!=='pick'};
 const bestTxt=i=>{const b=save.best[i];return b?(CH[i].v===CAMION?`${b.logs}/${LOGS} billots<br>${fmt(b.t)}`:fmt(b.t)):''};
 function list(){const y=$('ch').scrollTop;setTimeout(()=>{$('ch').scrollTop=y});$('ch').innerHTML=CH.map((c,i)=>`<button data-i="${i}" aria-pressed="${i===save.ch}"><b>${c.nom.replace(/[&<>"]/g,'')}</b><span>${c.txt}</span><i>${bestTxt(i)}</i></button>`).join('');window.PROP&&PROP.bouton()}
 function pick(i,force){save.ch=i;keep();list();if(force||!W||W.ci!==i||W.c!==CH[i])build(i);reset();place()}
@@ -986,10 +996,11 @@ function finish(over){
 $('ch').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
 $('bgo').onclick=start;$('bagain').onclick=start;$('bmenu').onclick=$('bq').onclick=toMenu;$('btow').onclick=()=>mode==='play'&&tow();
 $('bcam').onclick=()=>{if(P&&P.ch&&P.ch.ar&&!P.ch.cab){P.ch.cab=1;cSnap=true;size();return}camI=(camI+1)%V.cams.length;vue();save.cam=camI;keep();cSnap=true;size()};
+function oteTrajet(i){save.trajets.splice(i,1);CH.splice(NB+i,1);for(let k=NB+i;k<NB+12;k++){if(save.best[k+1])save.best[k]=save.best[k+1];else delete save.best[k]}keep();if(save.ch>=CH.length)save.ch=0;pick(Math.min(save.ch,CH.length-1),1)}
 function mien(){$('tl').innerHTML='';(save.trajets||[]).forEach((o,i)=>{const d=document.createElement('div');d.className='row';const b=document.createElement('span');b.textContent=`${o.nom}, ${o.km.toFixed(1).replace('.',',')} km`;b.style.flex=1;const x=document.createElement('button');x.className='alt';x.style.flex='none';x.style.padding='0 14px';x.textContent='Enlever';x.onclick=()=>{save.trajets.splice(i,1);CH.splice(NB+i,1);for(let k=NB+i;k<NB+12;k++){if(save.best[k+1])save.best[k]=save.best[k+1];else delete save.best[k]}keep();if(save.ch>=CH.length)save.ch=0;pick(Math.min(save.ch,CH.length-1),1);mien()};d.append(b,x);$('tl').append(d)})}
 $('amb').innerHTML=AMBI.map(([n],i)=>`<option value="${i}">${n}</option>`).join('');
 $('bmien').onclick=()=>{show('trajet');mien();$('tm').textContent=''};$('btok').onclick=()=>{show('pick');list()};
-$('gpx').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('tm').textContent='Je lis ton trajet...';try{const o=lireTrajet(await f.text());o.nom=$('tn').value.trim()||f.name.replace(/\.[^.]+$/,'').slice(0,26);o.amb=+$('amb').value;o.trail=$('tt').value==='1'?1:0;save.trajets=(save.trajets||[]).concat(o).slice(0,6);if(CH.length-NB>=6){$('tm').textContent='Tu en as déjà 6. Enlèves-en un avant.';return}CH.push(perso(o));keep();await new Promise(r=>setTimeout(r,40));pick(CH.length-1);mien();$('tm').textContent=`C'est beau : ${o.km.toFixed(1).replace('.',',')} km de copiés. Ton chemin est au bout de la liste.`}catch(x){$('tm').textContent=x.message==='court'?'Le trajet est trop court, ça prend au moins 500 mètres.':'Je trouve pas de trajet là-dedans. Ça prend un fichier GPX, KML ou GeoJSON.'}};
+$('gpx').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('tm').textContent='Je lis ton trajet...';try{const o=lireTrajet(await f.text());o.nom=$('tn').value.trim()||f.name.replace(/\.[^.]+$/,'').slice(0,26);o.amb=+$('amb').value;o.trail=$('tt').value==='1'?1:0;save.trajets=(save.trajets||[]).concat(o).slice(0,10);if(CH.length-NB>=10){$('tm').textContent='Tu en as déjà 10. Enlèves-en un avant.';return}CH.push(perso(o));keep();await new Promise(r=>setTimeout(r,40));pick(CH.length-1);mien();$('tm').textContent=`C'est beau : ${o.km.toFixed(1).replace('.',',')} km de copiés. Ton chemin est au bout de la liste.`}catch(x){$('tm').textContent=x.message==='court'?'Le trajet est trop court, ça prend au moins 500 mètres.':'Je trouve pas de trajet là-dedans. Ça prend un fichier GPX, KML ou GeoJSON.'}};
 const COLS=['#15161a','#2f3a48','#b5141b','#7d1518','#1d3f78','#20523a','#c9c7c2','#e07a1f'];
 const LEDS=[['#2440ff','Bleu'],['#ffa42e','Ambre'],['#ff2314','Rouge'],['#22ff4e','Vert'],['#ff2fc4','Rose'],['#b031ff','Mauve'],['#f4f8ff','Blanc']];
 $('leds').onclick=e=>{const b=e.target.closest('button');if(b){save.led=b.dataset.c;keep();cols();drawDoor()}};
@@ -1021,10 +1032,10 @@ for(const[i,f]of[['up',()=>shift(1)],['dn',()=>shift(-1)],['rng',range]])$(i).ad
  s.addEventListener('pointerdown',e=>{e.preventDefault();if(e.button===2){range();return}if(!P||mode!=='play'||id!==null)return;id=e.pointerId;s.setPointerCapture(id);const[x,y]=pos(e);ox=K.x-x;oy=K.y-y;if(Math.hypot(ox*36,oy*42)>34)ox=oy=0;K.held=true;K.tx=x+ox;K.ty=y+oy;s.classList.add('on')});
  s.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const[x,y]=pos(e);K.tx=x+ox;K.ty=y+oy});
  for(const t of['pointerup','pointercancel'])s.addEventListener(t,e=>{if(e.pointerId===id){id=null;s.classList.remove('on');leverDrop()}})}
-const KEY={ArrowLeft:v=>inp.kl=v,KeyA:v=>inp.kl=v,ArrowRight:v=>inp.kr=v,KeyD:v=>inp.kr=v,ArrowUp:v=>inp.gaz=v,KeyW:v=>inp.gaz=v,ArrowDown:v=>inp.fr=v,KeyS:v=>setClu(v),Space:v=>{inp.fr=v;$('fr').classList.toggle('on',!!v)},KeyH:honk,KeyE:v=>v&&shift(1),KeyQ:v=>v&&shift(-1),KeyF:v=>v&&range(),KeyV:v=>v&&demi(),KeyX:v=>v&&jac(),KeyJ:v=>v&&jac(),Digit1:v=>v&&jac(1),Digit2:v=>v&&jac(2),Digit3:v=>v&&jac(3),Digit0:v=>v&&jac(0),KeyT:v=>v&&aux(P.ax+1),KeyG:v=>v&&aux(P.ax-1),KeyB:v=>v&&$('bbq').onclick(),KeyR:toucheR,KeyY:v=>v&&annonce(),KeyC:v=>v&&$('bcam').onclick()};
+const KEY={ArrowLeft:v=>inp.kl=v,KeyA:v=>inp.kl=v,ArrowRight:v=>inp.kr=v,KeyD:v=>inp.kr=v,ArrowUp:v=>inp.gaz=v,KeyW:v=>inp.gaz=v,ArrowDown:v=>{inp.fr=v;$('fr').classList.toggle('on',!!v)},KeyS:v=>setClu(v),Space:v=>{if(!v)return;if(V===CAMION){range();say(P.hi?'Clanche levée : haute':'Clanche descendue : basse',1)}},KeyH:honk,KeyE:v=>v&&shift(1),KeyQ:toucheQ,KeyF:v=>v&&range(),KeyV:v=>v&&demi(),KeyX:v=>v&&jac(),KeyJ:v=>v&&jac(),Digit1:v=>v&&jac(1),Digit2:v=>v&&jac(2),Digit3:v=>v&&jac(3),Digit0:v=>v&&jac(0),KeyT:v=>v&&aux(P.ax+1),KeyG:v=>v&&aux(P.ax-1),KeyB:v=>v&&$('bbq').onclick(),KeyR:toucheR,KeyY:v=>v&&annonce(),KeyC:v=>v&&$('bcam').onclick()};
 addEventListener('keydown',e=>{if(mode!=='play'||e.repeat||!KEY[e.code])return;e.preventDefault();KEY[e.code](1)});addEventListener('keyup',e=>{if(KEY[e.code])KEY[e.code](0)});
 addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('blur',()=>{clearTimeout(RK.a);clearTimeout(RK.b);RK.t=0;inp.clu=0;leverDrop();inp.gaz=inp.fr=inp.kl=inp.kr=inp.stT=0;snd.horn(0)});
+addEventListener('blur',()=>{clearTimeout(RK.a);clearTimeout(RK.b);RK.t=QK.t=QK.c=0;QK.a.forEach(clearTimeout);inp.clu=0;leverDrop();inp.gaz=inp.fr=inp.kl=inp.kr=inp.stT=0;snd.horn(0)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)snd.up(false)});
 function size(){const w=innerWidth||360,h=innerHeight||640;R.setSize(w,h,false);cam.aspect=w/h;const po=w<h;cam.fov=po?66:52;const up=mode==='play'?(po?.13:.09):(po?.16:0),sd=mode!=='play'?(po?0:.2):V===CAMION&&V.cams[camI%V.cams.length].p&&w>=900&&h>=560?-.2:0;cam.setViewOffset(w,h,-w*sd,h*up,w,h);cam.updateProjectionMatrix()}
 addEventListener('resize',size);
