@@ -123,6 +123,10 @@ Au bout du grand chemin, tu rentres dans la cour. Embarque sur la balance, à dr
 
 En carrière, tu choisis : regarder l'animation du grand chemin ou le conduire toi-même, vide jusqu'à la sortie du chemin secondaire, pis chargé jusqu'au moulin.
 
+## Le gars de la chargeuse te guide
+
+Quand tu recules ou t'avances à lui, il te dit combien de pieds y te reste : « 15 pieds… 10… 5… Woh ! Bouge pus ». Pareil au reculons dans le T. Vide, ton truck braque pas mal plus serré que chargé.
+
 ## Les trois chaînes
 
 Une fois chargé, tu passes une chaîne par arrime : en avant, dans l'milieu, en arrière. Pour chacune, baisse le p'tit bras, la chaîne passe par-dessus ton bois, pis barre ton tendeur en deux coups (bouton orange, ou Entrée). Si tu pars avant d'avoir fini, tu perds du bois pis t'as un avis ; plus y te manque de chaînes, plus t'en perds. Au moulin, ôte tes trois chaînes avant de te faire vider.

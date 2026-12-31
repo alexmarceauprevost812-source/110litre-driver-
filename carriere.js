@@ -101,25 +101,30 @@ $('bmir').onclick=()=>{save.mir=save.mir?0:1;keep();$('bmir').textContent=save.m
 /* Le gars du chargeur, c'est le boss : il te place, il te dit avance, recule ou prochaine roule. Écoute-le */
 const boss=(t,d=2.4)=>{say('Chargeur : '+t,d);snd.cb();VX.dit(t)},BOIS=['épinette','sapin','pin gris','tremble','bouleau'];
 let att=null;
+/* Le gars compte les pieds qui te restent. m en mètres, dt depuis la dernière image */
+const pieds=m=>Math.max(1,Math.round(m*3.281)),dis=n=>n+(n>1?' pieds':' pied'),rond=n=>n>20?Math.round(n/5)*5:n;
+function compte(m,dt,sens){const n=rond(pieds(m)),v=Math.abs(P.v);P.cpT=(P.cpT||0)-dt;if(n===P.cpN&&(v>.15||P.cpT>-2.6))return;if(P.cpT>0&&n!==1)return;P.cpN=n;P.cpT=n>20?1.6:n>6?1.15:.8;boss(n<=2?`${dis(n)}, doucement`:n<=5?dis(n):v<.15?`${sens}, y te reste ${dis(n)}`:n>20?`Envoye, encore ${dis(n)}`:dis(n),1.5)}
 function recule(){att=P.ch;P.ch=null;const un=att.n===4,z=un?6.1:10.6,h=Math.random(),bo=BOIS[Math.random()*BOIS.length|0];
  // après la première, t'as ta traction : le chargeur se place plus loin en arrière, pis tu recules à lui
  let t;if(un){att.ps-=9;t='Première arrime faite, t\'as ta traction. Recule !'}
  else if(h<.35){t='Dernière arrime. Avance !'}
  else if(h<.65&&att.ps<92){att.ps+=9+Math.random()*3;t=`Y en a pus icitte. Prochaine roule, ${bo}. Avance !`}
  else{att.ps-=9;t=`Y en a pus icitte. Prochaine roule, ${bo}. Recule !`}
- P.but=att.ps+z;P.dir=Math.sign(P.but-P.s);P.dep=P.s;P.lunT=0;P.luC=0;P.gear=save.easy?1:0;P.hold=true;P.h5=3;$('bsaute').hidden=$('bassez').hidden=true;$('brec').hidden=false;knob();snd.horn(1);setTimeout(()=>snd.horn(0),220);boss(t,3.2)}
+ P.but=att.ps+z;P.dir=Math.sign(P.but-P.s);P.cpN=0;P.cpT=2.4;t+=` T'as ${dis(rond(pieds(Math.abs(P.but-P.s))))} à faire`;P.dep=P.s;P.lunT=0;P.luC=0;P.gear=save.easy?1:0;P.hold=true;P.h5=3;$('bsaute').hidden=$('bassez').hidden=true;$('brec').hidden=false;knob();snd.horn(1);setTimeout(()=>snd.horn(0),220);boss(t,3.2)}
 function arrime(dt){if(!P.arr||P.ch||!att)return;const e=P.but-P.s,m=Math.abs(e),v=Math.abs(P.v);$('brec').textContent=P.gear<0?'Avance':'Reculons';
  {const q=at(W,att.ps,att.S*7.4),k=Math.min(1,dt*.9);pelle.position.x+=(q.x-pelle.position.x)*k;pelle.position.z+=(q.z-pelle.position.z)*k;pelle.position.y=groundH(W,pelle.position.x,pelle.position.z)+.05;pelle.poser(PI*.9,9,6,false)}
  // dans la lune : tu bouges pas, ou tu pars du mauvais bord
  P.lunT=v<.2&&m>.8?P.lunT+dt:0;const bord=(P.s-P.dep)*P.dir<-1.2;if((P.lunT>9||bord)&&!P.luC){P.luC=1;P.lune=(P.lune||0)+1;P.h5=3;boss(`T'es-tu dans lune ? J't'ai dit ${P.dir>0?'avance':'recule'} !`,2.6)}if(!bord&&v>.3)P.luC=0;
  if(m<.8&&v<.25){P.v=0;P.hold=true;inp.gaz=0;P.gear=0;knob();if(m<.35)P.juste=(P.juste||0)+1;P.ch=att;att=null;P.ch.t=0;const q=at(W,P.ch.ps,P.ch.S*7.4);pelle.position.set(q.x,groundH(W,q.x,q.z)+.05,q.z);$('bsaute').hidden=false;$('brec').hidden=true;boss(m<.35?'Parfait, juste dessus. Bouge pus':'Correct, bouge pus',1.8);return}
- P.h5-=dt;if(P.h5<=0){const g=e*P.dir;P.h5=g>3?2.6:1.1;if(g<-.8){P.loin=1;boss(`Trop loin ! ${P.dir>0?'Recule':'Avance'} un peu`,1.4)}else boss(g>4?'Envoye, envoye':g>1.6?'Encore un peu':g>.8?'Doucement':'Woh ! Bouge pus',1.3)}}
+ P.h5-=dt;const g=e*P.dir;if(g>.8){compte(g,dt,P.dir>0?'Avance':'Recule')}else if(P.h5<=0||!P.woh&&g>-.8){P.h5=1.3;if(g<-.8){P.loin=1;boss(`Trop loin de ${dis(pieds(-g))} ! ${P.dir>0?'Recule':'Avance'} un peu`,1.6)}else{P.woh=1;boss('Woh ! Bouge pus',1.3)}}if(g>1.2)P.woh=0}
 $('brec').onclick=()=>{if(!P||P.vire!==1&&!P.arr||P.ch)return;if(Math.abs(P.v)>.6){say('Arrête-toi avant',1.2);return}if(P.hi)range();P.gear=P.gear<0?1:-1;P.sh=.3;snd.clunk();knob()};
  /* étapes : 0 on arrive, 1 on regarde, 3 le trailer est dans le T */
 function viree(dt){if(P.vire>1)return;P.vt=(P.vt||0)+dt;const t=W.te,h=at(W,P.s,0).h,a=Math.abs(wrap(P.H-h)),j=Math.abs(wrap(P.Ht-P.H)),v=Math.abs(P.v),k=cul(),de=k?distT(W,k.s,k.d):99,pr=k?t.sd*k.d-W.c.half:0;
  $('brec').textContent=P.gear<0?'Avance':'Reculons';if(P.gear<0&&P.v<-.3){if(!P.rec){P.rec=1;P.coups++}}else if(P.gear>0&&P.v>.3)P.rec=0;
  // le trailer dans le bois, ça force
  if(k&&de>1.2&&Math.abs(k.d)>W.c.half+1.6){P.v*=Math.exp(-dt*1.6);P.bois=(P.bois||0)+dt;if(msgT<=0&&v>.3)say(P.gear<0?'Ton trailer est dans le bois ! Avance pis reprends-toi':'Ton trailer coupe trop, prends plus large',1.8)}
+ // dans le T au reculons : y te dit combien de pieds jusqu'au fond
+ if(P.gear<0&&P.et<3&&de<.6&&pr>2&&P.v<.1){const r=t.len-7-pr;if(r>.3)compte(r,dt,'Recule');P.h4=2}else if(P.et===3&&!P.fond&&P.gear<0){P.fond=1;boss('Woh ! T\'es au fond, arrête',2);P.h4=2.4}
  if(!P.vu&&P.s<t.s+128){P.vu=1;boss(`Chus icitte, à ta ${t.sd>0?'droite':'gauche'}. Va virer dans le T, pis reviens me voir`,4)}
  if(!P.et&&P.s<t.s+72){P.et=1;say(t.n,3.4);P.h4=4}
  if(P.et<3&&de<0&&pr>t.len-7){P.et=3;P.h4=0}if(P.pv&&P.v>4.2){P.pv=0;$('bpiv').textContent='Lift en pivot';$('bpiv').setAttribute('aria-pressed',false);say('Trop vite avec la lift en pivot, tes essieux sont redescendus',2.2)}

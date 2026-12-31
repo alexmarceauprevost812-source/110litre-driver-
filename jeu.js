@@ -651,6 +651,8 @@ function cruise(){if(!P||mode!=='play'||V!==CAMION||P.mort||P.over)return;if(!P.
 function cruTick(){const b=$('bcru'),v=mode==='play'&&V===CAMION&&!P.mort&&!P.over&&!P.tp&&(P.cru||Math.abs(P.v)<.25);if(P.cru&&(Math.abs(P.v)>.7||P.over||P.mort))P.cru=0;if(b.hidden===v)b.hidden=!v;b.setAttribute('aria-pressed',!!P.cru);const t=P.cru?'Cruise : 1 000 tours':'Cruise';if(b.textContent!==t)b.textContent=t;
  if((P.ch||P.dc)&&!P.cru&&!P.cruD&&(P.cruT=(P.cruT||0)+1/60)>7&&msgT<=0){P.cruD=1;say('T\'es arrêté pour un boutte : mets ta cruise à 1 000 tours (U), sinon tu glaces tes cylindres pis y s\'usent ovales',4)}
  if(V===CAMION&&(P.ch||P.dc||P.run)&&!P.cru&&!P.mort&&Math.abs(P.v)<.25&&!inp.gaz)P.ralT=(P.ralT||0)+1/60}
+/* Vide, tes roues d'en avant braquent au boutte : tu vires dans un mouchoir. Chargé, ça pousse tout drette */
+const vide0=()=>V===CAMION&&P&&P.logs<LOGS*.2,braque=v=>{v=Math.abs(v);return V!==CAMION?1:vide0()?mix(1.68,1.1,ss((v-3.5)/8)):v<3?1.35:1};
 function charge(dt){
  const c=P.ch;c.t+=dt;P.rpm+=(ral()+inp.gaz*.5-P.rpm)*Math.min(1,dt*4);P.bump*=Math.exp(-dt*6);P.vib*=Math.exp(-dt*4);P.st+=((inp.kl||inp.kr?inp.kr-inp.kl:inp.stT)-P.st)*Math.min(1,dt*5);P.ay=0;
  const sg=x=>new T.Vector3(x[0],x[1],x[2]);
@@ -788,7 +790,7 @@ function step(dt){
  v=Math.abs(v)<=f*dt?0:v-Math.sign(v)*f*dt;P.v=v;
  P.heat=clamp(P.heat+(fr*Math.abs(v)*Math.min(1.5,Math.abs(v)/9)*(isT?.0092:.0025)-(.02+Math.abs(v)*.0009))*dt,0,1);if(P.heat>.8&&msgT<=0&&fr)say('Les freins chauffent, garde une petite vitesse',1.6);
  // direction
- let yaw=v*Math.tan(P.st*V.smax*(P.mort?.6:isT&&Math.abs(v)<3?1.35:1))/V.L;const lim=V.aMax/Math.max(1,Math.abs(v));yaw=clamp(yaw,-lim,lim);
+ let yaw=v*Math.tan(P.st*V.smax*(P.mort?.6:braque(v)))/V.L;const lim=V.aMax/Math.max(1,Math.abs(v));yaw=clamp(yaw,-lim,lim);
  // bouette : le devant (5 800 lb) flotte ; le Jacob le recolle, le neutre l'empire
  {const gl=c.snow&&!off&&W.mud.some(([a,b])=>P.s>a&&P.s<b),md=c.wet?(W.mud.some(([a,b])=>P.s>a&&P.s<b)&&!off?1:.18):c.snow?gl?.95:.25:0,fl=md*clamp((Math.abs(v)-6)/9,0,1);let G=1-fl*.62;if(g===0||dec)G-=fl*.3;P.gl=gl?1:0;if(jk)G+=fl*(c.snow?.12:.42)*(.55+.15*jk);if(gl&&isT&&jk>1&&Math.abs(P.st)>.22&&v>7){P.H+=P.st*.1*(jk-1)*dt;if(P.fj<=0){say('Le trailer pousse dans la courbe, mets-le à 2 têtes',1.8);P.fj=5}}P.fj=(P.fj||0)-dt;G+=fl*.07*(2-P.bq);P.grip+=(clamp(G,.08,1)-P.grip)*Math.min(1,dt*(jk?5:3));P.flo+=(fl*(1-P.grip)-P.flo)*Math.min(1,dt*4);yaw*=P.grip;
   if(isT&&P.grip<.55&&P.fm<=0){say(g===0||dec?'Le devant flotte sur le neutre ! Remets-le en vitesse':c.snow?'Plaque de glace ! Doucement sur le volant':jk?'Garde ton Jacob, ça recolle':'Le devant flotte ! Mets ton Jacob',1.8);P.fm=4}P.fm=(P.fm||0)-dt}
@@ -797,7 +799,7 @@ function step(dt){
  if(P.vire){if(q&&Math.abs(P.st)<.14&&v>2&&P.s>95&&P.d*P.d<16&&Math.cos(P.H-q.h)<0)yaw+=wrap(at(W,q.s-v*.5,0).h+PI-P.H)*V.assist*P.grip}else if(q&&Math.abs(P.st)<.14&&v>2.5&&Math.abs(q.d)<c.half&&!(c.car&&P.d>1.2&&loupe(W,P.s,8)))yaw+=(wrap(at(W,q.s+v*.5,0).h-P.H))*V.assist*P.grip;
  P.H+=yaw*dt;P.yaw=yaw;P.ay+=(v*yaw-P.ay)*Math.min(1,dt*5);
  P.x+=Math.sin(P.H)*v*dt;P.z-=Math.cos(P.H)*v*dt;
- if(isT){P.Ht+=v/(P.pv?5.6:8.5)*Math.sin(P.H-P.Ht)*dt;if(P.vire&&save.easy&&v<0&&Math.abs(P.st)<.015)P.Ht+=wrap(P.H-P.Ht)*Math.min(.12,-v*.08)*dt;const j=wrap(P.H-P.Ht);if(Math.abs(j)>1.15)P.Ht=P.H-Math.sign(j)*1.15}
+ if(isT){P.Ht+=v/(P.pv?5.6:8.5)*Math.sin(P.H-P.Ht)*dt;if(P.vire&&save.easy&&v<0&&Math.abs(P.st)<.015)P.Ht+=wrap(P.H-P.Ht)*Math.min(.12,-v*.08)*dt;const j=wrap(P.H-P.Ht);const jm=vide0()?1.36:1.15;if(Math.abs(j)>jm)P.Ht=P.H-Math.sign(j)*jm}
  if(isT&&v<-.4&&!P.arr&&P.logs>LOGS*.4){P.recC=(P.recC||0)+dt;P.v*=Math.exp(-dt*.35);if(P.recC>1.2&&!P.recD){P.recD=1;P.cc=(P.cc||0)+1;say('Reculer chargé, ça va jamais ben. Vas-y tranquille, ça force partout',2.6)}}
  // roches et arbres
  const chk=(ang,hits)=>{for(const[o,r]of hits){const px=P.x-Math.sin(ang)*o,pz=P.z+Math.cos(ang)*o;for(const e of solids(px,pz)){const dx=px-e.x,dz=pz-e.z,d=Math.hypot(dx,dz),m=r+e.r-d;if(m>0){const nx=dx/(d||1),nz=dz/(d||1);P.x+=nx*m;P.z+=nz*m;const head=Math.max(0,-(Math.sin(ang)*nx-Math.cos(ang)*nz)*Math.sign(v||1)),sp=Math.abs(P.v);if(sp>1)bang(e.rock===2?"T'as pogné le garde-fou !":e.rock?'T\'as pogné une roche !':'T\'as pogné un arbre !',1-head*.85-.06,sp>4?Math.round(sp*.6):0);else P.v*=1-head*.5}}}};
@@ -921,7 +923,7 @@ function tow(){if(P.over||P.ch||P.clos)return;if(P.perdu){P.perdu=0;P.pose=0;P.r
 function place(){
  const isT=V===CAMION,g=isT?truck:mypick;const tn=performance.now(),vb=calm?P.vib*.15:P.vib;const jig=(P.stall>0?0:(isT?.004:.0015)*Math.sin(tn*.09))+(P.over?0:P.hv+vb*.03*Math.sin(tn*.11)+vb*.018*Math.sin(tn*.173)),rj=P.over?0:(P.rl||0)+P.flo*.02*Math.sin(tn*.0021)+vb*.007*Math.sin(tn*.097),pj=P.over?0:vb*.006*Math.sin(tn*.123);
  g.g.rotation.order='YXZ';g.g.position.set(P.x,P.y+jig-P.bump*.12,P.z);g.g.rotation.set(P.pitch+P.bump*.035+pj-(P.jk?.007:0),-P.H,(isT?(P.over?P.tilt:P.roll*.6+P.tilt*.75):P.roll)+rj);
- for(const w of g.wh){w.w.rotation.x=-P.spin/w.r;if(w.fr)w.p.rotation.y=-P.st*V.smax*(isT&&Math.abs(P.v)<3?1.35:1)}
+ for(const w of g.wh){w.w.rotation.x=-P.spin/w.r;if(w.fr)w.p.rotation.y=-P.st*V.smax*braque(P.v)}
  if(isT){const yt=P.yt??P.y;trailer.g.rotation.order='YXZ';trailer.g.position.copy(g.g.position);trailer.g.rotation.set(Math.atan2(P.y-yt,11)-(P.pv?.028:0),-P.Ht,P.tilt+(P.over?0:P.roll*.35));const up=Math.sin(Math.min(1.42,Math.abs(P.tilt)))*1.25;if(P.over){g.g.position.y+=up;trailer.g.position.y+=up}else{g.g.position.y-=(P.kv||0)*.4;trailer.g.position.y-=(P.kv||0)*.4}}
  const s=W.spot;s.intensity=W.A.spot*(P.ch?.12:P.mort?.08:1);if(window.ATL)ATL.tick();truck.g.halo.visible=!P.mort&&!!W.led;if(W.led)W.led.visible=W.rouge.visible=!P.mort;const dx=Math.sin(P.H),dz=-Math.cos(P.H);s.position.set(P.x+dx*(isT?6:2.9),P.y+(isT?3:1.6),P.z+dz*(isT?6:2.9));s.target.position.set(P.x+dx*40,P.y+Math.sin(P.pitch)*40-1.5,P.z+dz*40);
  if(W.trav){const cx=Math.cos(P.H),sx=Math.sin(P.H);W.trav.position.set(P.x+dx*1.2+cx*2.7,P.y+2.6,P.z+dz*1.2+sx*2.7);}
