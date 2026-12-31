@@ -32,7 +32,7 @@ return{
  rock:(a,b,c)=>R(6,29,52,7,c,3)+[12,25,38,51].map((x,i)=>`<path d="M${x-3} 14L${x+4} 16L${x+3} 50L${x-4} 48Z" fill="${i===2?'#ff5a4a':a}" transform="rotate(${i===2?14:-5} ${x} 32)"/>`+C(x,32,4,b)).join('')+R(20,54,26,4,b),
  valves:(a,b,c)=>[20,44].map(x=>R(x-2,8,4,36,b)+F(`M${x-10} 54Q${x} 40 ${x+10} 54Z`,a)+[16,21,26].map(y=>L(`M${x-7} ${y}L${x+7} ${y+3}`,c,2.5)).join('')).join(''),
  verif:(a,b,c)=>R(12,10,40,46,b,4)+R(24,6,16,9,c)+L('M20 32L28 41L44 22',a,6)}})();
-const dessin=(k,sys,t=64)=>{const[,a,f]=SYS[sys];return`<svg class="ds" viewBox="0 0 64 64" width="${t}" height="${t}" aria-hidden="true"><rect width="64" height="64" rx="11" fill="${f}"/><g transform="translate(6.4 6.4) scale(.8)">${DESS[k](a,'#d8d5cf','#26211f')}</g></svg>`};
+const dessin=(k,sys,t=64)=>{const[,a,f]=SYS[sys];return`<svg class="ds" viewBox="0 0 64 64" width="${t}" height="${t}" aria-hidden="true"><rect width="64" height="64" rx="11" fill="${f}"/><g transform="translate(6.4 6.4) scale(.8)">${(DESS[k]||DESS.emb)(a,'#d8d5cf','#26211f')}</g></svg>`};
 /* La mécanique : dévisse tout, change la pièce, serre en étoile, finis au torque. */
 const GAR=(()=>{
  let G=null,raf=0;const pos=n=>[...Array(n)].map((_,i)=>[160+92*Math.sin(i*2*PI/n),120-92*Math.cos(i*2*PI/n)]);
