@@ -28,6 +28,7 @@ function entend(t){t=(t||'').trim();if(!t||!P||mode!=='play')return'';const p=pl
  if(/(bloque|dans l chemin|dans le chemin|tassez|attendez)/.test(p)&&window.ATTENTE&&ATTENTE.averti()){toi(t);return'bloque'}
  if(P.rd&&!P.rde){fait(()=>RECUL.appel());return'recul'}
  if(P.pris&&!P.pou&&!P.rde&&/(pouss|manqu|pris|pogne|charge|aide|viens|monte)/.test(p)){fait(()=>COTE.appel());return'pousse'}
+ if(window.JASE&&JASE.entend(t))return'chargeur';
  const q=window.RADIO&&RADIO.q;if(q){const w=[...$('rep').children].map(x=>{const m=plat(x.textContent).split(' ').filter(y=>y.length>2);return m.filter(y=>p.includes(y)).length/Math.max(1,m.length)});const i=/^(non|pas|attend|moi)/.test(p)&&w[0]<=w[1]?1:w[1]>w[0]?1:0;$('rep').children[i].click();toi(t);return'reponse'+i}
  if(/(kilometre|\bkm\b|\bau \d|charge|vide|j m en v|j arrive|je descends|je monte|j monte|tasse)/.test(p)){fait(()=>annonce());return'annonce'}
  toi(t);snd.cb();const j=JAS.find(([x])=>x.test(p));repond(t,j?hz(j[1]):hz(['10-4','Reçu, mon chum','J\'t\'ai mal pogné, répète donc ?','Ouais, c\'est ben vrai ça']));return j?'jase':'10-4'}

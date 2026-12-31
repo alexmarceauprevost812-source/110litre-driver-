@@ -125,7 +125,19 @@ En carrière, tu choisis : regarder l'animation du grand chemin ou le conduire t
 
 ## Le gars de la chargeuse te guide
 
-Quand tu recules ou t'avances à lui, il te dit combien de pieds y te reste : « 15 pieds… 10… 5… Woh ! Bouge pus ». Pareil au reculons dans le T. Vide, ton truck braque pas mal plus serré que chargé.
+Quand tu recules ou t'avances à lui, il te dit combien de pieds y te reste : « 15 pieds… 10… 5… Woh ! Bouge pus ». Pareil au reculons dans le T. Il te dit aussi de quel bord ton derrière s'en va pis comment braquer pour te reprendre. Vide, ton truck braque pas mal plus serré que chargé.
+
+## Jaser en attendant
+
+Pendant qu'il te charge ou qu'il te vide, le gars de la chargeuse jase : une joke, sa fin de semaine, pis il te demande la tienne. Réponds avec les deux boutons (N et M), ou parle dans ton casque. Il finit sa phrase avant de te dire de reculer.
+
+## Débarquer pendant le chargement
+
+Pèse sur « Débarque » : serre tes roues, vérifie tes pneus (tu peux sauver un flat), pis lave tes vitres. À sec, tes vitres se salissent quasiment pas. Quand y mouille pis que t'en suis un de proche, c'est l'enfer : ton pare-brise pis tes lumières se remplissent de bouette. Slaque, pis arrête à bonne place pour les laver (« Débarque » sort dès que t'es arrêté pis sale). Ça paye pas plus que rester assis, mais le gars de la chargeuse le remarque.
+
+## Rester concentré
+
+Quand un truck s'en vient, la jase à la radio arrête pis le jeu te le dit avec son kilomètre pis la loupe qui te reste. Dans la loupe, y te dit si ton derrière dépasse encore dans l'chemin pis de combien de pieds avancer, pour pas finir nez à nez.
 
 ## Les trois chaînes
 

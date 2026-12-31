@@ -39,7 +39,7 @@ const QUEST=[
  {id:'aide',q:()=>`${moi()}, as-tu un clamp de spare ? J'ai un hose qui coule`,r:[['Ouais, arrête au moulin',()=>(ami(2),'Tu me sauves la vie. J\'te paye le café')],['J\'en ai pus',()=>'Correct, j\'vas m\'arranger avec du fil']]}];
 const reste=()=>camions().some(e=>e.sourd&&e.s>P.s),ami=n=>{P.ami=(P.ami||0)+n};
 function dit(n,t,m){const e=$('cb');e.textContent=(m?'Toi':`Le ${n}`)+' : '+t;e.classList.add('on');cbT=Math.max(3.2,t.length*.085+1.2);snd.cb();if(!m&&VX())VX().dit(t,ton(n),1.1,0)}
-const presse=()=>P.mort||P.perdu||P.wob||P.vire||P.arr||P.ch||P.over||camions().some(e=>e.on&&!e.met&&(e.dem||e.face&&e.fr&&!e.fd||e.s-P.s<230&&e.s-P.s>-25));
+const presse=()=>P.conc||P.mort||P.perdu||P.wob||P.vire||P.arr||P.ch||P.over||camions().some(e=>e.on&&!e.met&&(e.dem||e.face&&e.fr&&!e.fd||e.s-P.s<230&&e.s-P.s>-25));
 let file=[],att=0,q=null;
 function cache(){q=null;$('rep').hidden=true}
 function demande(){const l=QUEST.filter(x=>!P.jd.includes(x.id)&&!vu.slice(-4).includes(x.id)&&(!x.si||x.si()));if(!l.length)return 0;const x=pige(l),e=pige(camions().filter(e=>!e.sourd&&e.s>P.s))||0;P.jd.push(x.id);vu.push(x.id);const n=e?numero(e):pige(NOS),tq=x.q();q={x,n,t:11,tq};dit(n,tq);const b=$('rep').children;x.r.forEach(([t],i)=>b[i].textContent=typeof t==='function'?t():t);$('rep').hidden=false;return 1}
