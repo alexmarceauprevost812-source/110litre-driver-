@@ -147,6 +147,8 @@ Le héros s'appelle Alex ou Marceau, tu choisis en haut du menu. Tu peux écrire
 
 Le gaz au fond pis le moteur au boutte : grosse fumée noire par les deux pipes. Les moteurs à l'urée en font moins.
 
+Arrêté au chargement, pèse sur « Cruise » (ou U) : le moteur vire à 1 000 tours, ta pression d'huile est meilleure. Au ralenti longtemps, tu glaces tes cylindres pis y s'usent ovales : en carrière, ton moteur s'use plus vite. La cruise se ferme toute seule quand tu pars.
+
 ## Les pneus
 
 Voyage fini, fais le tour de tes pneus avant de remonter. Si t'as un flat, tu le changes au garage. Un flat au chargement : passe ta chaîne sur l'essieu pis lève-le un peu, sinon le pneu d'à côté prend toute la charge pis t'en fais un 2e sur le même essieu.

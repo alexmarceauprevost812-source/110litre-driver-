@@ -78,7 +78,7 @@ function fin(over){const box=$('argent');box.hidden=true;$('baff').hidden=true;i
  const rem=arr?PRIX.remorque*3+PRIX.remKm*r.km:vir?PRIX.recup:0,dep=t.dep,am=P.amende||0;
  const chf=susp?0:r.chauf*(vir?1/PRIX.voy:sem*part),net=paie-dies-chf-men-fixe-rem-dep-am;
  // usure
- const tu=save.tune|0,F={mot:1+1.6*lug+2.2*rev+.35*tu,emb:1+.25*tu+1.8*lug+P.dents*.05,trans:1+.2*tu+.8*lug+P.dents*.12,choc:1+Math.min(1.8,(P.cc||0)*.09+(t.raide||0)*.05),sus:clamp(.75+t.trou*.1+vib*1.1,.75,3),frein:clamp(.55+4*x,.55,3.2),pneu:(1+.08*(2-P.bq))*clamp(.8+t.trou*.06+vib*.7,.8,2.4),elec:W.c.snow?1.35:1};
+ const tu=save.tune|0,F={mot:1+1.6*lug+2.2*rev+.35*tu+Math.min(.6,(P.ralT||0)/150),emb:1+.25*tu+1.8*lug+P.dents*.05,trans:1+.2*tu+.8*lug+P.dents*.12,choc:1+Math.min(1.8,(P.cc||0)*.09+(t.raide||0)*.05),sus:clamp(.75+t.trou*.1+vib*1.1,.75,3),frein:clamp(.55+4*x,.55,3.2),pneu:(1+.08*(2-P.bq))*clamp(.8+t.trou*.06+vib*.7,.8,2.4),elec:W.c.snow?1.35:1};
  for(const p of PIECES){const e=s.e[p.k];let f=F[p.g]*(p.g==='trans'?F.choc:1)*e[1]*(s.j[p.k]?1.6:1);for(const m of ENTRETIEN)if(m.use.includes(p.k)){const q=ratio(m);if(q>1)f*=p.k==='moteur'?1+Math.min(1.5,(q-1)*1.5+.2):1+2.2*Math.min(3,q-1)+.3}if(p.k==='moteur')f*=PASSES[s.passe||'normal'].m;
   e[0]=clamp(e[0]-78*km/p.vie*f,0,100)}
  sansU();const cut=(k,v)=>{s.e[k][0]=clamp(s.e[k][0]-v,0,100)};

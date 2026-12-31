@@ -78,7 +78,7 @@ function poseP(){W.scene.add(pelle);const q=at(W,W.c.L+VID+5.8,13.2);pelle.scale
 function vide(){P.mo=2;P.v=0;P.hold=true;P.gear=0;knob();inp.gaz=0;P.dc={n:0,t:0,v:0,par:P.logs};$('bsaute').textContent='Saute le déchargement';$('bsaute').hidden=false;dit('Bouge pus, j\'te vide',2.4);cSnap=true;size()}
 let zero=null;
 function ote(b){zero=zero||new T.Matrix4().makeScale(0,0,0);for(let i=0;i<LOGS;i++)if(pan[b].includes(i))trailer.inst.setMatrixAt(i,zero);trailer.inst.instanceMatrix.needsUpdate=true;P.logsV=(P.logsV||0)+1}
-function decharge(dt){const c=P.dc,K=1.45,D=4.2;c.t+=dt;P.rpm+=(.29-P.rpm)*Math.min(1,dt*4);P.bump*=Math.exp(-dt*6);P.vib*=Math.exp(-dt*4);P.st*=Math.exp(-dt*3);
+function decharge(dt){const c=P.dc,K=1.45,D=4.2;c.t+=dt;P.rpm+=(ral()-P.rpm)*Math.min(1,dt*4);P.bump*=Math.exp(-dt*6);P.vib*=Math.exp(-dt*4);P.st*=Math.exp(-dt*3);
  const to=(x,z)=>{const dx=x-pelle.position.x,dz=z-pelle.position.z;return[wrap(Math.atan2(-dx,-dz)-pelle.rotation.y),Math.hypot(dx,dz)/K]},pi=at(W,W.c.L+VID+16,22),[pa,pr]=to(pi.x,pi.z),b=[1.6,6.1,10.6][2-Math.min(2,c.n)],[ta,tr]=to(P.x-Math.sin(P.Ht)*b,P.z+Math.cos(P.Ht)*b),u=c.t/D;
  let e,ht,car=c.v>0;if(u<.3){e=ss(u/.3);ht=6}else if(u<.45){e=1;ht=mix(6,2.7,ss((u-.3)/.15))}else{if(!c.v){c.v=1;ote(2-c.n);P.bump=.25;shake=Math.max(shake,.25);snd.thud(.9)}car=true;if(u<.6){e=1;ht=mix(2.7,6,ss((u-.45)/.15))}else{e=1-ss((u-.6)/.28);ht=mix(6,2.2,ss((u-.86)/.14))}}
  pelle.poser(pa+wrap(ta-pa)*e,mix(pr,tr,e),ht,car&&u<1);if(u>=1){c.t=0;c.v=0;c.n++;snd.thud(.6);if(c.n>=3)fini()}}
