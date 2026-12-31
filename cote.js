@@ -3,7 +3,7 @@
    P.pris : 1 pogné. P.pou : k 1 elle s'en vient, 2 elle pousse, 3 elle se tasse pis arrête */
 window.COTE=(()=>{
 const b=$('bpou'),dit=(t,d=3)=>window.CAR?CAR.boss(t,d):say(t,d),AR=20.6;
-const lim=()=>(W.c.snow?.07:.085)+(save.aux&&P.ax===0?.02:0)+(W.c.snow&&window.CHEMIN&&CHEMIN.sable(P.s)?.015:0);
+const lim=()=>(W.c.snow?.07:.085)+(save.aux&&P.ax===0?.02:0)+(W.c.snow&&window.CHEMIN&&CHEMIN.sable(P.s)?CHEMIN.noire(P.s)?.026:.015:0);
 function place(s,h,r,e=0){const q=at(W,s,P.d*.8-e);pelle.position.set(q.x,groundH(W,q.x,q.z)+.05,q.z);pelle.rotation.order='YXZ';pelle.rotation.set(q.p*.9,-q.h,0);pelle.poser(0,r,h,false)}
 function appel(){if(!P||!P.pris||P.pou||P.rde||P.clos||P.ch||P.dc||P.over)return;P.pou={k:1,t:0,s0:P.s};b.hidden=true;cb(`J'ai manqué ma vitesse dans la côte au ${kmTxt(P.s)}, viens me pousser !`,1);P.appT=P.t}
 function fini(){P.pou.k=3;P.pou.t=0;P.pris=0;dit('T\'es décollé, j\'me tasse ! Donne du full, lâche pas !',3.4)}
@@ -15,7 +15,7 @@ function tick(dt){if(!P||mode!=='play'||V!==CAMION){if(!b.hidden)b.hidden=true;r
  if(P.lib!=null&&!P.libM&&pe0()>.045&&P.logs>LOGS*.45&&Math.abs(v)<.4&&!W.ents.some(e=>e.on&&!e.done&&e.kind==='truck'&&e.s>P.s&&e.s-P.s<34)&&msgT<=0){P.libM=1;say('Le chemin est libre. Décolle en Low ou en 1, pis monte tes vitesses',3.4)}
  // le nez dans la côte : on regarde la pente du chemin, pas juste celle du truck
  const pe=at(W,P.s,0).p;
- if(!P.pris&&!o&&libre&&!aide()&&!(window.CALO&&CALO.actif())&&P.run&&P.logs>LOGS*.45&&v<.35&&v>-1.2&&P.gear>=0&&pe>lim()&&P.pitch>.05){P.priT=(P.priT||0)+dt;if(P.priT>.5){P.priT=0;P.pris=1;P.priN=(P.priN||0)+1;snd.grind();say('T\'as manqué ton coup ! Trop à pic pour redécoller. Appelle la chargeuse, ou recule en bas',5)}}else if(!P.pris)P.priT=0;
+ if(!P.pris&&!P.gli&&!(P.gbkT>0)&&!o&&libre&&!aide()&&!(window.CALO&&CALO.actif())&&P.run&&P.logs>LOGS*.45&&v<.35&&v>-1.2&&P.gear>=0&&pe>lim()&&P.pitch>.05){P.priT=(P.priT||0)+dt;if(P.priT>.5){P.priT=0;P.pris=1;P.priN=(P.priN||0)+1;snd.grind();say('T\'as manqué ton coup ! Trop à pic pour redécoller. Appelle la chargeuse, ou recule en bas',5)}}else if(!P.pris)P.priT=0;
  if(P.pris&&!o){P.priM=(P.priM||0)-dt;if(pe<.04&&P.pitch<.05&&libre){P.pris=0;say('Là t\'es beau. Prends ton élan, pis manque pas ta vitesse',3)}
   else if(P.gear>0&&inp.gaz&&!inp.clu&&v<.6){P.vib=Math.max(P.vib,.45);P.cluP=(P.cluP||0)+dt;if(P.cluP>1.2){P.cluP=0;P.cc=(P.cc||0)+.5}if(P.priM<=0){P.priM=5;say('Ça lève pas ! Ta clutch force pour rien',2)}}}
  const voir=P.pris&&!o&&libre&&!P.rd&&!P.rde;if(b.hidden===!!voir)b.hidden=!voir;

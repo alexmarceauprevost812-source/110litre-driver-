@@ -9,7 +9,7 @@ function manque(){if(P.vire)return P.vire===1&&(P.bois||0)-(P.rdB||0)>.5;return 
 function appel(){if(!P||!P.rd||P.rde)return;P.v=0;P.hold=true;P.rde={k:1,t:0};b.hidden=true;cb(`J'ai manqué mon tour au reculons au ${kmTxt(P.s)}, viens me redresser avant que j'prenne l'clos`,1);P.appT=P.t}
 function tick(dt){if(!P||mode!=='play'||V!==CAMION){if(!b.hidden)b.hidden=true;return}const v=P.v,o=P.rde;
  P.rcT=P.gear<0||v<-.2?6:Math.max(0,(P.rcT||0)-dt);
- if(!P.rd&&!o&&P.rcT>0&&v<.3&&libre()&&manque()){P.rd=1;snd.horn(0);say('T\'as manqué ton tour ! Arrête pis appelle la chargeuse avant d\'être dans l\'clos',4.5)}
+ if(!P.rd&&!o&&!P.gli&&P.rcT>0&&v<.3&&libre()&&manque()){P.rd=1;snd.horn(0);say('T\'as manqué ton tour ! Arrête pis appelle la chargeuse avant d\'être dans l\'clos',4.5)}
  else if(P.rd&&!o&&(!libre()||v>.6&&!P.vire&&Math.abs(travers())<W.c.half-2.3||P.vire&&v>1.5)){P.rd=0;P.rdB=P.bois||0}
  const voir=P.rd&&!o&&libre()&&Math.abs(v)<.5;if(b.hidden===!!voir)b.hidden=!voir;
  if(!o)return;o.t+=dt;if(o.k<3){P.hold=true;P.v=0;P.kL=P.kR=0;P.tv=0;P.tilt*=Math.exp(-dt)}

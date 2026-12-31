@@ -332,3 +332,12 @@ Une seule largeur, des côtes à 13 %, des camions qui s'en viennent. Écoute le
 - `radio.js` : la jase entre chauffeurs et tes réponses
 - `atelier.js` : les lumières, le chrome et les stickers, avec leurs prix
 - `BIBLE.md` : la bible à lire, avec les sources
+
+## Le sableur
+- **Au fond du chemin** : l'hiver, des fois le sableur s'en va virer en même temps que toi. Vous vous parlez au CB : tu l'laisses virer en premier pis y te sable toute en r'sortant, ou ben tu passes en premier pis y est pogné en arrière, y peut pus sabler.
+- **Dans les côtes** : y monte vraiment pas vite, pis y la sable ben noire. Dans les grosses, y recule pour la r'faire encore plus noire. La côte reste bonne pour plusieurs voyages, tant qu'y r'neige pas. Si tu l'pousses dans l'derrière, a s'ra moins noire.
+- **Le pit de sable** : su'a carte. C'est là qu'y se r'pose quand sa job est faite, dans les jambes à personne.
+- **La boîte vide** : des fois y a pus d'sable. Y retourne se charger au pit, un bon quinze minutes. Tu peux l'attendre arrêté.
+
+## Partir en back dans une côte glacée
+Chargé, la côte est à glace vive pis t'arrêtes dedans : même les brakes au fond, le truck part à reculons, pis vite. Lâche le frein, garde-lé drette dans tes miroirs, y r'pogne en bas ou su'l sable. L'essieu levé ou une côte sablée, ça aide.
