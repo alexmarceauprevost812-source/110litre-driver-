@@ -149,6 +149,10 @@ Quand un truck s'en vient, la jase à la radio arrête pis le jeu te le dit avec
 
 C'est rare, au volant comme dans l'animation. Arrête, débarque faire le tour, pis dis au CB c'qu'y a de brisé. Après : baisse tes pattes, débranche l'air, tire ta pin, pinne son trailer juste pour le tasser su'l bord, dépinne-le, pis retourne chercher le tien. Ou ben attends la dépanneuse, ça prend quinze minutes.
 
+## Un 2e camion
+
+En carrière, dans « Au garage », onglet « Mes trucks ». Ça prend l'argent (15 % comptant pis un coussin) et le moulin qui veut : c'est lui qui a l'dernier mot. Y regarde surtout s'y aurait trop de trucks dans sa flotte, pis ton dossier, qui monte quand tu roules sans avis pis qui descend quand tu verses. La réponse prend 2 à 3 semaines. S'il dit non, tu peux redemander. Après, engage deux chauffeurs : chacun a sa paye, sa vitesse pis sa façon de maganer un truck. Y roulent pendant que tu fais tes tours.
+
 ## Le vendredi, c'est l'entretien
 
 En carrière, à la fin de ta semaine : graisse ton truck à toutes les semaines, change ton huile aux 200 heures (à deux chauffeurs, le truck vire environ 97 heures par semaine, ça fait aux 2 semaines), pis ajuste ta clutch dans la cloche aux mois. Tu le fais toi-même dans tes 5 heures du vendredi, tu payes juste les pièces. Si tu sautes le graissage, ton truck s'use plus vite pis tes joints pètent plus souvent.
