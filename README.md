@@ -189,6 +189,8 @@ Une fois chargé, tu passes une chaîne par arrime : en avant, dans l'milieu, en
 
 Chargé, dans une côte de plus de 8 % (7 % l'hiver), si t'arrêtes, tu redécolles pas. Pèse sur « Viens me pousser ! » ou sur Y : la chargeuse te pousse juste pour décoller, elle se tasse à côté pis elle arrête. Là, tu donnes le full. Ou ben recule en bas pis reprends ton élan. Se faire pousser coûte 240 $ en carrière.
 
+Si c'est un autre truck qui t'a fait arrêter (face à face ou nez à nez), t'es pas pogné : tu peux redécoller dans la côte, en Low ou en 1, pis monter tes vitesses.
+
 ## Manquer son tour au reculons
 
 Ton trailer s'en va sur le bord en reculant ? Arrête pis appelle la chargeuse (bouton ou Y) avant d'être dans l'clos. Elle te redresse dans l'milieu du chemin, pis ça coûte rien.

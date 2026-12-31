@@ -683,7 +683,7 @@ const MT={cum:{t:1600,p:1600/2300,b:.3,m:.42,q:1,u:.95,d:.5,r:6,tb:3.4,cut:.36},
 /* Le pyro : chaleur du gaz avant le turbo. Forcer en bas de son torque, c'est beaucoup de fuel pis pas assez d'air. Baisser une vitesse le fait respirer.
    L'eau : moteur crinqué, ça prend le gros radiateur pis la fan 12 pales. L'hiver, 8 pales font la job. */
 function chaleur(dt,gz,g,dec){const K=mt(),tu=save.tune|0,w=P.rpm,h=W.c.snow?1:0,ld=gz&&g&&!dec&&P.stall<=0?1:0,f12=save.fan===12,gr=!!save.rad;
- const cib=ld?1030+520*Math.max(0,.9-w)+900*Math.max(0,K.p-w)+[0,75,155][tu]-60*h:P.stall>0?250:300+w*130;
+ const cib=ld?1030+520*Math.max(0,.9-w)+900*Math.max(0,K.p-w)+[0,75,155][tu]-60*h-(window.COTE&&COTE.aide()?170:0):P.stall>0?250:300+w*130;
  P.egt=(P.egt||350)+(cib-(P.egt||350))*Math.min(1,dt*(ld?.24:.34));P.pyr=(P.egt-500)/1000;
  const T0=P.degF||184,Tc=Math.max(158,184+(ld?10+tu*26:-2)-22*h-(f12?14:0)-(gr?18:0));P.degF=T0+(Math.max(Tc,h&&f12?158:180)-T0)*Math.min(1,dt*.035);P.eau=(P.degF-100)/150;
  P.chd=P.degF>228||P.degF<168?.9:1;P.pyT=(P.pyT||0)-dt;
@@ -783,7 +783,7 @@ function step(dt){
  let a=-9.8*Math.sin(P.pitch),g=P.gear;P.sh-=dt;P.stall-=dt;let rt;leverStep(dt);g=P.gear;P.clu=inp.clu;const dec=!!inp.clu;
  const dir=g<0?-1:1;
  if(isT&&g<0&&P.hi&&gz&&!dec&&Math.abs(P.v)<2.6){P.vib=Math.max(P.vib,.1);P.gliT=(P.gliT||0)+dt;if(P.gliT>.7&&!P.gliD){P.gliD=1;P.cc=(P.cc||0)+.1;say('Ta clutch glisse un peu, c\'est pas grave',1.6)}}else if(g>=0)P.gliT=P.gliD=0;
- if(isT){const mal=gz&&g>=1&&!dec&&Math.abs(P.v)<.75&&P.logs>LOGS*.4&&P.pitch>(g>=2?.036:.05)&&P.stall<=0&&!(save.aux&&P.ax===0);const haut=gz&&g>=3&&!dec&&Math.abs(P.v)<.6&&P.logs>LOGS*.4&&P.pitch>-.022&&P.pitch<=.036&&P.stall<=0&&!save.easy;P.brl=mal&&g>=3?2:mal||haut?1:0;if(haut){P.haT=(P.haT||0)+dt;if(P.haT>.6&&!P.haD){P.haD=1;P.cc=(P.cc||0)+.6;say('Ta clutch force ! À plat, chargé, décolle en 1 ou en 2. La 3, c\'est pour les descentes',3)}}else if(Math.abs(P.v)>2)P.haD=P.haT=0;if(g>=3&&P.logs>LOGS*.4&&P.pitch<-.022&&P.v>.7&&P.v<4&&!P.gvD&&msgT<=.3){P.gvD=1;say(`Décollé en ${g}, la gravité fait le reste`,2.4)}
+ if(isT){const lb=window.COTE&&COTE.aide(),mal=!lb&&gz&&g>=1&&!dec&&Math.abs(P.v)<.75&&P.logs>LOGS*.4&&P.pitch>(g>=2?.036:.05)&&P.stall<=0&&!(save.aux&&P.ax===0);const haut=!lb&&gz&&g>=3&&!dec&&Math.abs(P.v)<.6&&P.logs>LOGS*.4&&P.pitch>-.022&&P.pitch<=.036&&P.stall<=0&&!save.easy;P.brl=mal&&g>=3?2:mal||haut?1:0;if(haut){P.haT=(P.haT||0)+dt;if(P.haT>.6&&!P.haD){P.haD=1;P.cc=(P.cc||0)+.6;say('Ta clutch force ! À plat, chargé, décolle en 1 ou en 2. La 3, c\'est pour les descentes',3)}}else if(Math.abs(P.v)>2)P.haD=P.haT=0;if(g>=3&&P.logs>LOGS*.4&&P.pitch<-.022&&P.v>.7&&P.v<4&&!P.gvD&&msgT<=.3){P.gvD=1;say(`Décollé en ${g}, la gravité fait le reste`,2.4)}
   if(mal){P.brT=(P.brT||0)+dt;if(P.brT>.8&&!P.brD){P.brD=1;P.cc=(P.cc||0)+1;say(save.aux?'Ta clutch force ! Mets ton auxiliaire sur la low pour décoller':'Ta clutch force ! Chargé dans une côte, décolle en Low',3)}}else if(Math.abs(P.v)>2)P.brD=0}
  if(dec||g===0||P.sh>0||P.stall>0){rt=P.stall>0?0:Math.max(.29,g&&P.sh>0?clamp(P.v*dir/topOf(g),.29,1.05):.29+gz*.55)}
  else{const top=topOf(g),w=P.v*dir/top;rt=clamp(w,.29+gz*.12*(w<.4),1.12);
@@ -797,7 +797,7 @@ function step(dt){
  if(isT&&!P.ch&&!P.vire)chaleur(dt,gz,g,dec);
  const jk=isT&&inp.jk&&!gz&&!dec&&g>0&&P.sh<=0&&P.rpm>.42&&P.v>1&&!P.noj?inp.jk:0;if(jk&&!P.jk&&P.pitch<-.02&&P.gzT<.9){P.cc=(P.cc||0)+[0,.15,.4,1][jk];P.ccT=(P.ccT||0)*.8+[0,.15,.4,1][jk];P.bump=Math.max(P.bump,.09*jk);if(P.ccT>3&&msgT<=0){say('On-off sur le fuel, ça cogne dans la driveline. Baisse tes têtes de Jacob',2.4);P.ccT=0}}P.gzT=gz?0:(P.gzT||0)+dt;P.jk=jk;if(jk&&save.mot==='cat'&&P.rpm>.9)rockers(dt,jk);if(jk)a-=1.55*(mt().jk||1)*jk/3*Math.min(V.cap,V.k/topOf(g))*P.rpm;
  P.air=clamp(P.air+(fr?-.08*fr:P.mort?0:.045)*dt,0,1);P.bst+=((g>0&&!dec?gz*clamp((P.rpm-.4)/.35,0,1):0)-P.bst)*Math.min(1,dt*(isT?mt().tb:3));if(isT&&P.air<.42&&fr&&msgT<=0)say("T'as pus d'air ! Lâche le frein un peu",1.5);
- if(isT&&window.COTE&&(P.pris||P.pou))a=COTE.force(a,g,gz&&!dec);
+ if(isT&&window.COTE&&(P.pris||P.pou||COTE.aide()))a=COTE.force(a,g,gz&&!dec);
  let v=P.v+a*dt;const fade=(isT&&P.air<.42?.5:1)*(1-.75*ss((P.heat-.65)/.35));
  let f=.09+(isT?.0003:.00055)*P.v*P.v+(off?(P.vire||c.car&&loupe(W,P.s,10)?.3:1.3)+Math.abs(P.v)*.12:0)+(P.hold?6:0)+(P.kv||0)*(isT?5:3)+(P.lam||0)+fr*V.brake/P.m*fade*(P.pfr||1)*(P.gl?.38:c.snow?window.CHEMIN&&CHEMIN.sable(P.s)?.86:.68:c.wet?.8:1);
  v=Math.abs(v)<=f*dt?0:v-Math.sign(v)*f*dt;P.v=v;
