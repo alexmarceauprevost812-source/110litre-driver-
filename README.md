@@ -243,6 +243,14 @@ T'as pris le fossé, ou ben t'es viré sur le côté ? Pèse sur « Chus dans l'
 
 Le chemin le plus dur, copié à l'oeil d'un vrai trajet de nuit. Les virages pis les distances sont estimés. Après la pelle pis les buttes de terre, tu sors à gauche dans un petit chemin de terre.
 
+## L'arrêt obligatoire du 50
+
+En carrière, chargé dans l'grand chemin, t'arrêtes au kilomètre 50, à peu près. Tasse-toi à droite dans l'élargi, vérifie ton voyage, pis regarde tes pneus pis tes roues. Des fois, le bois s'est tassé pis une chaîne a slaqué : redonne un coup de bras. T'as l'temps ? Lave tes vitres. Le jeu te dit à combien est le truck en arrière : s'y est proche, laisse-le passer avant, sinon y garroche sa poussière dans tes vitres propres. Si tu passes tout drette, c'est un avis, pis tu peux perdre du bois.
+
+## Le frein à aimants
+
+Ça se pose dans « Mon camion », 20 000 $ en carrière. Un bras à 4 positions su'l dash : touche Z pour monter d'un cran, Majuscule-Z pour fermer, ou le bouton à l'écran. Ça tient fort à haute vitesse, sans user tes brakes, pis presque rien à basse vitesse. Laisse pas ça longtemps : les aimants chauffent, y viennent rouges, pis y brûlent. Réparer, c'est 6 000 $ (estimation).
+
 ## Le calendrier
 
 Au garage, onglet « Calendrier ». La carrière suit les vraies saisons, sur le chemin vide, le secondaire pis le grand chemin : l'hiver du 1er décembre à la fin mars, le dégel jusqu'au 8 mai (le transport arrête), l'été, pis l'automne. Tes trois tours de la semaine sont marqués. Tu peux passer au mois suivant. En mode libre, chaque chemin garde sa saison à lui.

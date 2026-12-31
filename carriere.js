@@ -2,7 +2,7 @@
    Un tour : tu regardes ton camion rouler vide sur le grand chemin, tu prends le volant au chemin secondaire,
    tu vires ton camion dans la cour de la pelle, tu te fais charger, tu ressors à la radio, pis tu le regardes descendre au moulin. */
 window.CAR=(()=>{
-const CFG=['mod','mot','tune','fan','rad','aux','vit','airl','pr','roue','mk','at'],TOURS=3;
+const CFG=['mod','mot','tune','fan','rad','aux','vit','airl','aim','pr','roue','mk','at'],TOURS=3;
 // ce qui se débarre avec les semaines faites
 const DEB=[[1,'Gros radiateur et fan 12 pales'],[2,'Auxiliaire et gears de différentiels vites'],[3,'Code d\'injecteurs crinqué'],[4,'Modèles hors-route et long nez'],[5,'Moteurs Caterpillar et à l\'urée'],[6,'Code d\'injecteurs au boutte']];
 // les chemins : le grand pour l'animation, une seule largeur pour conduire
@@ -17,7 +17,7 @@ const LIEUX=[[0,'Chemin de coupe du 42',[[0,1,170],[26,110,90],[-40,85,100],[34,
 /* Chargé, le grand chemin est plus long : une fois et demie, l'autre boutte est à l'envers */
 const long=s=>s&&[...s.slice(0,-1),[0,60,60],...s.slice(1,-1).map(([a,b,c])=>[-a,b,c]),s[s.length-1]];
 LIEUX.forEach(([k,nom,script,plus],i)=>{const B=Object.assign({},CH[k],plus);CH['c'+i]=Object.assign({},B,{nom,txt:'Une seule largeur',rond:1,car:1,main:0,suit:0,wet:0,half:3.9,L:2100,ech:10000/2100,slope:plus&&plus.serre?.085:.1,win:20,seed:905+i*7,script});
- CH['f'+i]=Object.assign({},B,{film:1,nom:'Grand chemin, vide',bout:1,sortie:B.L-75,ech:60000/B.L,suit:0,seed:300+i});const sl=long(B.script),LG=2*Math.floor(Math.min(B.L*1.6,sl?sl.reduce((n,[a,r,d])=>n+Math.abs(a)*PI/180*r+d,0)-330:B.L*1.6)/2);CH['g'+i]=Object.assign({},B,{nom:'Grand chemin, chargé',L:LG,script:long(B.script),ech:60000/LG,suit:0,seed:300+i})});
+ CH['f'+i]=Object.assign({},B,{film:1,nom:'Grand chemin, vide',bout:1,sortie:B.L-75,ech:60000/B.L,suit:0,seed:300+i});const sl=long(B.script),LG=2*Math.floor(Math.min(B.L*1.6,sl?sl.reduce((n,[a,r,d])=>n+Math.abs(a)*PI/180*r+d,0)-330:B.L*1.6)/2);CH['g'+i]=Object.assign({},B,{nom:'Grand chemin, chargé',L:LG,a50:1,script:long(B.script),ech:60000/LG,suit:0,seed:300+i})});
 const C=()=>save.car,on=()=>!!(C()&&C().on),lieu=()=>window.MORENE&&MORENE.alt(C().n)!=null?MORENE.alt(C().n):C().n%LIEUX.length;
 let F=null,cash0=0;
 /* La voix : celle du téléphone ou de l'ordinateur, en français d'ici si elle existe */
