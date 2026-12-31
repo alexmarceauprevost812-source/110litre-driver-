@@ -363,3 +363,24 @@ Le son, les voix, la caméra qui brasse, les vitesses, pis **toutes les touches*
 
 ## Le moteur monté
 Crinqué ou au boutte, le moteur vire pas égal à bas régime : y boite, l'aiguille danse. Pis quand tu pèses su'l fuel, y crache noir le temps qu'le turbo se réveille.
+
+## Le jeu plus beau : douze mots
+| | |
+|---|---|
+| ![Automne au coucher du soleil](images/beau-automne.jpg) | ![Matin d'hiver](images/beau-hiver.jpg) |
+| ![La rivière fait miroir](images/beau-riviere.jpg) | ![De nuit](images/beau-nuit.jpg) |
+
+1. **Procedural noise** : du grain dans l'herbe, la neige, le bois pis le chemin
+2. **Normal maps** : du relief au sol, pis les traces de pneus dans la neige
+3. **Roughness map** : la glace pis la bouette brillent, le reste non
+4. **Ambient occlusion** : de l'ombre dans les coins
+5. **HDRI sky** : le ciel se reflète su'a peinture, le soleil éblouit
+6. **Soft shadows** : la forêt se couche su'l chemin
+7. **Planar reflection** : la rivière fait miroir
+8. **Subsurface scattering** : la neige s'illumine face au soleil
+9. **Particles** : chaque roue crache d'la neige, d'la bouette ou d'la poussière
+10. **Volumetric light** : les phares percent la nuit pis la brume
+11. **Motion blur** : on sent la vitesse
+12. **Color grade** : les couleurs d'un film
+
+Dans Paramètres, « Beauté du jeu » : au boutte, moyenne, simple, ou auto (ça baisse tout seul si l'ordi force). Tout est dessiné par le code, aucune image d'ailleurs.
