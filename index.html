@@ -32,6 +32,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 #menu h1{margin:0;font-size:clamp(40px,11vw,60px);line-height:.95;font-weight:700;text-shadow:0 2px 14px rgba(0,0,0,.45)}
 #menu header p{margin:6px 0 0;max-width:34ch;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 #studio{max-width:760px;max-height:92vh}#stout{display:flex;flex-wrap:wrap;gap:6px}#stout button{min-height:42px;padding:0 13px;border-radius:9px;background:rgba(251,238,226,.1);color:var(--ink);font-size:17px;font-weight:600}#stout button[aria-pressed=true]{background:var(--hot);color:#210f07}#sta{margin:8px 0;min-height:2.6em;color:var(--dim)}.stm{position:relative}#stc{display:block;width:100%;height:min(46vh,430px);border-radius:10px;touch-action:none;cursor:crosshair}.stz{position:absolute;right:8px;top:8px;display:grid;gap:6px}.stz button{width:44px;height:44px;border-radius:9px;background:rgba(23,17,15,.86);color:var(--ink);font-size:24px}#stv{display:block;width:100%;height:110px;border-radius:10px;touch-action:none;cursor:ns-resize}.stx{margin:8px 0 5px;color:var(--dim)}#stp{margin:0 0 6px;color:#ff9a78;font-weight:600}#stp:empty{display:none}.stb{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:7px;margin-bottom:10px}.stb button{min-height:44px}#studio button:disabled{opacity:.45}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hl button{min-height:56px;text-align:left;line-height:1.2}.hl small{display:block;font-weight:500;opacity:.8}
+#hoodp{max-height:46vh}
 .sheet{background:var(--pan);border-radius:14px;padding:14px;width:100%;max-width:520px;max-height:72vh;overflow-y:auto;touch-action:pan-y}
 #ch{display:grid;gap:8px;max-height:min(46vh,400px);overflow-y:auto;touch-action:pan-y;scrollbar-width:thin}
 #ch button{display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:left;padding:9px 12px;border-radius:9px;background:rgba(251,238,226,.08);min-height:56px;align-items:center;gap:0 10px}
@@ -75,8 +77,9 @@ h2{margin:0 0 8px;font-size:28px;line-height:1.05}
  <header><h1>Voyage de bois</h1><p id="sub">110 000 livres, un vrai bras de vitesse, pis des bosses. Tiens-le ferme.</p></header>
  <section class="sheet" id="pick"><div id="heros"></div><button class="go" id="bcar" style="width:100%;margin-bottom:10px">Carrière</button><div id="ch"></div><div class="row"><button class="alt" id="bgar">Mon camion</button><button class="go" id="bgo">Embarque</button></div><button class="alt" id="bprop" style="width:100%;margin-top:8px;min-height:46px">Deviens propriétaire</button><button class="alt" id="bstu" style="width:100%;margin-top:8px;min-height:46px">Studio : crée ton chemin</button><button class="alt" id="bmien" style="width:100%;margin-top:8px;min-height:46px">Copier un de mes trajets</button><p id="keys">W gaz, S clutch, A et D pour tourner, Espace les brakes (ou flèche du bas), 2 lève pis descend la clanche, X ou 4, 5, 6 pour les têtes de Jacob, souris sur le bras, R pour monter (petit coup une demie, 1 seconde une pleine, 2 secondes en saute une), Q pour baisser pareil (3 secondes : direct dans la bonne vitesse), V les demies, Y au CB, B les béquilles, T et G l'auxiliaire, H criard, C vue, U la cruise à 1 000 tours, Entrée pour la chaîne</p></section>
  <section class="sheet" id="atelier" hidden><div id="atl"></div></section>
+ <section class="sheet" id="hoodp" hidden><div id="hoodc"></div></section>
  <section class="sheet" id="carriere" hidden><div id="cara"></div></section>
- <section class="sheet" id="garage" hidden><h2>Mon camion</h2><p id="gbar" role="status" hidden></p><button class="alt" id="batl" style="width:100%;margin-bottom:12px">L'atelier : lumières, chrome, stickers</button><div class="lb">Modèle</div><div id="mods" class="deux" role="group" aria-label="Modèle du camion"><button data-m="0">Classique</button><button data-m="1">Hors-route</button><button data-m="2">Long nez</button></div>
+ <section class="sheet" id="garage" hidden><h2>Mon camion</h2><p id="gbar" role="status" hidden></p><button class="alt" data-h="ouvre" data-k="garage" style="width:100%;margin-bottom:8px">Lève le hood, change tes pièces</button><button class="alt" id="batl" style="width:100%;margin-bottom:12px">L'atelier : lumières, chrome, stickers</button><div class="lb">Modèle</div><div id="mods" class="deux" role="group" aria-label="Modèle du camion"><button data-m="0">Classique</button><button data-m="1">Hors-route</button><button data-m="2">Long nez</button></div>
   <div class="lb">Moteur</div><div id="mots" class="deux" role="group" aria-label="Moteur"></div>
   <div class="lb">Code des injecteurs</div><div id="tune" class="deux" role="group" aria-label="Code des injecteurs"><button data-t="0">D'origine</button><button data-t="1">Crinqué</button><button data-t="2">Au boutte</button></div>
   <p class="pt">Plus crinqué : plus de force dans les côtes, plus de fuel, pis le moteur, le turbo, la clutch et la driveline durent moins longtemps. Surveille ton pyro.</p>
@@ -208,6 +211,7 @@ h2{margin:0 0 8px;font-size:28px;line-height:1.05}
 <script src="corvee.js"></script>
 <script src="panne.js"></script>
 <script src="alterno.js"></script>
+<script src="hood.js"></script>
 <script src="chemin.js"></script>
 <script src="antenne.js"></script>
 <script src="airlift.js"></script>

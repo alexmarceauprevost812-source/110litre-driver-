@@ -347,3 +347,8 @@ Chargé, la côte est à glace vive pis t'arrêtes dedans : même les brakes au 
 - Y en a qui roulent le nez dans l'bois, y en a d'arrêtés su'l bord. Klaxonne.
 - **Y prend l'bois** : des fois le pickup se tire dans l'bois pour pas te frapper. Arrête en avant de lui, sors ta p'tite chaîne, attache-la après l'trailer pis tire ben doucement. Trop vite, la chaîne casse.
 - **Le pickup est fini** : des fois y évite l'face à face, mais y fesse un arbre ou une roche. Tout l'monde est correct, la towing vient chercher le reste.
+
+## Lever le hood
+- Au garage, le vendredi ou quand tu veux : le hood bascule pis tu vois ton moteur, **Cummins rouge** ou **Caterpillar jaune**. Pèse su'a pièce, dévisse, change, revisse.
+- **Le metering** : la p'tite pièce qui donne le fuel, su'l côté chauffeur. Quatre p'tites vis. Quand a coule dans l'bois, tu lèves le hood su'l bord du chemin.
+- Plus une pièce a de voyages, plus a l'a des chances de lâcher. Change-la avant.
