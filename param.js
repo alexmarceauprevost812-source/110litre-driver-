@@ -4,7 +4,7 @@
 window.PARAM=(()=>{
 const A=[['Conduire',[['KeyW','Gaz'],['Space','Frein'],['KeyA','Tourner à gauche'],['KeyD','Tourner à droite'],['KeyS','Clutch'],['KeyU','Cruise']]],
  ['Les vitesses',[['KeyE','Monter une vitesse'],['KeyQ','Baisser une vitesse'],['KeyR','Monter (vite : demi, tenir : saute une)'],['KeyF','La clanche, haute ou basse'],['KeyV','Demi-vitesse'],['KeyT','Auxiliaire, monter'],['KeyG','Auxiliaire, baisser']]],
- ['Le moteur pis les freins',[['KeyX','Jacob'],['KeyZ','Frein à aimants'],['KeyO','Le gros fan, ON ou OFF'],['KeyK','La chaleur']]],
+ ['Le moteur pis les freins',[['KeyX','Jacob'],['KeyZ','Frein à aimants'],['KeyO','Le gros fan, ON ou OFF']]],
  ['Le reste',[['KeyY','Parler au CB'],['KeyN','Première réponse au CB'],['KeyM','Deuxième réponse au CB'],['KeyH','Criard'],['KeyC','Changer de vue'],['KeyB','Béquilles'],['Enter','L\'ouvrage en cours']]]],
  TOUT=A.flatMap(x=>x[1]),NOMS={Space:'Espace',Enter:'Entrée',ShiftLeft:'Shift gauche',ShiftRight:'Shift droit',ControlLeft:'Ctrl gauche',ControlRight:'Ctrl droit',AltLeft:'Alt gauche',AltRight:'Alt droit',Tab:'Tab',Backspace:'Effacer',CapsLock:'Verr. maj',Insert:'Insert',Delete:'Suppr',Home:'Début',End:'Fin',PageUp:'Page haut',PageDown:'Page bas'};
 const T1=()=>save.tch||(save.tch={}),de=a=>(T1()[a]||{}).c||a,nomDe=(c,k)=>NOMS[c]||(/^Key/.test(c)?(k&&k.length===1?k.toUpperCase():c.slice(3)):/^Digit/.test(c)?c.slice(5):/^Numpad/.test(c)?'Pavé '+c.slice(6).replace('Add','+').replace('Subtract','−').replace('Multiply','×').replace('Divide','/').replace('Decimal','.').replace('Enter','Entrée'):k&&k.length===1?k:c),nom=a=>{const t=T1()[a];return t?t.n:nomDe(a)};
