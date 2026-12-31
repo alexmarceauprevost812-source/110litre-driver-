@@ -20,4 +20,6 @@ const x=()=>{const a=T2();return(FO[a[0]]+FO[a[1]])/2};
 const pen=()=>1-.34*x(),bos=()=>1-.45*x(),pou=()=>x()&&P.pitch>.015&&P.logs>LOGS*.3?1+.07*x():1,vite=()=>Math.round(60+15*x()),chau=()=>.05-.018*x();
 /* Le moins cher fait la job, mais des fois une balloune perce */
 function bris(sem){const n=T2().filter(k=>k===1).length;if(!n||Math.random()>1-Math.pow(1-.09*n,sem))return[];save.pr.cash-=340;return[['Balloune d\'airlift percée',-340]]}
-return{dessine,pen,bos,pou,vite,chau,bris,oui:()=>x()>0}})();
+/* Le gros en avant du trailer lève la charge : moins de poids su'l camion, ses pneus pis ses lames durent plus longtemps */
+const poids=k=>k==='lame'||k==='pt'||k==='pd'?1-.25*FO[T2()[0]]:1;
+return{poids,dessine,pen,bos,pou,vite,chau,bris,oui:()=>x()>0}})();
