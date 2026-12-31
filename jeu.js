@@ -59,7 +59,9 @@ const CH=[
   script:[[0,1,150],[40,130,90],[-60,60,300],[50,110,100],[-45,120,90],[70,50,110],[-30,140,310],[45,90,110],[-60,70,120],[20,200,400]]},
  {nom:'La grosse montagne',txt:'Deux descentes de 650 mètres, pis une épingle en bas. En 3, toutes tes têtes de Jacob',v:CAMION,half:5.6,step:2,L:2700,slope:.11,win:24,sky:0,main:1,serre:1,lent:4.4,birch:0,mon:[[440,1095],[1490,2130]],poS:[1240,2420],
   al:[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-2.1,-4.2,-6.3,-8.4,-10.5,-12.6,-14.7,-16.9,-19.0,-21.1,-23.2,-25.3,-27.4,-29.5,-31.6,-33.7,-35.8,-37.9,-40.0,-42.1,-44.2,-46.4,-48.5,-50.6,-52.7,-54.8,-56.9,-59.0,-61.1,-63.2,-65.3,-67.4,-69.0,-69.0,-69.0,-69.0,-69.0,-69.0,-69.0,-68.6,-67.9,-67.1,-66.3,-65.6,-64.8,-64.0,-63.3,-62.5,-61.8,-61.0,-61.0,-61.0,-62.1,-64.3,-66.5,-68.7,-70.8,-73.0,-75.2,-77.4,-79.6,-81.8,-84.0,-86.2,-88.3,-90.5,-92.7,-94.9,-97.1,-99.3,-101.5,-103.7,-105.8,-108.0,-110.2,-112.4,-114.6,-116.8,-119.0,-121.2,-123.3,-125.5,-127.7,-129.9,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0,-131.0],
-  script:[[0,1,240],[18,260,180],[-22,240,200],[16,260,70],[165,15,90],[-30,150,60],[25,200,160],[-20,240,120],[18,240,30],[-160,15,120],[30,150,140],[20,200,500]]}];
+  script:[[0,1,240],[18,260,180],[-22,240,200],[16,260,70],[165,15,90],[-30,150,60],[25,200,160],[-20,240,120],[18,240,30],[-160,15,120],[30,150,140],[20,200,500]]},
+ {nom:'La morène, sous la pluie',txt:'Un chemin de morène qui a pris l\'eau. Chargé, tu sors pas d\'la fauche tu-seul',v:CAMION,half:5,step:2,L:1900,slope:.07,win:24,sky:4,main:1,wet:1,mor:1,lent:4.6,birch:1,
+  script:[[0,1,360],[40,110,120],[-55,90,140],[45,100,320],[-50,85,120],[60,80,110],[-35,120,120],[20,200,400]]}];
 const noise=(x,z)=>Math.sin(x*.131+z*.071)*.5+Math.sin(x*.053-z*.117+1.3)*.3+Math.sin(x*.29+z*.23+4)*.2;
 /* Le terrain du studio suit les montagnes que t'as dessinées */
 const hStu=(c,s)=>{const a=c.al,f=clamp(s/20,0,a.length-1.001),i=f|0,t=f-i,p=a[Math.max(0,i-1)],b=a[i],q=a[i+1],d=a[Math.min(a.length-1,i+2)];return b+.5*t*(q-p+t*(2*p-5*b+4*q-d+t*(3*(b-q)+d-p)))};
@@ -509,7 +511,7 @@ const nuee=[...Array(120)].map(()=>{const m=new T.Sprite(new T.SpriteMaterial({m
 const dust=[...Array(26)].map(()=>{const m=new T.Sprite(new T.SpriteMaterial({map:smoothTex,transparent:true,depthWrite:false,opacity:0}));m.visible=false;return{m,t:9,v:new T.Vector3()}});
 function build(ci){
  {const c=CH[ci],h=Math.random();c.pch=window.PCH!=null?PCH:c.v!==CAMION||c.al||c.mont||c.pts||/^[fg]/.test(ci)||h<.34?0:h<.64?.047:-.055}
- disposeWorld();const c=CH[ci],A=AMB[c.sky],w=makeWorldPath(c),sc=new T.Scene(),own=[],r=rngOf(c.seed||77+ci);
+ disposeWorld();const c=CH[ci],A=c.mor?Object.assign({},AMB[c.sky],{road:c.wet?'#7d6248':'#b39a7c'}):AMB[c.sky],w=makeWorldPath(c),sc=new T.Scene(),own=[],r=rngOf(c.seed||77+ci);
  w.scene=sc;w.own=own;w.solid=new Map();w.tiles=[];w.ents=[];w.A=A;
  sc.fog=new T.Fog(A.fog,A.n,A.f);sc.background=new T.Color(A.fog);
  const dome=new T.Mesh(new T.SphereGeometry(1000,40,20),new T.MeshBasicMaterial({map:SKY[c.sky]=SKY[c.sky]||skyTex(c.sky),side:T.BackSide,fog:false,depthWrite:false}));dome.renderOrder=-1;sc.add(dome);w.dome=dome;truck.g.refl.map=SKY[c.sky];truck.g.refl.opacity=c.nuit?.1:c.snow===2||c.wet||c.sky===3?.22:.46;truck.g.refl.needsUpdate=true;own.push(dome.geometry);
@@ -613,7 +615,7 @@ function build(ci){
   for(let x=-t.w;x<=t.w+.1;x+=t.w/2)but(t.s+x,t.sd*(H+t.len+1.4));if(!c.sortie)for(let d=-H;d<=H+.1;d+=H/2)but(t.s-t.room,d)}
  if(c.car){const lg=new T.InstancedMesh(trailer.inst.geometry,trailer.inst.material,288);lg.frustumCulled=false;const o=new T.Object3D();let k=0;const S=-(w.te?w.te.sd:1);for(const s0 of[70,80,90,100])for(let j=0;j<6;j++)for(let i=0;i<12;i++){const p=at(w,s0+(i-(j%2)*.5)*.36+j*.16,S*13.4);o.position.set(p.x,groundH(w,p.x,p.z)+.2+j*.31,p.z);o.rotation.order='YXZ';o.rotation.set(0,-p.h+PI/2,0);o.updateMatrix();lg.setMatrixAt(k,o.matrix);trailer.inst.getColorAt(k,col);if(c.snow&&j===5)col.setRGB(1.5,1.75,2.1);lg.setColorAt(k++,col)}sc.add(lg);own.push(lg);sign(175,H+2,[['VIRÉE',19,30],['100 m',19,58]],'#e8791e','#15110f')}
  sc.add(...fall.map(f=>f.m),...dust.map(d=>d.m),...nuee.map(d=>d.m));dust.forEach(d=>d.m.material.color.set(A.road));
- W=w;W.ci=ci;{const h=Math.random();W.temp=window.TEMP!=null?TEMP:c.snow?-12-h*16|0:c.wet?9+h*6|0:c.nuit?6+h*7|0:h<.45?25+h*9|0:9+h*14|0}if(window.CHEMIN)CHEMIN.batir();if(window.DETOUR)DETOUR.batir();if(window.CALO)CALO.batir();if(window.MONT)MONT.batir();if(window.ATL)setTimeout(ATL.eclaire);return w}
+ W=w;W.ci=ci;{const h=Math.random();W.temp=window.TEMP!=null?TEMP:c.snow?-12-h*16|0:c.wet?9+h*6|0:c.nuit?6+h*7|0:h<.45?25+h*9|0:9+h*14|0}if(window.CHEMIN)CHEMIN.batir();if(window.DETOUR)DETOUR.batir();if(window.CALO){CALO.morene();CALO.batir()}if(window.MONT)MONT.batir();if(window.ATL)setTimeout(ATL.eclaire);return w}
 const vmPost=new T.MeshLambertMaterial({color:0x6b5340});
 
 /* ---------- État de la partie ---------- */

@@ -251,6 +251,10 @@ Trop au fond, t'es pris : appelle, pis c'est la chargeuse ou un autre truck qui 
 
 Des fois, un hose hydraulique pète sur la clame : débarque, va donner un coup de main au gars. Plus rare, son turbo lâche : tu l'embarques, pis vous allez à la chargeuse de spare, dans l'autre chemin ou à 40 km sur le grand chemin. Rendu là, suis ses ordres pour te placer.
 
+## La morène, quand y mouille
+
+Des chemins sont en morène, d'autres en gravelle. Quand y mouille, la morène devient d'la bouette : chargé, tu sors pus d'la fauche. En carrière, la carte du tour te le dit. Des fois la 2e chargeuse a du bois sur un chemin de gravelle, tu vas là. Sinon le transport arrête jusqu'à temps que ça sèche. Tu peux l'essayer pareil : la chargeuse va te pousser jusque sur le dur. En mode libre, c'est « La morène, sous la pluie ».
+
 ## Les côtes
 
 La carte montre le profil des 500 mètres en avant : orange, ça monte. Rouge, ça monte en masse.
