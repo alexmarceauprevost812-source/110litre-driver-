@@ -2,7 +2,7 @@
    Un tour : tu regardes ton camion rouler vide sur le grand chemin, tu prends le volant au chemin secondaire,
    tu vires ton camion dans la cour de la pelle, tu te fais charger, tu ressors à la radio, pis tu le regardes descendre au moulin. */
 window.CAR=(()=>{
-const CFG=['mod','mot','tune','fan','rad','aux','vit','pr','roue','mk','at'],TOURS=3;
+const CFG=['mod','mot','tune','fan','rad','aux','vit','airl','pr','roue','mk','at'],TOURS=3;
 // ce qui se débarre avec les semaines faites
 const DEB=[[1,'Gros radiateur et fan 12 pales'],[2,'Auxiliaire et gears de différentiels vites'],[3,'Code d\'injecteurs crinqué'],[4,'Modèles hors-route et long nez'],[5,'Moteurs Caterpillar et à l\'urée'],[6,'Code d\'injecteurs au boutte']];
 // les chemins : le grand pour l'animation, une seule largeur pour conduire
@@ -28,7 +28,7 @@ const VIR=[{n:'Une belle virée, t\'as de la place',w:4.7,len:27,fl:9,room:46},{
 /* Le camion de carrière et ton camion libre se mélangent pas */
 function echange(vers){const c=C(),prend=o=>{for(const k of CFG)if(save[k]===undefined)delete o[k];else o[k]=save[k]},met=o=>{for(const k of CFG)if(o[k]===undefined)delete save[k];else save[k]=o[k]};
  if(vers){prend(c.libre={});met(c.cfg);c.on=1}else{prend(c.cfg={});met(c.libre);c.on=0}
- keep();modele();truckReady(truck);if(window.ATL)ATL.monte();gears();drawDoor();gm();gmo();gtu();gfr();ga();gv()}
+ keep();modele();truckReady(truck);if(window.ATL)ATL.monte();gears();drawDoor();gm();gmo();gtu();gfr();ga();gv();if(window.AIRL)AIRL.dessine()}
 function neuve(){if(on())echange(0);save.car={on:0,n:0,tour:0,sem:0,net:0,cfg:{mod:0,mot:'cum',tune:0,fan:8,rad:0,aux:0,vit:0},libre:{}};echange(1);PROP.carriere();C().sem0=0;keep();ouvre();if(window.ATL)ATL.ouvre()}
 function ouvre(){if(mode!=='menu')toMenu();else show('pick');dessine()}
 const $$=v=>Math.round(v).toLocaleString('fr-CA')+' $';

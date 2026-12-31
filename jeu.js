@@ -788,7 +788,7 @@ function step(dt){
  if(dec||g===0||P.sh>0||P.stall>0){rt=P.stall>0?0:Math.max(.29,g&&P.sh>0?clamp(P.v*dir/topOf(g),.29,1.05):.29+gz*.55)}
  else{const top=topOf(g),w=P.v*dir/top;rt=clamp(w,.29+gz*.12*(w<.4),1.12);
   const K=mt();let tq=isT?(w<K.b?.85:w<K.p?mix(.34,K.q,Math.pow((w-K.b)/(K.p-K.b),1.25)):mix(K.q,.84,(w-K.p)/(1-K.p))):w<.3?.85:w<.6?mix(.85,1,(w-.3)/.3):mix(1,.86,(w-.6)/.4);if(isT)tq*=TUNE[save.tune|0]*(P.chd||1);if(w>1)tq*=clamp(1-(w-1)*28,0,1);if(g>V.split&&w<(isT?K.m:.42))tq*=.45;else if(g>2&&w<.3)tq*=.6;
-  const kp=(P.pfo||1)/P.m*V.k*(isT?1+.55*(1-P.logs/LOGS):1)/top,f=Math.min(V.cap,kp);P.rp=(P.rp||0)+(gz-(P.rp||0))*Math.min(1,dt*K.r);a+=dir*gz*(isT?.6+.4*P.rp:1)*Math.min(V.cap*(g===.5?1.35:1)*(isT&&save.aux&&P.ax===0?1.25:1)/P.m*(P.pfo?.88:1),kp*tq)*(P.brl>1?.3:P.brl?.72:1);
+  const kp=(P.pfo||1)/P.m*V.k*(isT?1+.55*(1-P.logs/LOGS):1)/top,f=Math.min(V.cap,kp);P.rp=(P.rp||0)+(gz-(P.rp||0))*Math.min(1,dt*K.r);a+=dir*gz*(isT?.6+.4*P.rp:1)*Math.min(V.cap*(g===.5?1.35:1)*(isT&&save.aux&&P.ax===0?1.25:1)/P.m*(P.pfo?.88:1),kp*tq)*(P.brl>1?.3:P.brl?.72:1)*(isT&&window.AIRL?AIRL.pou():1);
   if(!gz&&w>.3)a-=dir*V.eb*f*w;if(w>1)a-=dir*(w-1)*9;if(w<.28&&!fr&&!P.hold)a+=dir*.55*(.28-w)/.28;
   if(isT&&g>V.split&&w<.17&&!P.hold){P.stall=1.3;P.gear=save.easy?1:0;knob();if(P.hi)range();say("T'as étouffé ! Clutch, première, pis repars",2);snd.thud()}
   else if(!isT&&g>2&&w<.1&&!P.hold){P.stall=.9;P.gear=save.easy?1:0;knob();say("T'as étouffé ! Clutch, première, pis repars",2)}
@@ -832,14 +832,14 @@ function step(dt){
  if(Math.abs(v)>1)P.H+=kx*(isT?.13:.2)*Math.min(1,Math.abs(v)/6)*dt;
  if(isT&&P.kv>.07&&P.hint2<=0&&!P.over){say(P.kR>P.kL?'Bord mou à droite ! Ramène-le doucement':'Bord mou à gauche ! Ramène-le doucement',1.5);P.hint2=3.5}P.hint2=(P.hint2||0)-dt;
  // équilibre : sur le dur, c'est solide et raide, ça verse pas. C'est le bord qui renfonce qui fait virer un voyage
- if(isT){const cg=.45+.55*P.logs/LOGS,lim=.13,mo=clamp((P.kv-.07)/.13,0,1),pen=P.ay*.044*cg*P.m*(1+.05*(2-P.bq)),dur=.125*Math.tanh(pen/.125),tgt=mix(dur,pen,mo)-kx/2.4-(window.CHEMIN?CHEMIN.penche():0)-((P.crn||0)*.02+(P.wind||0)*.022)+(P.pch||0),f=P.tilt;let ac=22*(tgt-f)-5.2*P.tv;if(Math.abs(f)>lim)ac+=Math.sign(f)*(Math.abs(f)-lim)*46*mo;
+ if(isT){const cg=.45+.55*P.logs/LOGS,al=window.AIRL?AIRL.pen():1,lim=.13/Math.sqrt(al),mo=clamp((P.kv-.07)/.13,0,1),pen=P.ay*.044*cg*P.m*(1+.05*(2-P.bq)),dur=.125*Math.tanh(pen/.125),tgt=mix(dur,pen,mo)*al-kx/2.4-(window.CHEMIN?CHEMIN.penche():0)*al-((P.crn||0)*.02+(P.wind||0)*.022)+(P.pch||0),f=P.tilt;let ac=22*(tgt-f)-5.2*P.tv;if(Math.abs(f)>lim)ac+=Math.sign(f)*(Math.abs(f)-lim)*46*mo;
   if(mo<.1&&Math.abs(P.ay)>3.5&&P.logs){P.lose+=dt*1.5;if(P.lose>1){P.lose=0;loseLogs(1,-Math.sign(P.ay));say('Tu braques trop raide, tu perds du bois',1.6)}}
   P.tv+=ac*dt;P.tilt+=P.tv*dt;const af=Math.abs(P.tilt);
   if(af>.1&&P.hint3<=0){say(P.kv>.07?'Il cale, ça penche !':'Ça penche ! Lâche le gaz, redresse',1.2);P.hint3=2.2}P.hint3=(P.hint3||0)-dt;
   if(af>.15&&P.logs){P.lose+=dt*5;if(P.lose>1){P.lose=0;loseLogs(1,-Math.sign(P.tilt))}}
   if(af>.36&&mo>0){P.over=.01;P.avB=P.logs;inp.gaz=0;say('Il vire sur le côté !',3);snd.grind()}}
- for(const h of W.holes)if(!h.hit&&h.m.visible&&Math.abs(h.s-P.s)<2+Math.abs(v)*dt&&P.s>h.s-2){if(Math.abs(P.d-h.d)<Math.min(V.half,1.35)+.35){h.hit=1;const lt=isT?11:13;P.bump=Math.min(1,Math.abs(v)/16);shake=Math.max(shake,P.bump*.45);snd.thud(.5);if(Math.abs(v)>lt){say('Ouch, le trou !');if(isT)loseLogs(1+((v-lt)/2.5|0));else P.hits++}}}
- {const av=Math.abs(v),nv=W.niv&&P.s>W.niv[0]&&P.s<W.niv[1],ws=!nv&&W.wash.some(([a,b])=>P.s>a&&P.s<b),rg=nv?.015:c.sky===1?.34:c.main?.07:.16;let t=rg*Math.min(1,av/7);if(ws)t=Math.max(t,Math.min(1,av/9));if(Math.abs(P.d)>Hf-.5)t=Math.max(t,.5*Math.min(1,av/5));t=Math.min(1,t+P.bump*.8)*(1-P.flo*.9);P.vib+=(t-P.vib)*Math.min(1,dt*9);
+ for(const h of W.holes)if(!h.hit&&h.m.visible&&Math.abs(h.s-P.s)<2+Math.abs(v)*dt&&P.s>h.s-2){if(Math.abs(P.d-h.d)<Math.min(V.half,1.35)+.35){h.hit=1;const lt=isT?11:13;P.bump=Math.min(1,Math.abs(v)/16)*(isT&&window.AIRL?AIRL.bos():1);shake=Math.max(shake,P.bump*.45);snd.thud(.5);if(Math.abs(v)>lt){say('Ouch, le trou !');if(isT)loseLogs(Math.max(0,Math.round((1+((v-lt)/2.5|0))*(window.AIRL?AIRL.bos():1))));else P.hits++}}}
+ {const av=Math.abs(v),nv=W.niv&&P.s>W.niv[0]&&P.s<W.niv[1],ws=!nv&&W.wash.some(([a,b])=>P.s>a&&P.s<b),rg=nv?.015:c.sky===1?.34:c.main?.07:.16;let t=rg*Math.min(1,av/7);if(ws)t=Math.max(t,Math.min(1,av/9));if(Math.abs(P.d)>Hf-.5)t=Math.max(t,.5*Math.min(1,av/5));t=Math.min(1,t+P.bump*.8)*(1-P.flo*.9)*(isT&&window.AIRL?AIRL.bos():1);P.vib+=(t-P.vib)*Math.min(1,dt*9);
   const A=c.sky===1?.05:c.main?.01:.025,S=P.s;P.hv=A*(Math.sin(S*.83)+.7*Math.sin(S*1.61+P.d)+.5*Math.sin(S*2.7+2));P.rl=A*.28*(Math.sin(S*.71+1)+.8*Math.sin(S*1.9+P.d*2));if(isT&&c.sky===1&&av>5.5)P.tv+=(Math.random()-.5)*av*.035*dt*8;
   if(ws&&av>12&&isT){P.lose+=dt*.5;if(P.lose>1){P.lose=0;loseLogs(1);say('La planche à laver te fait perdre du bois',1.3)}}
   P.hap=(P.hap||0)-dt;if(P.hap<=0&&(P.vib>.45||P.bump>.3)){P.hap=.16;try{navigator.vibrate&&navigator.vibrate(P.vib*45|0)}catch(e){}}}
