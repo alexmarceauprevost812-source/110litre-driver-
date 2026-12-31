@@ -9,7 +9,7 @@ const PRIX={
  // chiffres de jeu. Plafond d'une semaine à 2 chauffeurs : 12 tours au tonnage max, 20 000 $ de paye, 9 000 $ de fuel, 2 300 $ brut par chauffeur
  balance:172000,
  // Girardville : plafond de 20 000 $. Chapais : 14 000 à 16 000 $, fuel moins cher (5 500 $ : estimation)
- secteurs:{g:{n:'Girardville',tour:1667,litres:384},c:{n:'Chapais',tour:1334,litres:235}}, voy:12,heures:97,tour:1667,litres:384,chauf:4600,assurance:15000,plaque:3300,taux:.0795,mois:60,depart:40000,marge:-25000,
+ secteurs:{g:{n:'Girardville',tour:1667,litres:400},c:{n:'Chapais',tour:1334,litres:235}}, voy:12,heures:97,tour:1667,litres:400,chauf:4600,assurance:15000,plaque:3300,taux:.0795,mois:60,depart:40000,marge:-25000,
  objectif:100000,inspect:250,camions:[{n:'La réguine, 2013',d:'Pas chère. Va falloir que tu connaisses ta mécanique',p:69998,km:1250000,e:[17,58]},
   {n:'Le vieux 2013',d:'Pas cher, mais il est magané',p:130000,km:1050000,e:[38,72]},
   {n:'Le 2017',d:'Bon milieu, il a travaillé fort',p:158112,km:700000,e:[55,85]},

@@ -398,7 +398,7 @@ Prix vus su'l web en décembre 2026, avant taxes : méthanol 24,99 $, valve de h
 - **La fatigue** : la nuit pis les longues routes, tes yeux ferment tu-seuls pis l'truck tire d'un bord. Le café la cache un boutte, l'criard te réveille deux secondes, mais y a juste dormir qui l'enlève.
 - **Le camp** (carrière) : soupe, jase avec les gars, va t'coucher. Y savent c'qui t'attend demain.
 - **Le change de chauffeur** (carrière) : après ton tour, un autre embarque. Dis-y c'qui cloche, pis fais l'tour du truck quand y te l'redonne : des fois, y oublie de quoi.
-- **Le plein** : 1 200 litres dans tes deux tanks. Le moulin vend son fuel moins cher que l'dépanneur ; au relais, tu payes le prix d'la pompe.
+- **Le plein** : 1 200 litres dans tes deux tanks. Un voyage peut en prendre 400. Le moulin vend son fuel moins cher que l'dépanneur ; au relais, tu payes le prix d'la pompe.
 - **Le diesel qui fige** : au gros frette, mets d'l'antigel. Sinon, change ton filtre su'l bord du chemin.
 - **Le block heater** : branche ton truck pour la nuit, sinon y veut pas partir. Pis oublie pas ta corde en partant.
 

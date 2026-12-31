@@ -7,9 +7,9 @@ window.PLEIN=(()=>{
 const MOU=()=>PRIX.moulin||.9,pump=()=>save.pr&&save.pr.r&&save.pr.r.diesel||PRIX.diesel,pmo=()=>pump()*MOU(),d2=v=>v.toFixed(2).replace('.',',');
 const TK=1200,PX={anti:31.99,urg:19.99,corde:56.99,blk:137.54},b=$('bfue'),hz=a=>a[Math.random()*a.length|0],hv=()=>save.hv||0;
 const paye=p=>window.PROP&&PROP.on()?PROP.brk(p):0,car=()=>!!(save.car&&save.car.on);
-const fl=()=>{if(save.fl==null){save.fl=900;keep()}return save.fl},pct=()=>Math.round(fl()/TK*100),tour=()=>save.pr&&save.pr.r&&save.pr.r.litres||384;
+const fl=()=>{if(save.fl==null){save.fl=900;keep()}return save.fl},pct=()=>Math.round(fl()/TK*100),tour=()=>save.pr&&save.pr.r&&save.pr.r.litres||400;
 /* Combien ce chemin-là boit */
-const bois0=c=>c.nord?1130:c.film||c.a50?tour()*.4:c.car?tour()*.2:Math.round(95*c.L/2500),temp=()=>car()?CALEN.temp():W.temp;
+const bois0=c=>c.nord?1130:c.film||c.a50?tour()*.4:c.car?tour()*.2:car()?tour()*.4:Math.round(Math.min(tour(),tour()*c.L/3000)),temp=()=>car()?CALEN.temp():W.temp;
 /* Quand tu regardes l'animation, l'truck boit pareil */
 function compte(){const c=save.car;if(!c||!c.on)return;if(save.flN==null||save.flN>c.n){save.flN=c.n;save.flU=0}if(c.n>save.flN){save.fl=Math.max(40,fl()-Math.max(0,tour()*(c.n-save.flN)-(save.flU||0)));save.flN=c.n;save.flU=0;save.blk=0;keep()}}
 const manque=()=>{compte();return fl()<(car()?tour():bois0(W.c))+50};

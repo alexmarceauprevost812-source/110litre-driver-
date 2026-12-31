@@ -1,7 +1,7 @@
 'use strict';
 /* ---------- Mode propriétaire : la caisse, l'usure, les bris, la bible ---------- */
 window.PROP=(()=>{
-if(save.pr){for(const p of PIECES)if(save.pr.e&&!save.pr.e[p.k])save.pr.e[p.k]=[70,1];save.pr.j=save.pr.j||{};if(save.pr.r&&!save.pr.r.tour)save.pr.r={sect:'g',diesel:save.pr.r.diesel,garage:save.pr.r.garage,km:150,tour:PRIX.tour,litres:PRIX.litres,chauf:PRIX.chauf,ryth:PRIX.voy}}
+if(save.pr){for(const p of PIECES)if(save.pr.e&&!save.pr.e[p.k])save.pr.e[p.k]=[70,1];save.pr.j=save.pr.j||{};if(save.pr.r&&!save.pr.r.tour)save.pr.r={sect:'g',diesel:save.pr.r.diesel,garage:save.pr.r.garage,km:150,tour:PRIX.tour,litres:PRIX.litres,chauf:PRIX.chauf,ryth:PRIX.voy};if(save.pr.r&&save.pr.r.litres===384)save.pr.r.litres=PRIX.litres}
 const NOTE="Ce sont des chiffres de jeu, pas un revenu garanti. À Girardville, ça s'est déjà dit qu'un camion pouvait aller à 20 000 $ dans une semaine, avec le bon tour pis la balance au tonnage max.";
 const S=()=>save.pr,on=()=>!!(S()&&S().on&&S().camion!=null&&!S().fail),PC=k=>PIECES.find(p=>p.k===k);
 const $$=v=>Math.round(v).toLocaleString('fr-CA')+' $',nb=v=>Math.round(v).toLocaleString('fr-CA'),dec=(v,n=2)=>v.toFixed(n).replace('.',',');
