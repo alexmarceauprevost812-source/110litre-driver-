@@ -149,9 +149,9 @@ Quand un truck s'en vient, la jase à la radio arrête pis le jeu te le dit avec
 
 C'est rare, au volant comme dans l'animation. Arrête, débarque faire le tour, pis dis au CB c'qu'y a de brisé. Après : baisse tes pattes, débranche l'air, tire ta pin, pinne son trailer juste pour le tasser su'l bord, dépinne-le, pis retourne chercher le tien. Ou ben attends la dépanneuse, ça prend quinze minutes.
 
-## L'airlift
+## Les airlifts
 
-Dans « Mon camion » : la grosse suspension à l'air. Ton voyage penche moins dans les grosses courbes, ça cogne moins dans les trous pis ça pousse mieux en montant. En carrière, c'est 20 000 $, essieux compris. Tes pneus de camion pis de trailer chauffent moins : l'été, tu peux rouler à 75 chargé au lieu de 60.
+Dans « Mon camion » : la grosse suspension à l'air avec les essieux. Un trailer de 110 000 livres en prend 2. Ton voyage penche moins dans les grosses courbes, ça cogne moins dans les trous pis ça pousse mieux en montant. L'été, tes pneus chauffent moins : tu peux rouler à 68 avec un, 75 avec deux, au lieu de 60. En carrière, c'est 20 000 $ chaque.
 
 ## Un 2e camion
 
