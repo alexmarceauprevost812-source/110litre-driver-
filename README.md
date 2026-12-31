@@ -261,6 +261,10 @@ Un p'tit plat blanc dans l'milieu du toit, 500 $ posé pis 110 $ par mois en car
 
 Les autres chauffeurs ont le leur su'l toit. En mode libre, y est déjà posé. Les prix du service pis du fuel sont des estimations.
 
+## Les wipers pis le lave-vitre
+
+Les wipers partent tout seuls quand la vitre se salit ou quand y mouille. La saleté reste dans les coins, où y passent pas : pour une vitre ben propre, arrête pis lave-la à main. En carrière, remplis ton lave-vitre chaque vendredi. Tu peux laisser faire le mécanicien, mais des fois y l'oublie, pis t'en manques dans la semaine.
+
 ## Le calendrier
 
 Au garage, onglet « Calendrier ». La carrière suit les vraies saisons, sur le chemin vide, le secondaire pis le grand chemin : l'hiver du 1er décembre à la fin mars, le dégel jusqu'au 8 mai (le transport arrête), l'été, pis l'automne. Tes trois tours de la semaine sont marqués. Tu peux passer au mois suivant. En mode libre, chaque chemin garde sa saison à lui.

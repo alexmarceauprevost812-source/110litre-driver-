@@ -5,7 +5,7 @@ window.CORV=(()=>{
 const box=$('corv'),bd=$('bdeb'),B=[...box.children],K=['roues','pneus','vitres','lumieres'],D={roues:4.6,pneus:4.2,vitres:4.6,lumieres:3.8};let fin=0,ouv=0,o=null,der=null;
 const la=()=>P&&mode==='play'&&V===CAMION&&!P.over&&!P.clos&&(P.ch&&!P.ch.fini||P.dc)&&Math.abs(P.v)<.3,
 // arrêté n'importe où : tu peux toujours laver
-lave=()=>P&&mode==='play'&&V===CAMION&&!P.over&&!P.clos&&!P.vire&&!P.arr&&!P.tp&&!P.pou&&!P.rde&&!P.ch&&!P.dc&&!(P.chn&&P.chn.k<4)&&Math.abs(P.v)<.25&&!inp.gaz,peut=k=>k==='vitres'?(save.sale||0)>.12:k==='lumieres'?(save.salL||0)>.12:la();
+lave=()=>P&&mode==='play'&&V===CAMION&&!P.over&&!P.clos&&!P.vire&&!P.arr&&!P.tp&&!P.pou&&!P.rde&&!P.ch&&!P.dc&&!(P.chn&&P.chn.k<4)&&Math.abs(P.v)<.25&&!inp.gaz,peut=k=>k==='vitres'?(save.sale||0)>.12||(save.salC||0)>.28:k==='lumieres'?(save.salL||0)>.12:la();
 // la saleté dans la vitre
 const cv=document.createElement('canvas');cv.width=1024;cv.height=512;const g=cv.getContext('2d'),tx=new T.CanvasTexture(cv),vit=new T.Mesh(new T.PlaneGeometry(4.6,2.3),new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,fog:false,opacity:0}));vit.position.set(-.1,3.35,-4.25);vit.renderOrder=5;vit.visible=false;truck.g.add(vit);let teinte='';
 function dessine(){const t=W.c.snow?'222,228,234':W.c.wet?'112,92,72':'158,134,108';if(t===teinte)return;teinte=t;let r=7;const a=()=>(r=(r*16807)%2147483647)/2147483647,w=cv.width,h=cv.height;g.clearRect(0,0,w,h);g.fillStyle=`rgba(${t},.55)`;g.fillRect(0,0,w,h);for(let i=0;i<1100;i++){const x=a()*w,y=a()*h,s=.6+a()*a()*7;g.fillStyle=`rgba(${t},${.3+a()*.6})`;g.beginPath();g.ellipse(x,y,s*(.7+a()*.5),s,a()*3,0,7);g.fill()}

@@ -15,7 +15,7 @@ const qui=(o,t)=>{cb(t);$('cb').textContent=o.n+' : '+t;window.CAR&&CAR.VX.dit(t
 const dedans=()=>P.d>W.c.half-.4,la=()=>Math.abs(P.s-W.a50)<LON-8;
 function lance(k){const o=P.a5;if(!o||Math.abs(P.v)>.25||o.act)return;P.v=0;P.hold=true;
  if(k==='voy'){o.act='voy';o.at=0;say(o.voy===2?'Tu donnes un coup de bras su\' ta chaîne':'Tu fais le tour de ton voyage, tu tires su\' tes chaînes',2.6);snd.clunk()}
- else if(k==='pn'){o.act='pn';CORV.lance('pneus')}else if(k==='vit'){o.act='vit';CORV.lance((save.sale||0)>.12?'vitres':'lumieres')}
+ else if(k==='pn'){o.act='pn';CORV.lance('pneus')}else if(k==='vit'){o.act='vit';CORV.lance(WIPER.sale()?'vitres':'lumieres')}
  if(o.dm<420&&o.dm>0&&!o.pas)say('Woh, y arrive en arrière ! Reste dans ton truck, laisse-le passer',2.6)}
 function fini(o){const k=o.act;o.act=0;if(k==='voy'){if(o.voy===0&&o.sl){o.voy=2;o.sl=0;snd.grind();say('Ton bois s\'est tassé, ta chaîne du milieu a slaqué ! Redonne un coup de bras',4)}else{const r=o.voy===2;o.voy=1;snd.grind();say(r?'Ta chaîne est ben raide. Une chance que t\'as arrêté':'Tes trois chaînes sont raides, pas un billot qui dépasse',3)}}else if(k==='pn'){o.pn=1;P.roue=0;P.wob=0;P.pose=0}
  const z=W.insp.find(z=>z.a50);if(z&&!z.fait&&o.voy===1&&o.pn){z.fait=1;P.ins++;setTimeout(()=>P&&P.a5===o&&mode==='play'&&say('Arrêt du 50 fait. '+((save.sale||0)>.25?'T\'as l\'temps, lave tes vitres':'Guette ton miroir, pis repars'),3.4),2600)}}
@@ -31,7 +31,7 @@ function tick(dt){const o=P&&P.a5;if(!o||mode!=='play'||P.over||P.clos||P.mort||
  const ar=la()&&v<.25&&!inp.gaz;if(ar&&dedans()){P.v=0;P.hold=true}if(o.cb&&!o.fin)derriere(o,dt);
  if(o.act==='voy'){o.at+=dt;const n=Math.floor(o.at/1.3);if(n>(o.an||0)){o.an=n;snd.clunk()}if(o.at>(o.voy===2?2.8:5.4)){o.an=0;fini(o)}}else if(o.act&&!CORV.occupe())fini(o);
  if(ar&&!o.plc){o.plc=1;say(!dedans()?'T\'es encore dans l\'chemin. Avance pis tasse-toi à droite':o.pr&&!o.pas&&o.dm<900?'Bien placé. Y arrive en arrière : laisse-le passer, après tu débarques':'Bien placé. Y est loin en arrière, t\'as l\'temps : ton voyage, tes pneus, pis tes vitres',4)}if(v>2&&!la())o.plc=0;
- const voir=ar&&!o.act,L=[o.voy!==1,!o.pn,(save.sale||0)>.12||(save.salL||0)>.12],tx=[o.voy===2?'Resserre ta chaîne du milieu':'Vérifie ton voyage','Regarde tes pneus pis tes roues',(save.sale||0)>.12?'Lave tes vitres':'Lave tes lumières'];if(box.hidden===!!(voir&&L.some(x=>x)))box.hidden=!(voir&&L.some(x=>x));B.forEach((b,i)=>{if(b.hidden===L[i])b.hidden=!L[i];if(b.textContent!==tx[i])b.textContent=tx[i]});
+ const voir=ar&&!o.act,L=[o.voy!==1,!o.pn,WIPER.sale()||(save.salL||0)>.12],tx=[o.voy===2?'Resserre ta chaîne du milieu':'Vérifie ton voyage','Regarde tes pneus pis tes roues',WIPER.sale()?'Lave tes vitres':'Lave tes lumières'];if(box.hidden===!!(voir&&L.some(x=>x)))box.hidden=!(voir&&L.some(x=>x));B.forEach((b,i)=>{if(b.hidden===L[i])b.hidden=!L[i];if(b.textContent!==tx[i])b.textContent=tx[i]});
  const m=la()&&!o.fin&&!o.pas&&o.cb;if(tg.hidden===!!m)tg.hidden=!m;if(m){const t=`Truck en arrière : ${km(Math.max(0,o.dm))}`;if(tg.textContent!==t)tg.textContent=t}
  // pas vérifié : une chaîne slaque finit par lâcher du bois
  if(z&&z.fait===2&&o.sl&&g<-700&&!o.pe){o.pe=1;o.sl=0;snd.grind();loseLogs(9);say('Ta chaîne avait slaqué, tu perds du bois ! C\'est pour ça qu\'on arrête au 50',4)}}
