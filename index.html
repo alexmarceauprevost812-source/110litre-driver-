@@ -80,7 +80,7 @@ h2{margin:0 0 8px;font-size:28px;line-height:1.05}
   <button class="alt" id="noimg" style="width:100%;margin-bottom:10px" hidden>Enlever l'image</button>
   <div class="lb">Couleur du camion</div><div id="cols" class="sw" role="group" aria-label="Couleur du camion"></div><div class="lb">Couleur du trailer</div><div id="trs" class="sw" role="group" aria-label="Couleur du trailer"></div><div class="lb">Couleur des lumières</div><div id="leds" class="sw" role="group" aria-label="Couleur des lumières"></div>
   <button class="alt" id="gv" style="width:100%;margin-bottom:10px"></button>
-  <button class="alt" id="ga" style="width:100%;margin-bottom:10px"></button>
+  <button class="alt" id="gt" style="width:100%;margin-bottom:10px"></button><button class="alt" id="ga" style="width:100%;margin-bottom:10px"></button><button class="alt" id="gp" style="width:100%;margin-bottom:10px"></button>
   <button class="alt" id="ez" style="width:100%;margin-bottom:10px"></button>
   <button class="go" id="bok" style="width:100%">C'est beau</button></section>
  <section class="sheet" id="trajet" hidden><h2>Copier un de mes trajets</h2>
@@ -127,6 +127,12 @@ h2{margin:0 0 8px;font-size:28px;line-height:1.05}
 .ctl button.on{background:var(--ink);color:#241513}
 #gaz{background:var(--hot)!important;color:#210f07;border:0!important;font-size:24px!important}#gaz.on{filter:brightness(1.2)}
 #fr{font-size:22px}#rng.hi{border-color:var(--hot);color:var(--hot)}
+@media(min-height:481px){#hud.vrai #stick,#hud.vrai #jac,#hud.vrai #aux{display:none!important}
+#hud.vrai .ctl{height:128px;grid-template-columns:minmax(0,1fr) 62px 74px 62px;align-items:end}#hud.vrai .ctl>*{height:100%}#hud.vrai .col{display:contents}#hud.vrai .pad{background:none}#hud.vrai .pad svg{opacity:0}
+#hud.vrai #clu,#hud.vrai #fr,#hud.vrai #gaz{height:100%;font-size:16px!important;color:#f4efe8!important;text-shadow:0 1px 3px #000;border:2px solid #0a090a!important;border-radius:9px;align-self:end;background:repeating-linear-gradient(0deg,rgba(0,0,0,.6) 0 4px,transparent 4px 13px),linear-gradient(100deg,#85888d,#4a4c50 45%,#75787d)!important;box-shadow:0 5px 0 #1a191b,0 8px 14px rgba(0,0,0,.5)}
+#hud.vrai #clu,#hud.vrai #fr{height:92px}#hud.vrai .ctl button.on{transform:translateY(5px);box-shadow:none;filter:brightness(.8)}
+#hud.vrai #clu[hidden]{display:none}#hud.vrai .ctl:has(#clu[hidden]){grid-template-columns:minmax(0,1fr) 74px 62px}}
+#hud.sansped .ctl{display:none}
 @media(max-height:480px){#aux{grid-auto-flow:column;width:auto;right:118px}#hud #aux button{padding:0 10px}#hud{position:fixed}#cb,#msg{position:absolute;left:50%;transform:translateX(-50%);margin:0;top:calc(10px + env(safe-area-inset-top))}#msg{top:calc(52px + env(safe-area-inset-top));font-size:19px;max-width:46%}#hud .top{min-height:0}.ctl{height:168px;grid-template-columns:minmax(0,1fr) 170px 84px 90px}#stick{flex-direction:row}#gsvg{height:auto}#stick button{font-size:15px;padding:0}#stick #rng{width:52px}#wheel{width:100px}.dash{padding:2px 12px;grid-template-columns:auto 62px 62px minmax(0,1fr)}.cad,.cad svg{height:62px;width:62px}.val{font-size:0}.val b{font-size:13px}.bar{grid-template-columns:62px minmax(0,1fr);align-items:center}.bars{gap:4px}#lcd{justify-self:start;padding:1px 7px;font-size:13px}}
 @media(min-width:900px) and (min-height:560px) and (pointer:fine){.bot{align-self:flex-end;max-width:560px}.ctl{grid-template-columns:110px minmax(0,1fr) 84px 84px;height:270px}#msg{align-self:center}.dash{grid-template-columns:auto 88px 88px minmax(0,1fr) auto}.minis{display:flex;gap:6px}#lcd{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#msg{transition:none}}
@@ -156,6 +162,7 @@ h2{margin:0 0 8px;font-size:28px;line-height:1.05}
 <script src="prix.js"></script>
 <script src="moulin.js"></script>
 <script src="jeu.js"></script>
+<script src="bras.js"></script>
 <script src="clos.js"></script>
 <script src="garage.js"></script>
 <script src="proprio.js"></script>
