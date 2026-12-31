@@ -352,3 +352,11 @@ Chargé, la côte est à glace vive pis t'arrêtes dedans : même les brakes au 
 - Au garage, le vendredi ou quand tu veux : le hood bascule pis tu vois ton moteur, **Cummins rouge** ou **Caterpillar jaune**. Pèse su'a pièce, dévisse, change, revisse.
 - **Le metering** : la p'tite pièce qui donne le fuel, su'l côté chauffeur. Quatre p'tites vis. Quand a coule dans l'bois, tu lèves le hood su'l bord du chemin.
 - Plus une pièce a de voyages, plus a l'a des chances de lâcher. Change-la avant.
+
+## Le gros fan, la poulie pis l'moteur
+- **Fan ON / OFF** (bouton ou touche O) : quand y décolle, y prend à peu près 50 forces. Su' OFF, y décolle tout seul quand ça chauffe : en pleine côte, chargé, ça fait toquer l'moteur. Mets-lé ON avant la côte.
+- **La poulie** : quand le bérigne du centre est fini, a crie. Change-la, sinon a pète la strap du fan pis l'moteur surchauffe.
+- **Le moteur peut sauter** : si l'huile a pas été changée depuis trop longtemps, y cogne. Arrête tout d'suite pis rajoute de l'huile, sinon une bielle passe dans l'side du block.
+
+## Paramètres
+Le son, les voix, la caméra qui brasse, les vitesses, pis **toutes les touches** : pèse su' l'action, pèse su' la touche que tu veux. Si a servait déjà, les deux s'échangent.
