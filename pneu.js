@@ -42,9 +42,9 @@ function tick(dt){if(!P)return;pose();const f=P.fl,v=Math.abs(P.v),play=mode==='
    P.vib=Math.max(P.vib,Math.min(f.n>1?.6:.2,v/(f.n>1?9:40)))}
   if(f&&f.n>1&&v>6)P.v*=Math.exp(-dt*.05)}
  // l'été, chargé, passé 60 : les pneus chauffent, pis y pètent
- if(!o&&play&&V===CAMION&&ch()&&!P.over){const x=(v*3.6-61)/20;P.pnC=clamp((P.pnC||0)+dt*(W.temp>=22&&x>0?x*.05*(1+(W.temp-25)*.06):-.014+.02*Math.min(0,x)),0,1);
-  if(P.pnC>.02&&!P.pnA&&msgT<=0){P.pnA=1;say(`Y fait ${W.temp} dehors. Chargé, reste à 60, sinon tes pneus vont chauffer`,3.4)}
-  if(P.pnC>.6&&!P.pnB){P.pnB=1;say('Ça sent l\'caoutchouc ! Ralentis en bas de 60, tes pneus vont péter',3.4)}else if(P.pnC<.3)P.pnB=0;
+ if(!o&&play&&V===CAMION&&ch()&&!P.over){const ai=window.AIRL&&AIRL.oui(),vx=ai?75:60,x=(v*3.6-vx-1)/20;P.pnC=clamp((P.pnC||0)+dt*(W.temp>=22&&x>0?x*(ai?.032:.05)*(1+(W.temp-25)*.06):-.014+.02*Math.min(0,x)),0,1);
+  if(P.pnC>.02&&!P.pnA&&msgT<=0){P.pnA=1;say(`Y fait ${W.temp} dehors. Chargé, reste à ${vx}, sinon tes pneus vont chauffer`,3.4)}
+  if(P.pnC>.6&&!P.pnB){P.pnB=1;say('Ça sent l\'caoutchouc ! Ralentis en bas de '+vx+', tes pneus vont péter',3.4)}else if(P.pnC<.3)P.pnB=0;
   if(P.pnC>=1){P.pnC=.35;P.pnB=0;shake=Math.max(shake,.5);boum();if(P.fl){P.fl.n=2;P.fl.vu=1;P.fl.c=0;garde()}else creve(1);avis('','flat');say(P.fl.n>1?'BOUM ! Un 2e pneu de pété. T\'allais trop vite pour la chaleur':'BOUM ! 120 livres d\'air qui pètent, y a trop chauffé. Arrête, lève l\'essieu avec ta chaîne',4.5)}}
  let t='',u='';if(o&&play&&v<.3){t=o.k<4?TOURP[o.k]:o.k===4?(P.fl?'Va au garage, change-le':'Remonte dans ton truck'):o.k===6?'Remonte dans ton truck':'';if(o.k<=4&&(o.k<4||P.fl))u=P.fl&&P.fl.vu?'Remonte avec ton flat':'Pas le temps, pars'}
  else if(!o&&peut())t=P.fl.pas?'Lève l\'essieu un peu':'Passe ta chaîne sur l\'essieu';

@@ -151,7 +151,7 @@ C'est rare, au volant comme dans l'animation. Arrête, débarque faire le tour, 
 
 ## L'airlift
 
-Dans « Mon camion » : la grosse suspension à l'air. Ton voyage penche moins dans les grosses courbes, ça cogne moins dans les trous pis ça pousse mieux en montant. En carrière, c'est 20 000 $, essieux compris.
+Dans « Mon camion » : la grosse suspension à l'air. Ton voyage penche moins dans les grosses courbes, ça cogne moins dans les trous pis ça pousse mieux en montant. En carrière, c'est 20 000 $, essieux compris. Tes pneus de camion pis de trailer chauffent moins : l'été, tu peux rouler à 75 chargé au lieu de 60.
 
 ## Un 2e camion
 
