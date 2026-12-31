@@ -129,7 +129,27 @@ Une fois chargé, le gars de la chargeuse te le dit : baisse le p'tit bras. La c
 
 ## Manquer sa vitesse dans une grosse côte
 
-Chargé, dans une côte de plus de 8 % (7 % l'hiver), si t'arrêtes, tu redécolles pas. Pèse sur « Viens me pousser ! » ou sur Y : la chargeuse monte en arrière de toi pis te pousse jusqu'en haut. Ou ben recule en bas, prends ton élan, pis manque pas ton coup. Se faire pousser coûte 240 $ en carrière.
+Chargé, dans une côte de plus de 8 % (7 % l'hiver), si t'arrêtes, tu redécolles pas. Pèse sur « Viens me pousser ! » ou sur Y : la chargeuse te pousse juste pour décoller, elle se tasse à côté pis elle arrête. Là, tu donnes le full. Ou ben recule en bas pis reprends ton élan. Se faire pousser coûte 240 $ en carrière.
+
+## Manquer son tour au reculons
+
+Ton trailer s'en va sur le bord en reculant ? Arrête pis appelle la chargeuse (bouton ou Y) avant d'être dans l'clos. Elle te redresse dans l'milieu du chemin, pis ça coûte rien.
+
+## Attendre la chargeuse
+
+Elle est pas toujours à côté : ça peut prendre du temps avant qu'elle arrive. En attendant, dis au CB « Camion bloque le chemin ! » (bouton ou Y), les autres vont attendre. Si tu l'dis pas, t'as un avis. « Passe l'attente » saute ce bout-là.
+
+## Parler au CB avec ton casque
+
+Pèse sur « Casque » une fois pis donne la permission à ton micro. Après, clique sur « CB » (ou Y) pis parle : « Chargé au 12 », « Camion bloque le chemin », « Viens me pousser », ou jase. Les gars te répondent. Ça prend Chrome ou Edge pis internet : c'est le navigateur qui transforme ta voix en texte, pis il l'envoie à son service pour ça. Le jeu garde rien. Ce sont les chauffeurs du jeu qui répondent, pas d'autres joueurs.
+
+Le héros s'appelle Alex ou Marceau, tu choisis en haut du menu. Tu peux écrire un autre nom dans « Mon camion ». À la radio, les gars t'appellent par ton nom.
+
+Le gaz au fond pis le moteur au boutte : grosse fumée noire par les deux pipes. Les moteurs à l'urée en font moins.
+
+## Les pneus
+
+Voyage fini, fais le tour de tes pneus avant de remonter. Si t'as un flat, tu le changes au garage. Un flat au chargement : passe ta chaîne sur l'essieu pis lève-le un peu, sinon le pneu d'à côté prend toute la charge pis t'en fais un 2e sur le même essieu.
 
 ## Nez à nez
 

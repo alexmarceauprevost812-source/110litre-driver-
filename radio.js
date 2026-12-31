@@ -1,7 +1,7 @@
 /* ---------- La jase à la radio : les chauffeurs se parlent, pis toi tu réponds ----------
    Ce qui parle du chemin (glace, trous, pont, camions) vient du vrai chemin en avant de toi. */
 window.RADIO=(()=>{
-const pige=l=>l[Math.random()*l.length|0],moi=()=>(save.nom||'').trim()||'le '+(save.num||'566'),VX=()=>window.CAR&&CAR.VX;
+const pige=l=>l[Math.random()*l.length|0],moi=()=>(save.nom||'').trim()||'Alex',VX=()=>window.CAR&&CAR.VX;
 const NOS=[112,208,317,404,421,533,612,718,845,907],vu=[];
 const camions=()=>W.ents.filter(e=>e.kind==='truck'&&!e.done),numero=e=>e.no||(e.no=NOS[(W.ents.indexOf(e)*7+(W.c.seed||W.ci|0)+(save.car&&save.car.n||0))%NOS.length]),ton=n=>.88+(n*37%10)*.055;
 /* A et B : deux gars. Une ligne : [qui, texte], qui = 0 A, 1 B, 2 toi */

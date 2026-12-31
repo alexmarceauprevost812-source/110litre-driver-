@@ -138,4 +138,4 @@ function fin(over){const box=$('carfin');box.hidden=true;$('bmenu').textContent=
  keep();box.innerHTML=t;box.hidden=false;if(!over&&!P.susp){const k='g'+((c.n-1)%LIEUX.length);ldP={logs:P.logs,log0:P.log0,m:P.m};const ap2=()=>{mode='fin';P.v=0;$('hud').hidden=true;$('menu').hidden=false;show('fin');size()};fondu(()=>save.vol?grand(1,ap2,k):film(k,1,26,ap2))}}
 const again=$('bagain').onclick;$('bagain').onclick=e=>on()?tour():again(e);
 if(on())show('pick');dessine();
-return{gcFin,grand,plan,get PL(){return PL},resume,VX,boss,recule,on,ouvre,dessine,tick,fin,filmTick,filmCam,barre,tour,suite,conduire,neuve,echange,get F(){return F},DEB}})();
+return{noir:fondu,gcFin,grand,plan,get PL(){return PL},resume,VX,boss,recule,on,ouvre,dessine,tick,fin,filmTick,filmCam,barre,tour,suite,conduire,neuve,echange,get F(){return F},DEB}})();

@@ -36,7 +36,7 @@ function tick(dt){const c=P.clos;c.t+=dt;P.v=0;P.rpm+=((P.over?0:.29)-P.rpm)*Mat
  if(c.k===0){if(c.t>9){c.t=0;say('Prends ton CB : « Chus dans l\'clos ! »',3)}return}
  if(c.k===1){if(c.r===0&&c.t>1.7){c.r=1;c.niv=!P.logs&&!c.vire;c.niv?radio(`10-4 ${nom()}, t'es vide ? Bouge pas, j'te tire de d'là`,'Niveleuse'):radio(`10-4 ${nom()}, touche à rien. ${P.logs?'La niveleuse te sortira pas chargé. ':''}J'm'en viens te ${P.logs?'vider':'sortir'}`,'Chargeur')}
   if(c.r===1&&c.t>5.4){c.r=2;const L=['T\'es-tu correct au moins ?','On attend, prends ton temps','J\'bloque le chemin, y a personne qui passe','Ça arrive à tout l\'monde, fais-toi-z-en pas'];radio(L[Math.random()*L.length|0],'Un chauffeur')}
-  if(c.t>8.4)etape(2);return}
+  if(c.t>7&&!c.la&&!c.niv){if(!ATTENTE.fait(c,dt)){c.t=7;return}c.la=1}if(c.t>8.4)etape(2);return}
  if(c.k===2){if(c.niv){roule(mix(c.s+95,c.s+13,ss(c.t/5)),-c.cote*.4);if(c.t>5.4)etape(4);return}const k=ss(c.t/5),s=mix(c.s+85,c.s-5,k),q=at(W,s,-c.cote*.6);pelle.position.set(q.x,groundH(W,q.x,q.z)+.05,q.z);pelle.rotation.set(0,-q.h+PI,0);pelle.poser(0,7,5,false);if(c.t>5.4)etape(P.logs?3:4);return}
  if(c.k===3){if(bouchee(dt,1))etape(4);return}
  if(c.k===4){const D=4.5,k=ss((c.t-1)/(D-1)),r=ss(c.t/2.4),a=c.a,d=c.de;P.over=c.vire&&r<1?P.over:0;P.tilt=d.tilt*(1-(c.vire?r:k));P.x=mix(d.x,a.x,k);P.z=mix(d.z,a.z,k);P.H=d.H+wrap(a.h-d.H)*k;P.Ht=d.Ht+wrap(a.h-d.Ht)*k;P.y=mix(d.y,a.y+.05,k);P.yt=undefined;if(c.niv){roule(c.s+13+k*9,-c.cote*.4*(1-k));if(c.t>D){remet();c.a=null;if(c.ch)c.ch.visible=false;etape(6)}return}const p=to(P.x,P.z),q=at(W,c.s-5+k*9,-c.cote*(.6+k*(hAt(W,c.s)+1.4)));pelle.position.set(q.x,groundH(W,q.x,q.z)+.05,q.z);pelle.poser(p[0],Math.min(9,p[1]),4.2,false);if(c.t>D){remet();etape(c.bois?5:6)}return}
