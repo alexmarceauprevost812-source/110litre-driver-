@@ -229,6 +229,14 @@ T'as pris le fossé, ou ben t'es viré sur le côté ? Pèse sur « Chus dans l'
 
 Le chemin le plus dur, copié à l'oeil d'un vrai trajet de nuit. Les virages pis les distances sont estimés. Après la pelle pis les buttes de terre, tu sors à gauche dans un petit chemin de terre.
 
+## Le calendrier
+
+Au garage, onglet « Calendrier ». La carrière suit les vraies saisons, sur le chemin vide, le secondaire pis le grand chemin : l'hiver du 1er décembre à la fin mars, le dégel jusqu'au 8 mai (le transport arrête), l'été, pis l'automne. Tes trois tours de la semaine sont marqués. Tu peux passer au mois suivant. En mode libre, chaque chemin garde sa saison à lui.
+
+## L'équipe de bûcheux
+
+Des fois, tu charges dans même fourche qu'eux autres : l'abatteuse coupe, le porteur sort le bois, les gars sont là avec leur pickup, pis y te parlent au CB.
+
 ## Les roules de bois
 
 Y a du bois cordé sur le bord des chemins, des arbres couchés à terre, des souches, pis un porteur qui sort ça. Huit chemins de plus : La grande coupe, Le rang des roules, Le bûcher d'hiver, La coupe de nuit, Le chemin du bouleau, Le brûlé, La plantation pis Le plateau. Accroche pas les roules.

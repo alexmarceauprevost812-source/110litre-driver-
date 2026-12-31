@@ -4,18 +4,17 @@
    ou ben y a pas de bois su' la gravelle pis le transport arrête jusqu'à temps que ça sèche.
    save.mor : n le tour, k 0 beau, 1 la spare su' la gravelle, 2 arrêté, 3 y essaye pareil ; a le chemin de gravelle, pl y mouille */
 window.MORENE=(()=>{
-const MO=[0,5],HI=[3,7],GR=[1,2,4,6];
-function voir(n){let m=save.mor;if(m&&m.n===n)return m;const N=8,l=n%N,pl=n>0&&!HI.includes(l)&&(window.PLUIE!=null?PLUIE:Math.random()<(MO.includes(l)?.45:.16));m={n,k:0,pl:pl?1:0};
+const MO=[0,5],GR=[1,2,3,4,6,7];
+function voir(n){let m=save.mor;if(m&&m.n===n)return m;if(CALEN.degel()){m={n,k:4,pl:0};save.mor=m;keep();return m}const N=8,l=n%N,au=CALEN.automne(),pl=!CALEN.hiver()&&(window.PLUIE!=null?PLUIE:n>0&&Math.random()<(MO.includes(l)?.45:.16)+(au?.08:0));m={n,k:0,pl:pl?1:0};
  if(pl&&MO.includes(l)){const r=window.MORK||(Math.random()<.62?1:2);m.k=r;if(r===1)m.a=GR[Math.random()*GR.length|0];else m.j=1+(Math.random()*3|0)}save.mor=m;keep();return m}
-const alt=n=>{const m=save.mor;return m&&m.n===n&&m.k===1?m.a:null},stop=n=>voir(n).k===2,nom=i=>CH['c'+i].nom;
-function carte(n){const m=voir(n),l=n%8;if(!m.pl)return MO.includes(l)?'<p>Chemin de morène, mais y fait sec : ça roule ben.</p>':'';
+const alt=n=>{const m=save.mor;return m&&m.n===n&&m.k===1?m.a:null},stop=n=>{const k=voir(n).k;return k===2||k===4},nom=i=>CH['c'+i].nom;
+function carte(n){const m=voir(n),l=n%8;if(m.k===4)return `<div class="ven"><b>C'est l'dégel</b><p>Le chemin est mou jusque dans l'fond. Le transport arrête, comme à chaque printemps, jusqu'au 9 mai.</p><button class="go" data-c="seche" style="width:100%">Attends la fin du dégel</button></div>`;if(CALEN.hiver())return MO.includes(l)?'<p>La morène est gelée dur, ça roule comme sur la gravelle.</p>':'';if(!m.pl)return MO.includes(l)?'<p>Chemin de morène, mais y fait sec : ça roule ben.</p>':'';
  if(m.k===1)return `<div class="ven"><b>Y mouille, pis c'est d'la morène</b><p>Chargé, tu sortirais pas d'la fauche. La 2e chargeuse est rendue su' la gravelle, y a du bois là : ${nom(m.a)}.</p><button class="alt" data-c="pareil" style="width:100%;min-height:46px">Essaye la morène pareil</button></div>`;
  if(m.k===2)return `<div class="ven"><b>Transport arrêté</b><p>Y mouille, le chemin est en morène, pis y a pas de bois su' la gravelle. On arrête jusqu'à temps que ça sèche.</p><button class="go" data-c="seche" style="width:100%">Attends que ça sèche</button></div>`;
  return m.k===3?'<p>Tu montes dans la morène sous la pluie. Rendu chargé, la chargeuse va te pousser.</p>':'<p>Y mouille, mais le chemin est en gravelle. Ça se fait, vas-y mollo.</p>'}
-function choix(a,n){const m=voir(n);if(a==='pareil'){m.k=3;keep();return''}const j=m.j||1;m.k=0;m.pl=0;keep();return `Ça a pris ${j} jour${j>1?'s':''} à sécher. Le chemin est beau, on recommence.`}
+function choix(a,n){const m=voir(n);if(a==='pareil'){m.k=3;keep();return''}if(m.k===4){CALEN.finDegel();return'Le dégel est fini, le chemin est dur. On recommence.'}const j=m.j||1;m.k=0;m.pl=0;keep();return `Ça a pris ${j} jour${j>1?'s':''} à sécher. Le chemin est beau, on recommence.`}
 /* La météo du tour, sur les trois chemins : vide, secondaire, chargé */
-const base={};
-function temps(n,l){const m=voir(n);for(const[k,i]of[['c',l],['f',l],['g',n%8]]){const c=CH[k+i],b=base[k+i]=base[k+i]||{sky:c.sky,wet:c.wet||0};c.wet=m.pl&&!c.snow?1:b.wet;c.sky=m.pl&&!c.snow?4:b.sky;if(k==='c')c.mor=MO.includes(i)?1:0}}
+function temps(n,l){const m=voir(n),j=CALEN.jour();for(const[k,i]of[['c',l],['f',l],['g',n%8]]){const c=CH[k+i];CALEN.applique(c,j,m.pl);if(k==='c')c.mor=MO.includes(i)?1:0}}
 /* Les pneus se remplissent de bouette en roulant : dans une côte, ça pogne pus. Débarque pis gratte-les. P.mbo : 0 propre, 1 plein */
 const b=$('bbou'),ET=[['Débarque, gratte tes pneus','T\'as ta barre de fer. Y en a pas loin d\'un pied dans chaque'],['Gratte les roues du truck','La bouette tombe par galettes'],['Gratte entre tes duals','Y avait une roche de pognée là-dedans, une chance'],['Embarque, décolle doucement','Tes pneus sont propres. Monte ça drette là, avant qu\'y se remplissent']];
 const mou=()=>!!(W.c.mor&&W.c.wet),cote=()=>at(W,P.s+3,0).p>.042;

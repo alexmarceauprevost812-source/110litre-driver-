@@ -20,6 +20,9 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 #cara dl{margin:0 0 10px;display:grid;gap:4px}#cara dl div{display:flex;justify-content:space-between;gap:12px}#cara dd{margin:0;font-weight:700;text-align:right}#cara .go,#cara .alt{flex:none}#cara .row .alt{flex:1}#garage .barre{opacity:.42}#gbar{color:#ffc89a;position:sticky;top:-14px;background:#1b1312;margin:0 0 10px;padding:10px;border-radius:8px}
 #heros{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}#heros span{font-weight:700;margin-right:4px}#heros button{min-height:44px;padding:0 14px;flex:0 1 auto;width:auto}#heros [aria-pressed=true]{outline:2px solid var(--hot);outline-offset:-2px}#hud #bcb.mic,#hud #bcru[aria-pressed=true],#hud #bdeb[aria-pressed=true]{background:var(--hot);color:#210f07;font-weight:700}
 .ven{border:2px solid var(--hot);border-radius:10px;padding:12px;margin:12px 0}.ven b{font-size:19px}.ven p{margin:6px 0 10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}.cal b{text-align:center;font-size:15px;opacity:.75}.cal i{font-style:normal;display:grid;place-items:center;min-height:38px;border-radius:7px;font-size:17px;font-variant-numeric:tabular-nums}.cal i[style]{background:color-mix(in srgb,var(--s) 26%,transparent)}.cal i.to{outline:2px solid var(--s);outline-offset:-2px}.cal i.fa{opacity:.55;text-decoration:line-through}.cal i.auj{background:var(--hot);color:#210f07;font-weight:700;outline:0}
+.caa{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}.caa i{font-style:normal;text-align:center;font-size:13px;padding:7px 0;border-radius:5px;background:color-mix(in srgb,var(--s) 45%,transparent)}.caa i.auj{background:var(--hot);color:#210f07;font-weight:700}.cl{display:flex;flex-wrap:wrap;gap:6px 16px}.cl span::before{content:'';display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--s);margin-right:6px;vertical-align:-1px}
+@media(max-width:560px){.caa{grid-template-columns:repeat(6,1fr)}}
 </style></head><body>
 <canvas id="c" aria-label="Vue du jeu"></canvas>
 <style>
@@ -106,7 +109,7 @@ h2{margin:0 0 8px;font-size:28px;line-height:1.05}
   <label for="sttf">Rencontres<select id="sttf"><option value="1">Y a du monde</option><option value="0">Personne, juste toi</option></select></label>
   <div class="row"><button class="alt" id="stok">Garde-le</button><button class="go" id="stgo">Roule-le</button></div><div id="stl"></div>
   <button class="alt" id="stret" style="width:100%;margin-top:10px;min-height:46px">Retour aux chemins</button></section>
- <section class="sheet" id="affaire" hidden><nav id="ong" aria-label="Mes affaires"><button data-k="caisse">Caisse</button><button data-k="pieces">Pièces</button><button data-k="flotte">Mes trucks</button><button data-k="entretien">Entretien</button><button data-k="bible">Bible</button><button data-k="chiffres">Mes chiffres</button></nav><div id="afc"></div><button class="go" id="baffok" style="width:100%;margin-top:12px">Retour aux chemins</button></section>
+ <section class="sheet" id="affaire" hidden><nav id="ong" aria-label="Mes affaires"><button data-k="caisse">Caisse</button><button data-k="pieces">Pièces</button><button data-k="flotte">Mes trucks</button><button data-k="entretien">Entretien</button><button data-k="bible">Bible</button><button data-k="chiffres">Mes chiffres</button><button data-k="calendrier">Calendrier</button></nav><div id="afc"></div><button class="go" id="baffok" style="width:100%;margin-top:12px">Retour aux chemins</button></section>
  <section class="sheet" id="fin" hidden><h2 id="ft"></h2><p id="fp"></p><dl id="fd"></dl><div id="carfin" hidden></div><div id="argent" hidden></div><button class="alt" id="baff" style="width:100%;margin-top:10px" hidden>Au garage</button><div class="row"><button class="alt" id="bmenu">Autre chemin</button><button class="go" id="bagain">Recommence</button></div></section>
 </div>
 <style>
@@ -189,6 +192,8 @@ h2{margin:0 0 8px;font-size:28px;line-height:1.05}
 <script src="garage.js"></script>
 <script src="flotte.js"></script>
 <script src="proprio.js"></script>
+<script src="calendrier.js"></script>
+<script src="equipe.js"></script>
 <script src="morene.js"></script>
 <script src="carriere.js"></script>
 <script src="atelier.js"></script>
