@@ -151,7 +151,7 @@ C'est rare, au volant comme dans l'animation. Arrête, débarque faire le tour, 
 
 ## Réparer dans l'bord du chemin
 
-L'alternateur : quand ta lumière de batterie allume, arrête-toi à bonne place : tasser la strap, 4 bolts, 2 fils. Le plus long, c'est sortir les outils. Le tuyau d'antigel : quand ça boucane blanc, c'est deux collets pis un tuyau à changer. Si t'attends trop, le moteur meurt.
+L'alternateur : quand ta lumière de batterie allume, arrête-toi à bonne place : tasser la strap, 4 bolts, 2 fils. Le plus long, c'est sortir les outils. Le joint de driveline : y peut péter en décollant chargé dans une côte, surtout si t'es pas en Low. C'est 8 bolts à changer, quinze minutes. Le tuyau d'antigel : quand ça boucane blanc, c'est deux collets pis un tuyau à changer. Si t'attends trop, le moteur meurt.
 
 ## Le chemin défonce
 
