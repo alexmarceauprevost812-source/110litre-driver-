@@ -89,6 +89,10 @@ function sortie(c,p){const st=c.step;let i0=Math.round(c.sortie/st);
  else{let b=0;p.forEach((q,i)=>{if(q.k<p[b].k-1e-6)b=i});while(b>1&&p[b-1].k<-.004)b--;i0=b}
  // où l'arc a viré d'à peu près 66 degrés : tout droit en avant, c'est le gros chemin
  let j=i0;while(j<p.length-1&&wrap(p[j].h-p[i0].h)>-1.12)j++;c.te={s:j*st,sd:1,w:c.large||c.half,len:62,fl:15,room:0,so:i0*st}}
+/* La place où tu charges : des fois plate, des fois dans une côte, des fois dans une descente. c.pch : la pente, 0 = comme le terrain.
+   Le terrain autour suit pareil : off(x,z) dit de combien */
+function pente(c,p){const d=c.pch;if(!d)return null;const st=c.step,A=(c.car?128:d>0?46:78)/st|0,F=(d>0?60:95)/st|0,N=Math.min(A+F,p.length-2),y=p.map(q=>q.y),tab=[];tab[N]=0;for(let i=N-1;i>=0;i--){const ns=(y[i+1]-y[i])/st;p[i].y=p[i+1].y-st*mix(d,ns,ss((i-A)/F));tab[i]=p[i].y-y[i]}
+ const o=p[0],sn=Math.sin(o.h),cs=Math.cos(o.h);return(x,z)=>{const u=((x-o.x)*sn-(z-o.z)*cs)/st;if(u>=N)return 0;if(u<=0)return tab[0];const i=u|0;return mix(tab[i],tab[i+1],u-i)}}
 function makeWorldPath(c){
  const p=genPath(c),mo=MOUL.oui(c);if(mo)MOUL.rallonge(c,p);if(c.sortie)sortie(c,p);const n=p.length;if(c.al){c.ech3=[];const sg=c.L+8*c.step;for(let i=0;i<n;i+=22)c.ech3.push([p[i].x,p[i].z,hStu(c,Math.min(i*c.step,sg)*(c.al.length-1)*20/sg)])}let ys=p.map(q=>natRaw(q.x,q.z,c));
  for(let r=0;r<3;r++){const w=c.win,o=ys.slice(),pre=[0];for(const y of o)pre.push(pre[pre.length-1]+y);for(let i=0;i<n;i++){const a=Math.max(0,i-w),b=Math.min(n-1,i+w);ys[i]=(pre[b+1]-pre[a])/(b-a+1)}}
@@ -99,7 +103,7 @@ function makeWorldPath(c){
  const parcs=[];if(c.rond&&c.paS&&c.paS.length)parcs.push(...c.paS.filter(s=>s<c.L-110));if(c.rond){const r=rngOf(91);if(!parcs.length)for(let s=c.car?350:210;s<c.L-150;s+=250+r()*110)parcs.push(Math.round(s));
   // les loupes se font sur le plat, pas dans la côte
   if(c.car){const Y=s=>p[clamp(Math.round(s/c.step),0,n-1)].y,pen=s=>Math.max(...[-30,-10,10,30].map(k=>Math.abs(Y(s+k+8)-Y(s+k-8))));parcs.forEach((a,i)=>{let b=a,m=1e9;for(let k=-70;k<=70;k+=10){const z=pen(a+k)+Math.abs(k)*.004;if(a+k>335&&a+k<c.L-130&&(!i||a+k-parcs[i-1]>150)&&!ponts.some(([x,y])=>a+k>x-50&&a+k<y+50)&&z<m){m=z;b=a+k}}parcs[i]=b})}
-  for(const a of parcs)for(let i=0;i<n;i++){const u=Math.abs(p[i].s-a);if(u<48&&!c.car)hv[i]+=3.9*ss((48-u)/13)}if(c.car){const y0=p[Math.round(TS0/c.step)].y;for(let i=0;i<n;i++)p[i].y=mix(y0,p[i].y,ss((Math.abs(p[i].s-TS0)-52)/95))}}if(mo)MOUL.aplat(c,p,hv);if(c.sortie){const t=c.te.s,y0=p[Math.round(t/c.step)].y;for(let i=0;i<n;i++){p[i].y=mix(y0,p[i].y,ss((Math.abs(p[i].s-t)-26)/85));if(c.large)hv[i]+=(c.large-c.half)*ss((t+6-p[i].s)/16)}}if(c.al){const m=.15*c.step,e=clamp(Math.round(c.L/c.step),0,n-1);for(let i=e-1;i>=0;i--)p[i].y=clamp(p[i].y,p[i+1].y-m,p[i+1].y+m);for(let i=e+1;i<n;i++)p[i].y=clamp(p[i].y,p[i-1].y-m,p[i-1].y+m)}return{p,amp,hash,c,hv,ponts,parcs,moul:mo?1:0,te:c.te&&Object.assign({s:TS0},c.te)};
+  for(const a of parcs)for(let i=0;i<n;i++){const u=Math.abs(p[i].s-a);if(u<48&&!c.car)hv[i]+=3.9*ss((48-u)/13)}if(c.car){const y0=p[Math.round(TS0/c.step)].y;for(let i=0;i<n;i++)p[i].y=mix(y0,p[i].y,ss((Math.abs(p[i].s-TS0)-52)/95))}}if(mo)MOUL.aplat(c,p,hv);if(c.sortie){const t=c.te.s,y0=p[Math.round(t/c.step)].y;for(let i=0;i<n;i++){p[i].y=mix(y0,p[i].y,ss((Math.abs(p[i].s-t)-26)/85));if(c.large)hv[i]+=(c.large-c.half)*ss((t+6-p[i].s)/16)}}if(c.al){const m=.15*c.step,e=clamp(Math.round(c.L/c.step),0,n-1);for(let i=e-1;i>=0;i--)p[i].y=clamp(p[i].y,p[i+1].y-m,p[i+1].y+m);for(let i=e+1;i<n;i++)p[i].y=clamp(p[i].y,p[i-1].y-m,p[i-1].y+m)}const off=pente(c,p);return{off,p,amp,hash,c,hv,ponts,parcs,moul:mo?1:0,te:c.te&&Object.assign({s:TS0},c.te)};
 }
 /* La virée : un petit T au bout du chemin. te : sd côté, w demi-largeur, len longueur, fl gueule, room place en avant. Négatif : dedans */
 const TS0=62,distT=(w,s,d)=>{const t=w.te;if(!t)return 99;const a=t.sd*d-w.c.half;if(a<-.05)return 99;const f=Math.max(0,1-a/t.fl);return Math.max(Math.abs(s-t.s)-t.w-t.fl*.8*f*f,a-t.len)};
@@ -120,7 +124,7 @@ function groundH(w,x,z,mesh){
  if(w.c.car){const q=near(w,x,z,24);if(q&&loupe(w,q.s)){const t=distL(w,q.s,q.d);if(Math.abs(q.d)>w.c.half&&t<0)return mesh?q.y-.7:q.y+.02;if(t>0&&t<6&&Math.abs(q.d)>w.c.half)return mix(q.y-(mesh?.45:.25),groundB(w,x,z,mesh),ss(t/6))}}
  return groundB(w,x,z,mesh)}
 function groundB(w,x,z,mesh){
- const c=w.c,mo=w.moul&&(w.mc||(w.mc=at(w,c.L+120,0))),gr=mo&&Math.abs(x-mo.x)<190&&Math.abs(z-mo.z)<190,q=near(w,x,z,gr?56:24),n=natRaw(x,z,c)*w.amp+noise(x,z)*1.2;
+ const c=w.c,mo=w.moul&&(w.mc||(w.mc=at(w,c.L+120,0))),gr=mo&&Math.abs(x-mo.x)<190&&Math.abs(z-mo.z)<190,q=near(w,x,z,gr?56:24),n=natRaw(x,z,c)*w.amp+noise(x,z)*1.2+(w.off?w.off(x,z):0);
  if(!q)return n;const H=w.hv[q.i],a=Math.abs(q.d);if(a>H+22)return n;
  if(a<H){if(mesh)return q.y-.7;if(H>c.half+1&&(w.moul||c.large)){const v=a/H,h=c.half;return q.y+(v<.5?mix(crown(h,0),crown(h,h*.5),v*2):mix(crown(h,h*.5),.02,v*2-1))}return q.y+crown(H,a)}let dip=0;for(const[b0,b1]of w.ponts){const m=(b0+b1)/2,f=1-ss((Math.abs(q.s-m)-8)/9);if(f>0)dip=5*f*ss((a-H)/2.5)*(1-ss((a-H-15)/7))}
  const e=H+4.6;if(a<e)return q.y-.4*Math.min(1,(a-H)/1.5)-(mesh&&a<H+1.6?.3:0)-dip;
@@ -486,6 +490,7 @@ const fall=[...Array(18)].map(()=>{const m=new T.Mesh(trailer.inst.geometry,trai
 const nuee=[...Array(120)].map(()=>{const m=new T.Sprite(new T.SpriteMaterial({map:smoothTex,transparent:true,depthWrite:false,opacity:0}));m.visible=false;return{m,t:9,L:1,v:new T.Vector3()}});
 const dust=[...Array(26)].map(()=>{const m=new T.Sprite(new T.SpriteMaterial({map:smoothTex,transparent:true,depthWrite:false,opacity:0}));m.visible=false;return{m,t:9,v:new T.Vector3()}});
 function build(ci){
+ {const c=CH[ci],h=Math.random();c.pch=window.PCH!=null?PCH:c.v!==CAMION||c.al||c.mont||c.pts||/^[fg]/.test(ci)||h<.34?0:h<.64?.047:-.055}
  disposeWorld();const c=CH[ci],A=AMB[c.sky],w=makeWorldPath(c),sc=new T.Scene(),own=[],r=rngOf(c.seed||77+ci);
  w.scene=sc;w.own=own;w.solid=new Map();w.tiles=[];w.ents=[];w.A=A;
  sc.fog=new T.Fog(A.fog,A.n,A.f);sc.background=new T.Color(A.fog);
@@ -556,7 +561,7 @@ function build(ci){
   G.position.set(m.x,m.y,m.z);G.rotation.order='YXZ';G.rotation.set(0,-m.h,0);me.rotation.x=m.p;sc.add(G);own.push(g,wg,wm);
   for(let s=a;s<=b;s+=1.4)for(const e of[-1,1]){const q=at(w,s,e*(H+.55));solidAdd(q.x,q.z,.35,2)}}
  // bouette
- w.mud=[];w.lames=[];w.niv=c.main&&!c.rond&&!c.suit&&!c.mont&&!(c.wet&&!c.stu)?[c.L*.2,c.L*.27]:null;if(c.wet||c.snow){for(let s=190;s<c.L-120;s+=85+r()*110){const e=s+26+r()*34;if(!w.ponts.some(([a,b])=>e>a-20&&s<b+20))w.mud.push([s,e])}
+ w.mud=[];w.lames=[];w.niv=c.main&&!c.rond&&!c.suit&&!c.mont&&!c.wet?[c.L*.2,c.L*.27]:null;if(c.wet||c.snow){for(let s=190;s<c.L-120;s+=85+r()*110){const e=s+26+r()*34;if(!w.ponts.some(([a,b])=>e>a-20&&s<b+20))w.mud.push([s,e])}
   const mm=new T.MeshPhongMaterial({color:c.snow?0x86a9bd:0x4a3626,shininess:c.snow?220:140,specular:c.snow?0xffffff:0xa9b6c0,transparent:true,opacity:c.snow?.62:.86,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});own.push(mm);
   for(const[a,b]of w.mud){const P=[],I=[];let n=0;for(let s=a;s<=b;s+=2,n++){const f=Math.sin((s-a)/(b-a)*PI)**.4;for(const e of[-1,-.5,0,.5,1]){const d=e*(H*.93)*f+noise(s*4,e*7)*.5*f,q=at(w,s,d);P.push(q.x,q.y+crown(H,d)+.02,q.z)}}for(let i=0;i<n-1;i++)for(let k=0;k<4;k++){const v=i*5+k;I.push(v,v+1,v+5,v+1,v+6,v+5)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();own.push(g);sc.add(new T.Mesh(g,mm))}
   if(c.snow){const bm=new T.MeshPhongMaterial({color:0xf2f6fa,shininess:8,specular:0x111418,flatShading:true});own.push(bm);const on=s=>w.ponts.some(([a,b])=>s>a-5&&s<b+5);
@@ -638,7 +643,7 @@ const pelle=(()=>{
  return G})();
 const pan=[0,1,2].map(b=>{const l=[];for(let i=b*192;i<(b+1)*192;i++)l.push([i,trailer.mats[i].elements[13]]);return l.sort((a,b)=>a[1]-b[1]).map(x=>x[0])});
 const NCH=12;
-function chargeStart(){P.d=W.c.main?2.6:0;const z=new T.Matrix4().makeScale(0,0,0);for(let i=0;i<LOGS;i++)trailer.inst.setMatrixAt(i,z);trailer.inst.instanceMatrix.needsUpdate=true;P.logs=0;P.gear=0;P.ch={t:0,n:0,out:0,fini:0};knob();W.scene.add(pelle);const q=at(W,P.s+12.6,P.d);pelle.position.set(q.x,q.y+.05,q.z);pelle.rotation.set(0,-q.h+PI,0);P.ch.q=q;if(W.c.car){const S=-(W.te?W.te.sd:1),ps=P.s-1.6,p=at(W,ps,S*7.4);Object.assign(P.ch,{ar:1,S,ps});P.arr=1;pelle.position.set(p.x,groundH(W,p.x,p.z)+.05,p.z);pelle.rotation.set(0,-p.h+(S>0?PI/2:-PI/2),0)}$('bsaute').hidden=false;W.c.car?CAR.boss('Bouge pus, première arrime en avant, pour ta traction',2.8):say('La pelle te charge, bouge pas',2.8)}
+function chargeStart(){P.d=W.c.main?2.6:0;const z=new T.Matrix4().makeScale(0,0,0);for(let i=0;i<LOGS;i++)trailer.inst.setMatrixAt(i,z);trailer.inst.instanceMatrix.needsUpdate=true;P.logs=0;P.gear=0;P.ch={t:0,n:0,out:0,fini:0};knob();W.scene.add(pelle);const q=at(W,P.s+12.6,P.d);pelle.position.set(q.x,q.y+.05,q.z);pelle.rotation.set(0,-q.h+PI,0);P.ch.q=q;if(W.c.car){const S=-(W.te?W.te.sd:1),ps=P.s-1.6,p=at(W,ps,S*7.4);Object.assign(P.ch,{ar:1,S,ps});P.arr=1;pelle.position.set(p.x,groundH(W,p.x,p.z)+.05,p.z);pelle.rotation.set(0,-p.h+(S>0?PI/2:-PI/2),0)}$('bsaute').hidden=false;W.c.car?CAR.boss('Bouge pus, première arrime en avant, pour ta traction',2.8):say('La pelle te charge'+(at(W,P.s,0).p>.035?' dans une côte, tiens tes brakes':at(W,P.s,0).p<-.03?' dans une descente, tiens tes brakes':', bouge pas'),2.8)}
 function verse(k){const b=pan[k%3],i0=(k/3|0)*48;for(let i=i0;i<i0+48;i++)trailer.inst.setMatrixAt(b[i],trailer.mats[b[i]]);trailer.inst.instanceMatrix.needsUpdate=true;P.logs+=48}
 /* .ar : la première arrime, c'est celle d'en avant : elle pèse sur les essieux du truck, ça te donne ta traction. Après, tu recules au chargeur */
 const rang=(c,j)=>c.ar?(j%4)*3+(j/4|0):j;
@@ -657,7 +662,7 @@ const piedsDe=m=>{const n=Math.max(1,Math.round(Math.abs(m)*3.281));return n>20?
 /* Dans la loupe, mais une partie du truck dépasse encore dans l'chemin : y te dit laquelle */
 function placeL(s,r){const cu=(near(W,P.x-Math.sin(P.Ht)*12,P.z+Math.cos(P.Ht)*12,24)||{d:0}).d;return cu<2.5?`Ton derrière est encore dans l'chemin ! Avance ${r>2?piedsDe(r):'un peu'}, colle à droite`:P.d<4.5?`Colle à droite, t'es ${piedsDe(4.7-P.d)} trop dans l'chemin`:r>2?`Avance encore ${piedsDe(r)}`:r<-8?`T'es rendu trop loin, recule ${piedsDe(r)}`:'Arrête dans la loupe pis attends'}
 /* Reste concentré : un truck s'en vient, la jase attend */
-function concentre(){if(!W.ents||P.vire||P.arr||P.ch||V!==CAMION||!P.run)return;P.conc=0;for(const e of W.ents){const g=e.s-P.s;if(e.kind!=='truck'||e.done||e.met||e.kind==='devant'||g<0||g>480)continue;if(e.tp&&Math.abs(e.s-e.tp)<6)continue;P.conc=1;if(!e.conc&&msgT<=0&&g>110){e.conc=1;if(e.sourd)continue;const l=W.parcs.find(a=>a>P.s+40&&a<e.s-60);say(`Reste concentré ! Truck vide au ${kmTxt(e.s)}${l&&W.c.car?`, loupe au ${kmTxt(l)}`:''}`,3)}}}
+function concentre(){if(!W.ents||P.vire||P.arr||P.ch||V!==CAMION||!P.run)return;P.conc=0;if(W.c.wet&&W.c.main&&!P.nivM&&P.t>13&&cbT<=0){P.nivM=1;cb('La niveleuse gratte pas à matin, y mouille trop. Ça ferait juste d\'la bouette')}for(const e of W.ents){const g=e.s-P.s;if(e.kind!=='truck'||e.done||e.met||e.kind==='devant'||g<0||g>480)continue;if(e.tp&&Math.abs(e.s-e.tp)<6)continue;P.conc=1;if(!e.conc&&msgT<=0&&g>110){e.conc=1;if(e.sourd)continue;const l=W.parcs.find(a=>a>P.s+40&&a<e.s-60);say(`Reste concentré ! Truck vide au ${kmTxt(e.s)}${l&&W.c.car?`, loupe au ${kmTxt(l)}`:''}`,3)}}}
 function charge(dt){
  const c=P.ch;c.t+=dt;P.rpm+=(ral()+inp.gaz*.5-P.rpm)*Math.min(1,dt*4);P.bump*=Math.exp(-dt*6);P.vib*=Math.exp(-dt*4);P.st+=((inp.kl||inp.kr?inp.kr-inp.kl:inp.stT)-P.st)*Math.min(1,dt*5);P.ay=0;
  const sg=x=>new T.Vector3(x[0],x[1],x[2]);
@@ -769,7 +774,8 @@ function step(dt){
  if(isT&&window.CLOS&&!P.over&&!P.vire&&!P.arr&&q&&!W.ponts.some(([a,b])=>P.s>a-6&&P.s<b+6)){if(Math.abs(P.d)>Hf+1.5){P.cloT=(P.cloT||0)+dt;P.v*=Math.exp(-dt*2.4);if(P.cloT>.7){CLOS.pogne(Math.sign(P.d),0);return}}else P.cloT=0}
  if(P.over){P.over+=dt;P.v*=Math.exp(-dt*2.2);const g=Math.sign(P.tilt);P.tv+=g*4.5*dt;P.tilt+=P.tv*dt;if(Math.abs(P.tilt)>1.42){if(!P.down){P.down=1;shake=1.4;snd.thud(1.4);loseLogs(110,-g)}P.tilt=g*1.42;P.tv=0}P.rpm+=(0-P.rpm)*dt*2;P.x+=Math.sin(P.H)*P.v*dt;P.z-=Math.cos(P.H)*P.v*dt;if(P.over>3.4){if(window.CLOS)CLOS.pogne(g,1,P.avB);else finish(true)}return}
  // moteur
- if(inp.fr)P.pb=Math.min(1,(P.pb||.11)+dt*(P.pb>.3?1.1:.35));else P.pb=0;const gz=P.mort?0:inp.gaz,fr=P.mort&&P.pb?P.pb*(Math.sin(P.t*24)>-.2?1.15:.2):P.pb;if(P.mort&&P.pb&&P.v>2)P.vib=Math.max(P.vib,.55);if(gz&&P.hold&&P.gear&&!inp.clu){P.hold=false;P.run=true}
+ if(inp.fr)P.pb=Math.min(1,(P.pb||.11)+dt*(P.pb>.3?1.1:.35));else P.pb=0;const gz=P.mort?0:inp.gaz,fr=P.mort&&P.pb?P.pb*(Math.sin(P.t*24)>-.2?1.15:.2):P.pb;if(P.mort&&P.pb&&P.v>2)P.vib=Math.max(P.vib,.55);if((gz||P.hold&&P.gear>=2&&P.pitch<-.03&&isT&&!save.easy&&P.cluA&&P.logs>LOGS*.4&&!fr)&&P.hold&&P.gear&&!inp.clu){P.hold=false;P.run=true}
+ P.cluA=!!inp.clu;
  if(P.run)P.t+=dt;
  if(P.fil&&P.s>P.fil&&P.v>5){P.fil=0;P.mort=1;P.fait=0;P.gear=0;P.vm=0;knob();snd.thud();shake=.4;say('Pus de courant ! Le moteur est mort. Freine, tiens ton volant !',4);cb('Le gros fil du starter a débouté',1)}
  if(V===CAMION&&!P.ch&&!P.vire&&!P.arr)roues(dt);
@@ -777,11 +783,12 @@ function step(dt){
  let a=-9.8*Math.sin(P.pitch),g=P.gear;P.sh-=dt;P.stall-=dt;let rt;leverStep(dt);g=P.gear;P.clu=inp.clu;const dec=!!inp.clu;
  const dir=g<0?-1:1;
  if(isT&&g<0&&P.hi&&gz&&!dec&&Math.abs(P.v)<2.6){P.vib=Math.max(P.vib,.1);P.gliT=(P.gliT||0)+dt;if(P.gliT>.7&&!P.gliD){P.gliD=1;P.cc=(P.cc||0)+.1;say('Ta clutch glisse un peu, c\'est pas grave',1.6)}}else if(g>=0)P.gliT=P.gliD=0;
- if(isT){const mal=gz&&g>=1&&!dec&&Math.abs(P.v)<.75&&P.logs>LOGS*.4&&P.pitch>.05&&P.stall<=0&&!(save.aux&&P.ax===0);P.brl=mal?1:0;if(mal){P.brT=(P.brT||0)+dt;if(P.brT>.8&&!P.brD){P.brD=1;P.cc=(P.cc||0)+1;say(save.aux?'Ta clutch force ! Mets ton auxiliaire sur la low pour décoller':'Ta clutch force ! Chargé dans une côte, décolle en Low',3)}}else if(Math.abs(P.v)>2)P.brD=0}
+ if(isT){const mal=gz&&g>=1&&!dec&&Math.abs(P.v)<.75&&P.logs>LOGS*.4&&P.pitch>(g>=2?.036:.05)&&P.stall<=0&&!(save.aux&&P.ax===0);const haut=gz&&g>=3&&!dec&&Math.abs(P.v)<.6&&P.logs>LOGS*.4&&P.pitch>-.022&&P.pitch<=.036&&P.stall<=0&&!save.easy;P.brl=mal&&g>=3?2:mal||haut?1:0;if(haut){P.haT=(P.haT||0)+dt;if(P.haT>.6&&!P.haD){P.haD=1;P.cc=(P.cc||0)+.6;say('Ta clutch force ! À plat, chargé, décolle en 1 ou en 2. La 3, c\'est pour les descentes',3)}}else if(Math.abs(P.v)>2)P.haD=P.haT=0;if(g>=3&&P.logs>LOGS*.4&&P.pitch<-.022&&P.v>.7&&P.v<4&&!P.gvD&&msgT<=.3){P.gvD=1;say(`Décollé en ${g}, la gravité fait le reste`,2.4)}
+  if(mal){P.brT=(P.brT||0)+dt;if(P.brT>.8&&!P.brD){P.brD=1;P.cc=(P.cc||0)+1;say(save.aux?'Ta clutch force ! Mets ton auxiliaire sur la low pour décoller':'Ta clutch force ! Chargé dans une côte, décolle en Low',3)}}else if(Math.abs(P.v)>2)P.brD=0}
  if(dec||g===0||P.sh>0||P.stall>0){rt=P.stall>0?0:Math.max(.29,g&&P.sh>0?clamp(P.v*dir/topOf(g),.29,1.05):.29+gz*.55)}
  else{const top=topOf(g),w=P.v*dir/top;rt=clamp(w,.29+gz*.12*(w<.4),1.12);
   const K=mt();let tq=isT?(w<K.b?.85:w<K.p?mix(.34,K.q,Math.pow((w-K.b)/(K.p-K.b),1.25)):mix(K.q,.84,(w-K.p)/(1-K.p))):w<.3?.85:w<.6?mix(.85,1,(w-.3)/.3):mix(1,.86,(w-.6)/.4);if(isT)tq*=TUNE[save.tune|0]*(P.chd||1);if(w>1)tq*=clamp(1-(w-1)*28,0,1);if(g>V.split&&w<(isT?K.m:.42))tq*=.45;else if(g>2&&w<.3)tq*=.6;
-  const kp=(P.pfo||1)/P.m*V.k*(isT?1+.55*(1-P.logs/LOGS):1)/top,f=Math.min(V.cap,kp);P.rp=(P.rp||0)+(gz-(P.rp||0))*Math.min(1,dt*K.r);a+=dir*gz*(isT?.6+.4*P.rp:1)*Math.min(V.cap*(g===.5?1.35:1)*(isT&&save.aux&&P.ax===0?1.25:1)/P.m*(P.pfo?.88:1),kp*tq)*(P.brl?.72:1);
+  const kp=(P.pfo||1)/P.m*V.k*(isT?1+.55*(1-P.logs/LOGS):1)/top,f=Math.min(V.cap,kp);P.rp=(P.rp||0)+(gz-(P.rp||0))*Math.min(1,dt*K.r);a+=dir*gz*(isT?.6+.4*P.rp:1)*Math.min(V.cap*(g===.5?1.35:1)*(isT&&save.aux&&P.ax===0?1.25:1)/P.m*(P.pfo?.88:1),kp*tq)*(P.brl>1?.3:P.brl?.72:1);
   if(!gz&&w>.3)a-=dir*V.eb*f*w;if(w>1)a-=dir*(w-1)*9;if(w<.28&&!fr&&!P.hold)a+=dir*.55*(.28-w)/.28;
   if(isT&&g>V.split&&w<.17&&!P.hold){P.stall=1.3;P.gear=save.easy?1:0;knob();if(P.hi)range();say("T'as étouffé ! Clutch, première, pis repars",2);snd.thud()}
   else if(!isT&&g>2&&w<.1&&!P.hold){P.stall=.9;P.gear=save.easy?1:0;knob();say("T'as étouffé ! Clutch, première, pis repars",2)}

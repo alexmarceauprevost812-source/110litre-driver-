@@ -127,6 +127,12 @@ En carrière, tu choisis : regarder l'animation du grand chemin ou le conduire t
 
 Quand tu recules ou t'avances à lui, il te dit combien de pieds y te reste : « 15 pieds… 10… 5… Woh ! Bouge pus ». Pareil au reculons dans le T. Il te dit aussi de quel bord ton derrière s'en va pis comment braquer pour te reprendre. Vide, ton truck braque pas mal plus serré que chargé.
 
+## Charger dans une côte ou une descente
+
+La place où tu charges change : des fois c'est plat, des fois c'est dans une côte, des fois dans une descente. Dans une côte, décolle en Low. Dans une descente, décolle en 3 : la gravité fait le reste. À plat, chargé, la 3 fait forcer ta clutch.
+
+Quand y mouille, la niveleuse gratte pas.
+
 ## Jaser en attendant
 
 Pendant qu'il te charge ou qu'il te vide, le gars de la chargeuse jase : une joke, sa fin de semaine, pis il te demande la tienne. Réponds avec les deux boutons (N et M), ou parle dans ton casque. Il finit sa phrase avant de te dire de reculer.
@@ -141,7 +147,7 @@ Quand un truck s'en vient, la jase à la radio arrête pis le jeu te le dit avec
 
 ## Les trois chaînes
 
-Une fois chargé, tu passes une chaîne par arrime : en avant, dans l'milieu, en arrière. Pour chacune, baisse le p'tit bras, la chaîne passe par-dessus ton bois, pis barre ton tendeur en deux coups (bouton orange, ou Entrée). Si tu pars avant d'avoir fini, tu perds du bois pis t'as un avis ; plus y te manque de chaînes, plus t'en perds. Au moulin, ôte tes trois chaînes avant de te faire vider.
+Une fois chargé, tu passes une chaîne par arrime : en avant, dans l'milieu, en arrière. Pour chacune, sors le p'tit bras en bas de ton trailer, la chargeuse passe la chaîne par-dessus ton bois, pis barre ton tendeur en deux coups (bouton orange, ou Entrée). Si tu pars avant d'avoir fini, tu perds du bois pis t'as un avis ; plus y te manque de chaînes, plus t'en perds. Au moulin, ôte tes trois chaînes avant de te faire vider.
 
 ## Manquer sa vitesse dans une grosse côte
 

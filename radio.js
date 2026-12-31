@@ -54,7 +54,7 @@ function tick(dt){if(!P||mode!=='play'||V!==CAMION)return;if(der!==P){der=P;P.jd
  if(q||!P.run||(P.jT-=dt)>0||cbT>.2)return;P.jT=15+Math.random()*13;
  const o=P,h=Math.random(),v=vrai();if(v.length&&h<.42){const[x,t]=pige(v);P.jd.push(x);dit(pige(NOS),t);return}
  if(h<.72&&demande())return;
- const L=[...JASE,...SAISON.filter(([f])=>f(W.c)).flatMap(([,l])=>[l,l])].filter(l=>!vu.slice(-14).includes(l[0][1])),l=pige(L.length?L:JASE);vu.push(l[0][1]);if(vu.length>40)vu.splice(0,20);
+ const L=[...JASE,...SAISON.filter(([f])=>f(W.c)).flatMap(([,l])=>[l,l])].filter(l=>!(W.c.wet&&/niveleuse/.test(l[0][1]))).filter(l=>!vu.slice(-14).includes(l[0][1])),l=pige(L.length?L:JASE);vu.push(l[0][1]);if(vu.length>40)vu.splice(0,20);
  const a=pige(NOS),b=pige(NOS.filter(n=>n!==a));let d=0;file=l.map(([w,t],i)=>{const r=[i?d:0,()=>P===o&&dit(w?b:a,t)];d=Math.max(2.8,t.length*.08+1.3);return r})}
 /* Celui qui s'en va se parquer te dit d'attendre, pis quand c'est beau */
 function parque(){if(!W.c.car)return;for(const e of W.ents){if(!e.rond||e.done||e.met||!e.tp)continue;const r=e.s-e.tp,g=e.s-P.s;if(g<0)continue;
