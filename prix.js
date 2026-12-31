@@ -4,7 +4,7 @@
    p : [adaptable ou courant, d'origine ou haut de gamme]. h : heures de garage (estimation).
    pose : 1 = prix déjà posé. vie : durée de vie en km (estimation pour le jeu, chemin forestier). */
 const PRIX={
- date:'29 décembre 2026',usd:1.4339,diesel:2.245,taxes:1.14975,garage:140,remorque:240,remKm:5,recup:2643,
+ date:'29 décembre 2026',usd:1.4339,diesel:2.245, /* le moulin vend moins cher que l'dépanneur : estimation */ moulin:.9,taxes:1.14975,garage:140,remorque:240,remKm:5,recup:2643,
  tonnes:49.9,
  // chiffres de jeu. Plafond d'une semaine à 2 chauffeurs : 12 tours au tonnage max, 20 000 $ de paye, 9 000 $ de fuel, 2 300 $ brut par chauffeur
  balance:172000,

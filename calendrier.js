@@ -15,7 +15,7 @@ const dit=n=>{const d=D(n);return`${JS[d.getUTCDay()]} ${d.getUTCDate()===1?'1er
 function ciel(n,pl){const s=saison(n),r=rngOf(n*13+7);r();const x=r();if(s==='hiver')return x<.36?{sky:5,snow:1}:x<.66?{sky:8,snow:1}:x<.86?{sky:7,snow:1,nuit:1}:{sky:6,snow:2};if(pl)return{sky:4,wet:1};if(s==='automne')return x<.56?{sky:0}:x<.8?{sky:3}:{sky:1,nuit:1};return x<.66?{sky:2}:x<.84?{sky:3}:{sky:1,nuit:1}}
 function chaud(n){const m=D(n).getUTCMonth(),r=rngOf(n*7+3);r();const[a,b]=[[-29,-12],[-27,-9],[-17,-3],[-2,8],[5,18],[12,27],[16,31],[14,28],[6,19],[-1,11],[-9,4],[-22,-6]][m];return Math.round(a+(b-a)*r())}
 /* Les trois chemins du tour ont la même saison */
-function applique(c,n,pl){const k=ciel(n,pl);Object.assign(c,{sky:k.sky,snow:k.snow||0,nuit:k.nuit||0,wet:k.wet||0,suit:0,chas:chasse(n)?1:0,tmp:chaud(n)})}
+function applique(c,n,pl){const k=ciel(n,pl);Object.assign(c,{sky:k.sky,snow:k.snow||0,nuit:k.nuit||0,wet:k.wet||0,suit:0,chas:chasse(n)?1:0,tmp:chaud(n),fum:window.FEU&&C()&&FEU.jour(C().n)==='fum'&&!k.wet?1:0})}
 function saute(n){const c=C();if(!c)return;c.j0+=lundi(n)+(lundi(n)<n?7:0)-lundi(jour());save.mor=null;keep()}
 function finDegel(){const y=D(jour()).getUTCFullYear();saute(Date.UTC(y,4,9)/J)}
 function mois1(){const d=D(jour());saute(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1)/J)}
@@ -30,4 +30,5 @@ function ecran(){const n=jour(),d=D(n),y=d.getUTCFullYear(),m=d.getUTCMonth(),n1
  <p>${s==='hiver'?'Le chemin est gelé dur, y a de la neige jusqu\'au dégel, vers la fin mars.':s==='degel'?'Le chemin est mou, le transport est arrêté jusqu\'au 9 mai.':s==='ete'?'Pus de neige avant décembre. Guette la chaleur de tes pneus pis la pluie sur la morène.':'Les mélèzes sont jaunes, y mouille plus souvent. La neige arrive au 1er décembre.'}${s==='automne'?chasse(n)?' <b>C\'est l\'temps d\'la chasse : surveille les pickups, y en a gros qui ont pas d\'CB.</b>':' Le temps d\'la chasse va du 15 septembre à la fin octobre.':''}</p>
  ${car?`<p>Les cases marquées, c'est tes trois tours de la semaine.</p><button class="alt" data-cal="mois" style="width:100%;min-height:46px">Passe au mois suivant</button>`:'<p>Commence une carrière, pis tes chemins vont suivre le calendrier.</p>'}`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cal]');if(!b)return;if(b.dataset.cal==='mois')mois1();else if(b.dataset.cal==='voir'){PROP.ouvre('calendrier');return}PROP.ouvre('calendrier')});
-return{chasse,jour,saison,ciel,applique,finDegel,ligne,ecran,dit,degel:()=>saison(jour())==='degel',hiver:()=>saison(jour())==='hiver',automne:()=>saison(jour())==='automne'}})();
+const attend=()=>{const c=C();if(c){c.j0+=7;keep()}};
+return{attend,temp:()=>chaud(jour()),chasse,jour,saison,ciel,applique,finDegel,ligne,ecran,dit,degel:()=>saison(jour())==='degel',hiver:()=>saison(jour())==='hiver',automne:()=>saison(jour())==='automne'}})();

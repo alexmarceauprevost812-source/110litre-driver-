@@ -393,3 +393,17 @@ Quand y fait ben frette, l'eau dans l'air gèle : l'airlift gonfle pus, les brak
 - **Une boîte avec un globe chauffant** autour des valves d'airlift : ça gèle encore des fois, mais ben moins souvent.
 
 Prix vus su'l web en décembre 2026, avant taxes : méthanol 24,99 $, valve de hauteur 139,83 $, relais R-12 77,48 $, torche au propane 60,94 $, boîte étanche 39,67 $, globe 3,99 $. En dollars US : quick release 25,15, metering 370 à 405, tuyau du rad 32,53, poulie 59,95.
+
+## La vie de chauffeur
+- **La fatigue** : la nuit pis les longues routes, tes yeux ferment tu-seuls pis l'truck tire d'un bord. Le café la cache un boutte, l'criard te réveille deux secondes, mais y a juste dormir qui l'enlève.
+- **Le camp** (carrière) : soupe, jase avec les gars, va t'coucher. Y savent c'qui t'attend demain.
+- **Le change de chauffeur** (carrière) : après ton tour, un autre embarque. Dis-y c'qui cloche, pis fais l'tour du truck quand y te l'redonne : des fois, y oublie de quoi.
+- **Le plein** : 1 200 litres dans tes deux tanks. Le moulin vend son fuel moins cher que l'dépanneur ; au relais, tu payes le prix d'la pompe.
+- **Le diesel qui fige** : au gros frette, mets d'l'antigel. Sinon, change ton filtre su'l bord du chemin.
+- **Le block heater** : branche ton truck pour la nuit, sinon y veut pas partir. Pis oublie pas ta corde en partant.
+
+## Deux nouveaux chemins
+- **Le voyage du Nord** : 420 km de montagnes, le soleil se lève pis y se couche en route. Un relais au milieu : diesel, soupe pis un lit.
+- **Le feu d'forêt** : le garde-feu t'arrête, l'avion largue son eau, pis tu passes vite. En carrière, l'été, y a des tours dans la boucane, pis des fois les bois ferment.
+
+Prix vus su'l web en décembre 2026, avant taxes : antigel à diesel 31,99 $, antigel d'urgence 19,99 $, rallonge à grand froid 56,99 $. Le diesel est à 2,245 $ du litre ; le rabais du moulin, 10 %, est une estimation.
