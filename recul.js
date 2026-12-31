@@ -4,7 +4,7 @@
 window.RECUL=(()=>{
 const b=$('brd'),dit=(t,d=3)=>window.CAR?CAR.boss(t,d):say(t,d);
 const travers=()=>{const h=at(W,P.s,0).h;return P.d-Math.sin(wrap(P.Ht-h))*9};
-const libre=()=>!P.arr&&!P.ch&&!P.clos&&!P.dc&&!P.over&&!P.pou&&!P.tp&&!P.mort&&!(P.chn&&P.chn.k<4);
+const libre=()=>!P.vp&&!P.arr&&!P.ch&&!P.clos&&!P.dc&&!P.over&&!P.pou&&!P.tp&&!P.mort&&!(P.chn&&P.chn.k<4);
 function manque(){if(P.vire)return P.vire===1&&(P.bois||0)-(P.rdB||0)>.5;return Math.abs(travers())>W.c.half-1.9||Math.abs(wrap(P.H-P.Ht))>.8}
 function appel(){if(!P||!P.rd||P.rde)return;P.v=0;P.hold=true;P.rde={k:1,t:0};b.hidden=true;cb(`J'ai manqué mon tour au reculons au ${kmTxt(P.s)}, viens me redresser avant que j'prenne l'clos`,1);P.appT=P.t}
 function tick(dt){if(!P||mode!=='play'||V!==CAMION){if(!b.hidden)b.hidden=true;return}const v=P.v,o=P.rde;

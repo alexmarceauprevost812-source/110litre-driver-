@@ -119,6 +119,8 @@ Dans le menu, « Studio : crée ton chemin ». Dessine ton chemin sur la carte, 
 
 ## Le moulin
 
+Chargé, tu conduis le grand chemin jusqu'au moulin, pis y est plus long qu'avant. Rendu là, ça travaille : les billots montent, la scie vire, les planches sortent, le loader les range. Tu peux remettre l'animation avec le bouton « Chargé, jusqu'au moulin ».
+
 Au bout du grand chemin, tu rentres dans la cour. Embarque sur la balance, à droite, pis arrête : ton poids s'affiche au tableau. Après, va te placer à côté de la grosse pelle. Elle te vide en trois bouchées.
 
 En carrière, tu choisis : regarder l'animation du grand chemin ou le conduire toi-même, vide jusqu'à la sortie du chemin secondaire, pis chargé jusqu'au moulin.
@@ -215,6 +217,8 @@ Voyage fini, fais le tour de tes pneus avant de remonter. Si t'as un flat, tu le
 
 ## Nez à nez
 
+Des fois, la loupe est trop loin : le gars vide met son devant dans l'fossé pour te donner d'la place. Passe ben à droite, tranquillement.
+
 T'es chargé, l'autre est vide : c'est lui qui recule jusqu'au parking en arrière. Il lève sa clanche pour aller plus vite. Toi aussi, sur le reculons, lève la tienne avec 2 : tu recules plus vite, pis ta clutch glisse un peu.
 
 ## Dans l'clos
@@ -232,6 +236,20 @@ Six nouveaux chemins, plus trois en carrière : Les épingles, Le serpent, Le to
 ## La côte à loader
 
 À des places, c'est trop à pic (14 %) : chargé, ton camion est pas assez fort. Le loader attend en bas. Arrête à côté de lui, prends ta 1re ou ta 1 haute, pis donne du gaz quand y te touche. Y te pousse jusqu'en haut. En 2 ou plus haut, ça monte pas. Vide, a se monte toute seule. C'est dans « Les côtes à loader », pis dans « Chemin de la grosse butte » en carrière.
+
+## Les grosses montagnes
+
+« La grosse montagne » : deux descentes de 650 mètres à 11 %, pis une épingle drette en bas. Baisse en 3 avant de descendre, mets tes 6 têtes de Jacob : y reste à 12 km/h sans toucher aux brakes. En 5 ou en 6, y s'emballe, y débarque de vitesse, tes brakes brûlent pis tu vires pas en bas. En carrière, le grand chemin chargé passe par là des fois.
+
+## Dans la virée, ça brise
+
+Ton trailer va trop loin dans l'fossé : tu peux arracher un booster de brake, une came, un pad ou une lumière d'en arrière. Répare ça à la chargeuse. Sinon, une brake arrachée fait chauffer les plaquettes, le drum casse par la chaleur pis tes brakes sont finies. Pas de pad, tu garroches des roches aux autres.
+
+Trop au fond, t'es pris : appelle, pis c'est la chargeuse ou un autre truck qui te sort avec sa chaîne. Quand la virée est ben longue, on vire à deux : l'autre est déjà dedans, place-toi à côté.
+
+## La chargeuse brise
+
+Des fois, un hose hydraulique pète sur la clame : débarque, va donner un coup de main au gars. Plus rare, son turbo lâche : tu l'embarques, pis vous allez à la chargeuse de spare, dans l'autre chemin ou à 40 km sur le grand chemin. Rendu là, suis ses ordres pour te placer.
 
 ## Les côtes
 

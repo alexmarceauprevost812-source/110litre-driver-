@@ -2,7 +2,7 @@
    Au bout du grand chemin : la barrière, la balance avec sa guérite, les rangées de billots, la grosse pelle qui te vide,
    pis le moulin : convoyeurs, copeaux, séchoirs, planches empaquetées. u : mètres passé la barrière, d : à droite du centre. */
 window.MOUL=(()=>{
-const HW=30,FIN=236,PES=44,VID=112,oui=c=>!!(c.main&&c.v===CAMION&&!c.rond&&!c.film);
+const HW=44,FIN=236,PES=44,VID=112,oui=c=>!!(c.main&&c.v===CAMION&&!c.rond&&!c.film);
 /* Le terrain : on rallonge le chemin tout droit, à plat, pis on l'élargit */
 function rallonge(c,p){const st=c.step,n=Math.round(c.L/st),e=p[n];p.length=n+1;for(let i=1;i<=(FIN+34)/st;i++)p.push({x:e.x+Math.sin(e.h)*st*i,z:e.z-Math.cos(e.h)*st*i,h:e.h,k:0})}
 function aplat(c,p,hv){const y0=p[Math.round(c.L/c.step)].y;for(let i=0;i<p.length;i++){const s=p[i].s-c.L;p[i].y=mix(p[i].y,y0,ss((s+130)/120));hv[i]+=(HW-c.half)*ss((s-3)/16)*ss((FIN+18-s)/16)}}
@@ -15,7 +15,7 @@ function bati(w,sc,own,vm,solidAdd){
  const mur=(u0,u1,d0,d1,r=1.6)=>{for(let u=u0;u<=u1;u+=r*1.5)for(const d of[d0,d1]){const q=at(w,L+u,d);solidAdd(q.x,q.z,r,1)}for(let d=d0;d<=d1;d+=r*1.5)for(const u of[u0,u1]){const q=at(w,L+u,d);solidAdd(q.x,q.z,r,1)}};
  const add=(l,m=vm)=>{const g=merge(l),k=new T.Mesh(g,m);G.add(k);own.push(g);return k};
  // la cour : gravelle, écorce pis bouette, par-dessus le chemin
- {const P=[],C=[],I=[],a=new T.Color(sn?'#dfe6ec':c.wet?'#5b4a3c':'#8d7f70'),b=new T.Color(sn?'#b9c4cd':c.wet?'#44372c':'#6b5a49'),k=new T.Color(),nx=30,nz=60;
+ {const P=[],C=[],I=[],a=new T.Color(sn?'#dfe6ec':c.wet?'#5b4a3c':'#8d7f70'),b=new T.Color(sn?'#b9c4cd':c.wet?'#44372c':'#6b5a49'),k=new T.Color(),nx=40,nz=60;
   for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const u=20+j/nz*(FIN-20),d=-HW+1+i/nx*(HW-1)*2,q=at(w,L+u,d),x=d,z=-u,H2=hAt(w,L+u),v=Math.min(1,Math.abs(d)/H2),y=v<.5?mix(crown(H,0),crown(H,H*.5),v*2):mix(crown(H,H*.5),.02,v*2-1);P.push(x,y+.03,z);const t=clamp(.5+noise(q.x*3,q.z*3)*.7+(Math.abs(Math.abs(d-2.7)-1)<1.1?.45:0),0,1);k.copy(a).lerp(b,t);C.push(k.r,k.g,k.b)}
   for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const v=j*(nx+1)+i;I.push(v,v+1,v+nx+1,v+1,v+nx+2,v+nx+1)}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();const m=new T.MeshLambertMaterial({vertexColors:true});G.add(new T.Mesh(g,m));own.push(g,m)}
@@ -38,7 +38,6 @@ function bati(w,sc,own,vm,solidAdd){
   for(const d of[-9,2,13])l.push(bx(5,5,.12,'#3a4046',d,2.5,-187.4),bx(5.3,.25,.2,'#e8b21a',d,5.1,-187.4));for(let d=-11;d<=23;d+=4.2)l.push(bx(2,.9,.12,c.nuit||c.sky===8?'#ffd98a':'#4d5f6b',d,7.2,-187.4));
   // table à billots pis convoyeur qui monte dans le moulin
   l.push(bx(5,.5,17,'#4d5257',19,2.2,-176,-.12),bx(.25,1.1,17,'#d0861f',16.4,2.7,-176,-.12),bx(.25,1.1,17,'#d0861f',21.6,2.7,-176,-.12));for(const z of[-169,-175,-181])for(const x of[17,21])l.push(bx(.3,2.4,.3,'#4d5257',x,1.1,z));
-  for(let i=0;i<9;i++)l.push([(g=>(g.rotateZ(PI/2),g))(new T.CylinderGeometry(.18,.18,4.8,6)),'#9a6e4c',19,2.75+i*.2,-169.5-i*1.7]);
   // les copeaux : convoyeur dans les airs pis la montagne
   l.push(bx(1.5,1.3,27,'#c9762a',-20,11.2,-181,.32),bx(.4,13,.4,'#4d5257',-20.7,6.4,-170),bx(.4,13,.4,'#4d5257',-19.3,6.4,-170));
   l.push([new T.ConeGeometry(9,8.5,18),sn?'#e6d3b3':'#d9b98a',-19,4,-162],[new T.ConeGeometry(5,4,14),'#caa676',-12.5,1.8,-159]);
@@ -48,15 +47,16 @@ function bati(w,sc,own,vm,solidAdd){
  // planches empaquetées, prêtes à partir
  {const l=[],rg=rngOf(17);for(let i=0;i<4;i++)for(let j=0;j<2;j++)for(let k=0;k<3;k++){const h=3-(i+j)%2;if(k<h)l.push(bx(3.6,1.05,2.2,k===h-1?'#eceae4':'#e0bd85',-7+i*4.4,.62+k*1.18,-(170+j*3.4)),bx(3.7,.1,.2,'#6b4b37',-7+i*4.4,.06+k*1.18,-(170+j*3.4)))}
   // loader jaune à fourches
-  l.push(bx(2,1.2,4.4,'#e0a01e',-2,1.6,-160),bx(1.5,1.5,1.5,'#2a343b',-2,2.9,-159.4),bx(1.6,.1,1.6,'#e0a01e',-2,3.7,-159.4),bx(1.5,.2,1.8,'#33363a',-2,.9,-163));for(const x of[-1,1])for(const z of[-158.6,-161.4])l.push([wheelG.clone(),'#1c1b1b',-2+x*1.1,.62,z]);add(l);mur(168,175,-9,8.4,1.4);mur(157.6,163,-3,-1,1)}
+  add(l);mur(168,175,-9,8.4,1.4)}
  // poteaux de lumière
  {const l=[],gl=[];for(const[u,d]of[[30,-10],[92,-9.5],[134,11],[165,10.5]]){l.push(cy(.12,.18,12,6,'#7d8388',d,6,-u),bx(2.4,.16,.3,'#7d8388',d,12,-u));for(const k of[-.9,.9])gl.push(bx(.7,.16,.5,'#fff',d+k,11.86,-u));const q=at(w,L+u,d);solidAdd(q.x,q.z,.35,1);if(c.nuit||c.sky===8)if(u===92||u===165){const p=new T.PointLight(0xffdfa8,1.5,58,1.3);p.position.set(d+(d<0?4:-4),11,-u);G.add(p)}}add(l);const m=glow(c.nuit||c.sky===8||c.sky===5?0xfff0c4:0xc9ccd0);add(gl,m);own.push(m)}
  // vapeur : cheminée et séchoirs
  const vap=[...Array(16)].map((_,i)=>{const m=new T.SpriteMaterial({map:smoothTex,color:sn?0xffffff:0xe9e4df,transparent:true,opacity:0,depthWrite:false}),s=new T.Sprite(m);G.add(s);own.push(m);return{s,m,t:i/16,x:i%4?27.5:1,y:i%4?17:5.5,z:i%4?-199:-222}});
+ window.USINE&&USINE.bati(w,G,own,vm,add,mur);
  M={G,vap,L};w.moul=1}
 function affiche(t){if(!led)return;const k=led.g.getContext('2d');k.fillStyle='#120605';k.fillRect(0,0,256,96);k.fillStyle=t==='VA-T\'EN'||t==='VAS-Y'?'#3dff6a':'#ff3a22';k.font='700 '+(t.length>6?58:70)+'px "Barlow Condensed",monospace';k.textAlign='center';k.textBaseline='middle';k.fillText(t,128,50,240);led.t.needsUpdate=true}
 /* La vapeur, à chaque image */
-function vapeur(dt){if(!M||!W||!W.moul)return;for(const v of M.vap){v.t+=dt*.16;if(v.t>1)v.t-=1;const a=v.t;v.s.position.set(v.x+a*a*7,v.y+a*13,v.z+Math.sin(a*5+v.x)*1.2);v.s.scale.setScalar(2+a*8);v.m.opacity=.55*Math.min(1,a*6)*(1-a)}}
+function vapeur(dt){window.USINE&&USINE.tick(dt);if(!M||!W||!W.moul)return;for(const v of M.vap){v.t+=dt*.16;if(v.t>1)v.t-=1;const a=v.t;v.s.position.set(v.x+a*a*7,v.y+a*13,v.z+Math.sin(a*5+v.x)*1.2);v.s.scale.setScalar(2+a*8);v.m.opacity=.55*Math.min(1,a*6)*(1-a)}}
 const dit=(t,d=3)=>{say(t,d);snd.cb();window.CAR&&CAR.VX.dit(t)};
 /* 0 on arrive, 1 pesé, 2 on se fait vider, 3 fini */
 function tick(dt){

@@ -24,7 +24,7 @@ function regarde(){if(!P.fl||P.fl.c||P.fl.vu)return false;P.fl.vu=1;garde();say(
 function peut(){return P.fl&&P.fl.vu&&!P.fl.c&&P.fl.n<2&&ch()&&mode==='play'&&!P.tp&&!P.ch&&!P.clos&&!P.dc&&!P.over&&!P.vire&&!P.arr&&!P.pou&&!(P.chn&&P.chn.k!==4)&&Math.abs(P.v)<.25}
 const TOURP=['Fais le tour de tes pneus','Donne un coup de pied dedans','Regarde en arrière','Fais l\'autre bord'];
 /* finish() passe par ici : vrai = attends, le tour est pas fini */
-function fin(over){if(!P||V!==CAMION||over||P.susp||P.tpF||mode!=='play'||P.gc===1||W.c.car&&!P.gc&&save.vol)return false;if(!P.tp){P.tp={k:0,t:0};inp.gaz=0;P.gear=0;knob();dit('Avant de remonter, regarde tes pneus',3)}return true}
+function fin(over){if(!P||V!==CAMION||over||P.susp||P.tpF||mode!=='play'||P.gc===1||W.c.car&&!P.gc&&save.volC!==0)return false;if(!P.tp){P.tp={k:0,t:0};inp.gaz=0;P.gear=0;knob();dit('Avant de remonter, regarde tes pneus',3)}return true}
 function passe(){if(!P||!P.tp)return;P.tpF=1;P.tp=null;b.hidden=n2.hidden=true;garde();finish()}
 function garage(){const f=P.fl;snd.air();const cout=window.PROP&&PROP.flat?PROP.flat(f.n):0;P.t+=30*f.n;P.fl=null;garde();const f0=P;if(window.CAR&&CAR.noir)CAR.noir(()=>{if(P===f0){pose();P.tp={k:6,t:0};say(`${f.n>1?'Deux pneus neufs':'Pneu neuf'} posé${f.n>1?'s':''} au garage${cout?`, ${espace(cout)} $`:''}`,3)}});else P.tp={k:6,t:0}}
 function clic(){if(!P||mode!=='play')return;const o=P.tp;
