@@ -64,7 +64,23 @@ const CH=[
   script:[[0,1,360],[40,110,120],[-55,90,140],[45,100,320],[-50,85,120],[60,80,110],[-35,120,120],[20,200,400]]},
  {nom:'Le chemin neuf, vide',txt:'Y vient d\'être fait, y est pas compacté. Vide, faut swinger les côtes pis descendre tes vitesses',v:CAMION,half:5.4,step:2,L:1700,slope:.13,win:24,sky:2,main:1,film:1,bout:0,vd:1,lent:8,birch:1,sw:[[330,492],[1010,1192]],poS:[800],
   al:[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.2,3.8,6.2,8.8,11.2,13.8,16.2,18.8,19.9,19.6,19.4,19.1,18.9,18.7,18.4,18.2,17.9,17.7,17.4,17.2,16.9,16.7,16.4,16.2,16.0,15.7,15.5,15.2,15.0,14.7,14.5,14.2,14.0,14.0,15.3,18.0,20.7,23.3,26.0,28.7,31.3,34.0,36.7,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0,38.0],
-  script:[[0,1,560],[40,150,60],[-30,160,480],[35,150,200],[20,200,500]]}];
+  script:[[0,1,560],[40,150,60],[-30,160,480],[35,150,200],[20,200,500]]},
+ {nom:'La grande coupe',txt:'Des roules des deux bords, du bois à terre pis des souches à perte de vue',v:CAMION,half:5,step:2,L:2300,slope:.06,win:26,sky:2,main:1,rou:3,fau:1,birch:0,
+  script:[[0,1,190],[-24,220,140],[38,150,120],[-46,120,160],[20,240,120],[52,130,150],[-34,170,130],[-28,200,140],[44,140,120],[20,200,500]]},
+ {nom:'Le rang des roules',txt:'Une seule largeur, cordé des deux bords. Rencontre les gars dans les loupes',v:CAMION,half:3.9,step:2,L:2400,slope:.075,win:20,sky:0,rond:1,rou:3,birch:0,
+  script:[[0,1,170],[32,120,130],[-44,95,120],[26,130,140],[-52,85,110],[40,100,150],[-28,130,120],[48,90,130],[-36,110,140],[30,120,130],[20,200,500]]},
+ {nom:'Le bûcher d\'hiver',txt:'Vingt en bas de zéro, d\'la neige su\' les roules, le chemin est dur comme d\'la roche',v:CAMION,half:4.8,step:2,L:2200,slope:.07,win:24,sky:5,main:1,snow:1,rou:3,fau:1,birch:1,
+  script:[[0,1,160],[42,130,110],[-30,180,140],[-48,110,120],[56,120,110],[-26,200,130],[36,150,120],[-58,100,130],[30,170,140],[20,200,500]]},
+ {nom:'La coupe de nuit',txt:'Le porteur travaille ses lumières allumées. Regarde ben entre les roules',v:CAMION,half:5,step:2,L:1900,slope:.075,win:18,sky:1,nuit:1,main:1,rou:3,fau:1,birch:1,
+  script:[[0,1,140],[-42,115,110],[38,110,120],[-30,140,100],[56,110,110],[-48,115,100],[28,150,130],[-40,110,120],[34,120,130],[20,200,500]]},
+ {nom:'Le chemin du bouleau',txt:'Dans la brume, rien que du bouleau blanc, cordé pis deboutte',v:CAMION,half:5.2,step:2,L:2200,slope:.085,win:20,sky:3,main:1,rou:2.4,es:1,bou:1,birch:1,
+  script:[[0,1,150],[50,110,110],[-38,130,120],[58,115,100],[-62,110,120],[30,160,130],[-44,110,110],[50,115,120],[-26,170,140],[20,200,500]]},
+ {nom:'Le brûlé',txt:'Le feu a passé. Rien que des chicots noirs, pis on sort le bois avant qu\'y gâche',v:CAMION,half:5.2,step:2,L:2400,slope:.095,win:26,sky:8,main:1,bru:1,rou:2,es:2,birch:0,
+  script:[[0,1,170],[-36,160,140],[58,110,110],[-28,200,160],[44,130,110],[-66,95,120],[34,160,150],[26,190,120],[-50,120,140],[20,200,500]]},
+ {nom:'La plantation',txt:'Des p\'tites épinettes en rangées, plantées drette comme des soldats',v:CAMION,half:5.4,step:2,L:2300,slope:.045,win:28,sky:2,main:1,pla:1,rou:1.4,birch:0,
+  script:[[0,1,260],[24,240,220],[-32,200,200],[40,150,180],[-24,260,220],[-34,170,180],[30,200,200],[20,200,500]]},
+ {nom:'Le plateau',txt:'En haut d\'la montagne, y a pus un arbre deboutte. Tu vois à des milles, pis ça vente',v:CAMION,half:6,step:2,L:2700,slope:.055,win:30,sky:0,main:1,fau:2,rou:1.8,birch:0,
+  script:[[0,1,300],[18,320,240],[-26,260,260],[34,190,200],[-20,300,280],[28,230,220],[-36,170,240],[20,200,500]]}];
 const noise=(x,z)=>Math.sin(x*.131+z*.071)*.5+Math.sin(x*.053-z*.117+1.3)*.3+Math.sin(x*.29+z*.23+4)*.2;
 /* Le terrain du studio suit les montagnes que t'as dessinées */
 const hStu=(c,s)=>{const a=c.al,f=clamp(s/20,0,a.length-1.001),i=f|0,t=f-i,p=a[Math.max(0,i-1)],b=a[i],q=a[i+1],d=a[Math.min(a.length-1,i+2)];return b+.5*t*(q-p+t*(2*p-5*b+4*q-d+t*(3*(b-q)+d-p)))};
@@ -514,7 +530,7 @@ const nuee=[...Array(120)].map(()=>{const m=new T.Sprite(new T.SpriteMaterial({m
 const dust=[...Array(26)].map(()=>{const m=new T.Sprite(new T.SpriteMaterial({map:smoothTex,transparent:true,depthWrite:false,opacity:0}));m.visible=false;return{m,t:9,v:new T.Vector3()}});
 function build(ci){
  {const c=CH[ci],h=Math.random();c.pch=window.PCH!=null?PCH:c.v!==CAMION||c.al||c.mont||c.pts||/^[fg]/.test(ci)||h<.34?0:h<.64?.047:-.055}
- disposeWorld();const c=CH[ci],A=c.mor?Object.assign({},AMB[c.sky],{road:c.wet?'#7d6248':'#b39a7c'}):AMB[c.sky],w=makeWorldPath(c),sc=new T.Scene(),own=[],r=rngOf(c.seed||77+ci);
+ disposeWorld();const c=CH[ci],A=c.mor?Object.assign({},AMB[c.sky],{road:c.wet?'#7d6248':'#b39a7c'}):c.bru?Object.assign({},AMB[c.sky],{moss:['#2f2c27','#4a4632']}):AMB[c.sky],w=makeWorldPath(c),sc=new T.Scene(),own=[],r=rngOf(c.seed||77+ci);
  w.scene=sc;w.own=own;w.solid=new Map();w.tiles=[];w.ents=[];w.A=A;
  sc.fog=new T.Fog(A.fog,A.n,A.f);sc.background=new T.Color(A.fog);
  const dome=new T.Mesh(new T.SphereGeometry(1000,40,20),new T.MeshBasicMaterial({map:SKY[c.sky]=SKY[c.sky]||skyTex(c.sky),side:T.BackSide,fog:false,depthWrite:false}));dome.renderOrder=-1;sc.add(dome);w.dome=dome;truck.g.refl.map=SKY[c.sky];truck.g.refl.opacity=c.nuit?.1:c.snow===2||c.wet||c.sky===3?.22:.46;truck.g.refl.needsUpdate=true;own.push(dome.geometry);
@@ -522,6 +538,7 @@ function build(ci){
  const spot=new T.SpotLight(c.nuit?0xeef6ff:0xf2f6ff,A.spot,150,.62,.75,1);sc.add(spot,spot.target);w.spot=spot;w.fill=null;if(c.v===CAMION&&(c.nuit||c.car)){w.rec=new T.PointLight(0xf2f7ff,0,34,1.2);sc.add(w.rec)}
  if(c.nuit){w.fill=new T.PointLight(0xff5a1e,.55,7,1);sc.add(w.fill);if(c.v===CAMION){w.trav=new T.PointLight(0xe4ffe2,1.15,15,1.2);sc.add(w.trav);}}
  {const so=c.nuit?2.6:[0,5,8].includes(c.sky)?1.5:0;truck.g.halo.visible=so>0;if(so&&c.v===CAMION){w.led=new T.PointLight(new T.Color(save.led),so,13,1.1);w.rouge=new T.PointLight(0xff2a10,so*.6,8,1.2);sc.add(w.led,w.rouge)}}
+ if(window.ROULES)ROULES.plan(w);
  // terrain
  const TS=48,CS=c.main?4:3.2,keys=new Set(),RD=c.nuit?72:88;
  for(let i=0;i<w.p.length;i+=6){const q=w.p[i];for(let a=Math.floor((q.x-RD)/TS);a<=Math.floor((q.x+RD)/TS);a++)for(let b=Math.floor((q.z-RD)/TS);b<=Math.floor((q.z+RD)/TS);b++)keys.add(a+','+b)}
@@ -533,14 +550,15 @@ function build(ci){
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();own.push(g);
   const m=new T.Mesh(g,tm);m.position.set(x0,0,z0);sc.add(m);
   // arbres
-  const cut=noise(x0*.33+9,z0*.4)>.24,L={spruce:[],larch:[],birch:[],bush:[],slash:[],snag:[],rock:[]};
-  const want=[['spruce',cut?5:c.trail?46:40],['larch',c.sky===0?8:1],['birch',cut?2:c.trail&&c.snow?34:c.birch?16:4],['bush',34],['slash',cut?26:3],['snag',cut?5:3],['rock',8]];
-  for(const[t,cnt]of want)for(let i=0;i<cnt;i++){const x=x0+r()*TS,z=z0+r()*TS,q=near(w,x,z,24),d=q?Math.abs(q.d):99,low=t==='bush'||t==='slash'||t==='rock';
-   if(w.moul){const Q=near(w,x,z,56);if(Q&&Q.s>c.L+1&&Math.abs(Q.d)<hAt(w,Q.s)+3)continue}if(d<(q&&(c.rond||c.large)?hAt(w,q.s):c.half)+(low?1.7:c.main?6:2.6)+r()*(low?.8:2))continue;if(q&&c.car&&distL(w,q.s,q.d)<(low?1:3))continue;if(q&&q.s<34&&d<16&&!low&&!w.te)continue;if(w.te){const Q=near(w,x,z,46);if(Q&&(distT(w,Q.s,Q.d)<(low?1.2:3)||!c.sortie&&!low&&Q.s>w.te.s+3&&Q.s<w.te.s+75&&Math.abs(Q.d)<19))continue}
-   const s=t==='rock'?.25+r()*.6:t==='bush'?.6+r()*1.1:.62+r()*.62;L[t].push([x,groundH(w,x,z)-.15,z,s,r()*7]);if(!low&&d<c.half+12)solidAdd(x,z,.3)}
+  const cut=noise(x0*.33+9,z0*.4)>(c.fau===2?-9:c.fau?-.12:.24),L={spruce:[],larch:[],birch:[],bush:[],slash:[],snag:[],rock:[]};
+  const want=c.bru?[['spruce',2],['larch',0],['birch',0],['bush',14],['slash',14],['snag',52],['rock',12]]:c.bou?[['spruce',4],['larch',2],['birch',cut?4:52],['bush',34],['slash',cut?26:4],['snag',4],['rock',7]]:c.pla?[['spruce',100],['larch',0],['birch',1],['bush',12],['slash',2],['snag',0],['rock',4]]:c.fau===2?[['spruce',2],['larch',0],['birch',1],['bush',40],['slash',36],['snag',4],['rock',16]]:[['spruce',cut?5:c.trail?46:40],['larch',c.sky===0?8:1],['birch',cut?2:c.trail&&c.snow?34:c.birch?16:4],['bush',34],['slash',cut?26:3],['snag',cut?5:3],['rock',8]];
+  for(const[t,cnt]of want)for(let i=0;i<cnt;i++){const pl=c.pla&&t==='spruce',x=pl?x0+(i%10+.5)*4.8+(r()-.5)*.5:x0+r()*TS,z=pl?z0+((i/10|0)+.5)*4.8+(r()-.5)*.4:z0+r()*TS,q=near(w,x,z,24),d=q?Math.abs(q.d):99,low=t==='bush'||t==='slash'||t==='rock';
+   if(w.moul){const Q=near(w,x,z,56);if(Q&&Q.s>c.L+1&&Math.abs(Q.d)<hAt(w,Q.s)+3)continue}if(d<(q&&(c.rond||c.large)?hAt(w,q.s):c.half)+(low?1.7:c.main?6:2.6)+r()*(low?.8:2))continue;if(q&&c.car&&distL(w,q.s,q.d)<(low?1:3))continue;if(q&&w.rou&&w.rou.length&&ROULES.ote(w,q,t))continue;if(q&&q.s<34&&d<16&&!low&&!w.te)continue;if(w.te){const Q=near(w,x,z,46);if(Q&&(distT(w,Q.s,Q.d)<(low?1.2:3)||!c.sortie&&!low&&Q.s>w.te.s+3&&Q.s<w.te.s+75&&Math.abs(Q.d)<19))continue}
+   const s=t==='rock'?.25+r()*.6:t==='bush'?.6+r()*1.1:pl?.34+r()*.09:.62+r()*.62;L[t].push([x,groundH(w,x,z)-.15,z,s,r()*7]);if(!low&&d<c.half+12)solidAdd(x,z,.3)}
   const G=c.trail&&c.snow?Object.assign({},HIV1,{spruce:HIV.spruceN}):c.snow===1?HIV1:c.snow?HIV:{spruce:spruceG,larch:larchG,birch:birchG,bush:bushG,slash:slashG,snag:snagG,rock:rockG},ms=[m];
   for(const t in L){const l=L[t];if(!l.length)continue;const im=new T.InstancedMesh(G[t],vm,l.length);im.frustumCulled=false;l.forEach(([x,y,z,s,ry],i)=>{o.position.set(x,y,z);o.rotation.set(0,ry,0);const sl=t==='spruce'?s*(.62+((i*37)%10)/22):s;o.scale.set(sl,s,sl);o.updateMatrix();im.setMatrixAt(i,o.matrix)});sc.add(im);ms.push(im);own.push(im)}
   w.tiles.push({x:x0+TS/2,z:z0+TS/2,ms})}
+ if(window.ROULES)ROULES.batir(w,sc,own,vm,solidAdd);
  // chemin
  const rm=new T.MeshPhongMaterial({map:c.snow?sTex:rTex,color:A.road,shininess:6,specular:0x111111}),H=c.half,X=[[-H-2,-1.05,-.12],[-H,.02,.0],[-H*.5,crown(H,H*.5),.25],[0,crown(H,0),.5],[H*.5,crown(H,H*.5),.75],[H,.02,1],[H+2,-1.05,1.12]];own.push(rm);
  for(let s0=0;s0<w.p.length-1;s0+=40){const P=[],U=[],I=[],e=Math.min(s0+40,w.p.length-1);for(let i=s0;i<=e;i++){const q=w.p[i],cs=Math.cos(q.h),sn=Math.sin(q.h);for(const[d0,y,u]of X){const d=d0+Math.sign(d0)*(w.hv[i]-H)*Math.min(1,Math.abs(d0)/H),dd=d+(Math.abs(d)>=H?noise(q.s*3,d*9)*.25:0);P.push(q.x+cs*dd,q.y+y,q.z+sn*dd);U.push(u,q.s/11)}}
@@ -838,7 +856,7 @@ function step(dt){
  if(isT){P.Ht+=v/(P.pv?5.6:8.5)*Math.sin(P.H-P.Ht)*dt;if(P.vire&&save.easy&&v<0&&Math.abs(P.st)<.015)P.Ht+=wrap(P.H-P.Ht)*Math.min(.12,-v*.08)*dt;const j=wrap(P.H-P.Ht);const jm=vide0()?1.36:1.15;if(Math.abs(j)>jm)P.Ht=P.H-Math.sign(j)*jm}
  if(isT&&v<-.4&&!P.arr&&P.logs>LOGS*.4){P.recC=(P.recC||0)+dt;P.v*=Math.exp(-dt*.35);if(P.recC>1.2&&!P.recD){P.recD=1;P.cc=(P.cc||0)+1;say('Reculer chargé, ça va jamais ben. Vas-y tranquille, ça force partout',2.6)}}
  // roches et arbres
- const chk=(ang,hits)=>{for(const[o,r]of hits){const px=P.x-Math.sin(ang)*o,pz=P.z+Math.cos(ang)*o;for(const e of solids(px,pz)){const dx=px-e.x,dz=pz-e.z,d=Math.hypot(dx,dz),m=r+e.r-d;if(m>0){const nx=dx/(d||1),nz=dz/(d||1);P.x+=nx*m;P.z+=nz*m;const head=Math.max(0,-(Math.sin(ang)*nx-Math.cos(ang)*nz)*Math.sign(v||1)),sp=Math.abs(P.v);if(sp>1)bang(e.rock===2?"T'as pogné le garde-fou !":e.rock?'T\'as pogné une roche !':'T\'as pogné un arbre !',1-head*.85-.06,sp>4?Math.round(sp*.6):0);else P.v*=1-head*.5}}}};
+ const chk=(ang,hits)=>{for(const[o,r]of hits){const px=P.x-Math.sin(ang)*o,pz=P.z+Math.cos(ang)*o;for(const e of solids(px,pz)){const dx=px-e.x,dz=pz-e.z,d=Math.hypot(dx,dz),m=r+e.r-d;if(m>0){const nx=dx/(d||1),nz=dz/(d||1);P.x+=nx*m;P.z+=nz*m;const head=Math.max(0,-(Math.sin(ang)*nx-Math.cos(ang)*nz)*Math.sign(v||1)),sp=Math.abs(P.v);if(sp>1)bang(e.rock===3?'T\'as accroché une roule de bois !':e.rock===2?"T'as pogné le garde-fou !":e.rock?'T\'as pogné une roche !':'T\'as pogné un arbre !',1-head*.85-.06,sp>4?Math.round(sp*.6):0);else P.v*=1-head*.5}}}};
  chk(P.H,V.hit);if(isT)chk(P.Ht,[[4,1.25],[8,1.25],[12,1.25]]);
  // règlements
  if(isT){const kh=Math.abs(v)*3.6,pt=W.ponts.find(([a,b])=>P.s>a-2&&P.s<b+2);

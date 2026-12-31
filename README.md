@@ -229,6 +229,10 @@ T'as pris le fossé, ou ben t'es viré sur le côté ? Pèse sur « Chus dans l'
 
 Le chemin le plus dur, copié à l'oeil d'un vrai trajet de nuit. Les virages pis les distances sont estimés. Après la pelle pis les buttes de terre, tu sors à gauche dans un petit chemin de terre.
 
+## Les roules de bois
+
+Y a du bois cordé sur le bord des chemins, des arbres couchés à terre, des souches, pis un porteur qui sort ça. Huit chemins de plus : La grande coupe, Le rang des roules, Le bûcher d'hiver, La coupe de nuit, Le chemin du bouleau, Le brûlé, La plantation pis Le plateau. Accroche pas les roules.
+
 ## Les détours serrés
 
 Six nouveaux chemins, plus trois en carrière : Les épingles, Le serpent, Le tour du lac, Les lacets d'la montagne, Trail du labyrinthe, Le croche. Les épingles se prennent en 5, à 27 km/h. Une pancarte jaune te montre la vitesse à prendre, pis le jeu t'avertit à temps pour freiner. À droite, prends large : ton trailer coupe.
