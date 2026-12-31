@@ -151,7 +151,7 @@ C'est rare, au volant comme dans l'animation. Arrête, débarque faire le tour, 
 
 ## Les airlifts
 
-Dans « Mon camion » : la grosse suspension à l'air avec les essieux. Un trailer de 110 000 livres en prend 2. Ton voyage penche moins dans les grosses courbes, ça cogne moins dans les trous pis ça pousse mieux en montant. L'été, tes pneus chauffent moins : tu peux rouler à 68 avec un, 75 avec deux, au lieu de 60. En carrière, c'est 20 000 $ chaque.
+Dans « Mon camion » : la grosse suspension à l'air avec les essieux. Un trailer de 110 000 livres en prend 2. Ton voyage penche moins dans les grosses courbes, ça cogne moins dans les trous pis ça pousse mieux en montant. L'été, tes pneus chauffent moins : tu peux rouler à 75 avec deux gros, à 70 avec deux moins chers, au lieu de 60. En carrière, le gros est à 20 000 $. Le moins cher est à 11 000 $ (estimation pour le jeu) : y fait la job, mais des fois une balloune perce, 340 $.
 
 ## Un 2e camion
 
