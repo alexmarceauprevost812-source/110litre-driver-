@@ -251,6 +251,16 @@ En carrière, chargé dans l'grand chemin, t'arrêtes au kilomètre 50, à peu p
 
 Ça se pose dans « Mon camion », 20 000 $ en carrière. Un bras à 4 positions su'l dash : touche Z pour monter d'un cran, Majuscule-Z pour fermer, ou le bouton à l'écran. Ça tient fort à haute vitesse, sans user tes brakes, pis presque rien à basse vitesse. Laisse pas ça longtemps : les aimants chauffent, y viennent rouges, pis y brûlent. Réparer, c'est 6 000 $ (estimation).
 
+## L'internet satellite
+
+Un p'tit plat su'l toit, 500 $ posé pis 110 $ par mois en carrière, dans « Mon camion ». C'est pas pour texter.
+
+- **Brisé dans l'bois :** appelle le garage. Y te guide pour le faire toi-même, ou y t'envoie le truck de service pour 250 $.
+- **Le groupe des chauffeurs :** le gars de la chargeuse écrit où y s'en va quand a embarque su'l fardier. Sans ça, des fois tu montes pour rien : deux heures pis du fuel de perdu.
+- En roulant, le jeu te lit les messages. Pour ouvrir l'écran, faut être arrêté.
+
+Les prix du service pis du fuel sont des estimations.
+
 ## Le calendrier
 
 Au garage, onglet « Calendrier ». La carrière suit les vraies saisons, sur le chemin vide, le secondaire pis le grand chemin : l'hiver du 1er décembre à la fin mars, le dégel jusqu'au 8 mai (le transport arrête), l'été, pis l'automne. Tes trois tours de la semaine sont marqués. Tu peux passer au mois suivant. En mode libre, chaque chemin garde sa saison à lui.
