@@ -384,3 +384,12 @@ Crinqué ou au boutte, le moteur vire pas égal à bas régime : y boite, l'aigu
 12. **Color grade** : les couleurs d'un film
 
 Dans Paramètres, « Beauté du jeu » : au boutte, moyenne, simple, ou auto (ça baisse tout seul si l'ordi force). Tout est dessiné par le code, aucune image d'ailleurs.
+
+## L'air qui gèle
+Quand y fait ben frette, l'eau dans l'air gèle : l'airlift gonfle pus, les brakes du trailer restent collées, ou ben y répondent pus.
+- **Dans l'bois** : arrête-toi. D'l'alcool dans l'air du trailer (plus long, mais ça protège les prochains voyages), ou ben la torche au propane su'a valve (vite, mais ça peut r'geler, pis tu peux brûler la hose). Jamais les deux : l'alcool prend en feu.
+- **Vide tes tinques à air** aux premiers frettes. Sinon l'eau gèle dedans, pis ça reste gelé toute l'hiver.
+- **Au garage** : nettoie les valves, change celles d'l'airlift, ou change-les toutes.
+- **Une boîte avec un globe chauffant** autour des valves d'airlift : ça gèle encore des fois, mais ben moins souvent.
+
+Prix vus su'l web en décembre 2026, avant taxes : méthanol 24,99 $, valve de hauteur 139,83 $, relais R-12 77,48 $, torche au propane 60,94 $, boîte étanche 39,67 $, globe 3,99 $. En dollars US : quick release 25,15, metering 370 à 405, tuyau du rad 32,53, poulie 59,95.

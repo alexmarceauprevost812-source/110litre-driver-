@@ -2,8 +2,10 @@
    Au garage ou brisé dans l'bois : le hood bascule en avant, tu vois ton moteur (Cummins rouge, Caterpillar jaune) pis tu changes tes pièces.
    Le hood est découpé tout seul dans n'importe quel camion. save.hood[pièce] : à quel voyage tu l'as changée ; save.hv : combien de voyages. */
 window.HOOD=(()=>{
+/* Vrais prix, vus su'l web en décembre 2026, ramenés en dollars canadiens : metering 370 à 405 $ US, tuyau du rad avec ses collets 32,53 $ US, poulie 59,95 $ US */
+const PR0={met:Math.round(387*(PRIX.usd||1.43)),tuyau:Math.round(32.53*(PRIX.usd||1.43)),poulie:Math.round(59.95*(PRIX.usd||1.43))};
 const TH=THREE,PIV=[0,1.05,-6.72],MAX=1.5;let A=null,G=null,ret='carriere';const fait=new WeakMap();
-const NOM={met:'Le metering',alt:'L\'alternateur',tuyau:'Le tuyau d\'antigel',poulie:'La poulie du fan',huile:'L\'huile pis l\'filtre'},VIS={met:4,alt:4,tuyau:2,poulie:1,huile:1},PRI={met:85,tuyau:45,poulie:120,huile:0},
+const NOM={met:'Le metering',alt:'L\'alternateur',tuyau:'Le tuyau d\'antigel',poulie:'La poulie du fan',huile:'L\'huile pis l\'filtre'},VIS={met:4,alt:4,tuyau:2,poulie:1,huile:1},PRI={met:PR0.met,tuyau:PR0.tuyau,poulie:PR0.poulie,huile:0},
  VUE={tout:[[-2.05,3.0,-6.05],[.02,1.4,-5.0]],met:[[-1.62,1.95,-5.95],[-.42,1.35,-5.2]],alt:[[-1.2,2.5,-5.15],[-.34,1.7,-5.86]],huile:[[-1.75,1.9,-6.15],[-.48,1.05,-5.7]],poulie:[[1.15,2.45,-5.2],[.26,1.72,-6.0]],tuyau:[[-1.15,2.75,-5.25],[.02,1.87,-6.1]],turbo:[[1.3,2.4,-5.5],[.45,1.45,-4.95]],inj:[[-1.2,3.2,-5.6],[0,1.8,-5.0]],eau:[[-1.2,2.4,-5.2],[.05,1.5,-5.95]],comp:[[-1.2,1.9,-5.0],[-.42,1.3,-4.4]]};
 /* Coupe chaque morceau du truck en deux : ce qui lève pis ce qui reste */
 const leve1=(x,y,z)=>y>1.03&&y<2.62&&z<-4.03&&z>-7.2&&Math.abs(x)<1.5&&!(z<-6.58&&y<1.29);

@@ -16,10 +16,10 @@ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.datas
  if(pr()&&k&&!(eu()[i]&1<<k)){const s=save.pr;if(s.cash<PR[k]){avis=`Y te manque ${espace(Math.ceil(PR[k]-s.cash))} $.`;sur='';dessine();return}if(sur!==i+'-'+k){sur=i+'-'+k;dessine();return}s.cash-=PR[k];eu()[i]|=1<<k;if(s.log){s.log.unshift(`${i?'2e':'1er'} airlift avec les essieux : ${espace(PR[k])} $`);s.log.length=Math.min(s.log.length,12)}}
  sur='';a[i]=k;if(a[1]>a[0]){a.reverse();if(pr())eu().reverse();avis=a[1]?'Le plus gros va toujours en avant : j\'les ai changés de place.':'Le premier va toujours en avant.'}save.airl=a;keep();snd.air();dessine()};
 $('bgar').addEventListener('click',()=>{sur=avis='';dessine()});dessine();
-const x=()=>{const a=T2();return(FO[a[0]]+FO[a[1]])/2};
+const x=()=>{if(window.GEL&&GEL.lift())return 0;const a=T2();return(FO[a[0]]+FO[a[1]])/2};
 const pen=()=>1-.34*x(),bos=()=>1-.45*x(),pou=()=>x()&&P.pitch>.015&&P.logs>LOGS*.3?1+.07*x():1,vite=()=>Math.round(60+15*x()),chau=()=>.05-.018*x();
 /* Le moins cher fait la job, mais des fois une balloune perce */
 function bris(sem){const n=T2().filter(k=>k===1).length;if(!n||Math.random()>1-Math.pow(1-.09*n,sem))return[];save.pr.cash-=340;return[['Balloune d\'airlift percée',-340]]}
 /* Le gros en avant du trailer lève la charge : moins de poids su'l camion, ses pneus pis ses lames durent plus longtemps */
 const poids=k=>k==='lame'||k==='pt'||k==='pd'?1-.25*FO[T2()[0]]:1;
-return{poids,dessine,pen,bos,pou,vite,chau,bris,oui:()=>x()>0}})();
+return{poids,dessine,pen,bos,pou,vite,chau,bris,oui:()=>x()>0,eu:()=>T2()[0]>0}})();
