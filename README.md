@@ -27,11 +27,11 @@ Ouvre `index.html` dans un navigateur. Garde tous les fichiers dans le même dos
 | W ou flèche du haut | Gaz |
 | S | Clutch : arrêté, pèse dessus pour rentrer une vitesse, en avant ou sur le reculons. En roulant, t'en as pas besoin |
 | A et D, ou les flèches | Tourner |
-| Flèche du bas | Frein. Un petit coup donne 10 PSI, tiens-le pour monter à 90 |
-| Espace, F ou clic sur le pommeau | Lève ou descend la clanche, basse ou haute |
+| Espace ou flèche du bas | Frein. Un petit coup donne 10 PSI, tiens-le pour monter à 90 |
+| 2, F ou clic sur le pommeau | Lève ou descend la clanche, basse ou haute |
 | Q | Descend tes vitesses. Un p'tit coup : une demie. Une seconde : une pleine. Deux secondes, ou deux coups vites : deux vitesses. Trois secondes : direct dans la bonne, de la 5e à la 1re |
 | X | Jacob : 6, 4, 2 têtes, fermé |
-| 1, 2, 3 | Jacob à 2, 4 ou 6 têtes. 0 le ferme |
+| 4, 5, 6 | Jacob à 2, 4 ou 6 têtes. 0 le ferme |
 | E | Monte une vitesse pleine |
 | Souris sur le bras | Dans la cabine, pogne le pommeau pis rentre ta vitesse. Tiens-le ferme jusqu'au fond |
 | Clic sur le bouton gris, ou V | Coupe ta vitesse en deux, comme sur une 18. Dans le garage, tu peux mettre une 13, bouton rouge : ça coupe juste en haute |
@@ -111,7 +111,7 @@ Le pont prend 172 000 livres avec les 2 béquilles à terre. Chargé, garde-les 
 
 Ce qui compte le plus sur le chantier, c'est la sécurité : 30 km/h sur les ponts. À 37, c'est deux semaines off sans paye.
 
-Sur un ordinateur, y a pas de pédales à l'écran : gaz avec la flèche du haut, frein avec la flèche du bas, clutch avec S. Sur un téléphone, elles sont en bas à droite, pis tu tournes en glissant ton doigt sur le volant. Tu peux changer ça dans le garage.
+Sur un ordinateur, y a pas de pédales à l'écran : gaz avec la flèche du haut, frein avec Espace ou la flèche du bas, clutch avec S. Sur un téléphone, elles sont en bas à droite, pis tu tournes en glissant ton doigt sur le volant. Tu peux changer ça dans le garage.
 
 ## Le studio de chemins
 
@@ -213,7 +213,7 @@ Voyage fini, fais le tour de tes pneus avant de remonter. Si t'as un flat, tu le
 
 ## Nez à nez
 
-T'es chargé, l'autre est vide : c'est lui qui recule jusqu'au parking en arrière. Il lève sa clanche pour aller plus vite. Toi aussi, sur le reculons, lève la tienne avec Espace : tu recules plus vite, pis ta clutch glisse un peu.
+T'es chargé, l'autre est vide : c'est lui qui recule jusqu'au parking en arrière. Il lève sa clanche pour aller plus vite. Toi aussi, sur le reculons, lève la tienne avec 2 : tu recules plus vite, pis ta clutch glisse un peu.
 
 ## Dans l'clos
 
