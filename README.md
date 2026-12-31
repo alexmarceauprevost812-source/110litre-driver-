@@ -269,6 +269,8 @@ Les wipers partent tout seuls quand la vitre se salit ou quand y mouille. La sal
 
 L'hiver, touche K ou le bouton « Chaleur » : aux pieds, dans la vitre, ou les deux. Rien que aux pieds, la neige colle pis ta vitre givre à partir des bords. Rien que dans la vitre, tu finis par te geler les pieds. D'habitude, c'est les deux.
 
+La neige qui fond fait de l'eau, pis l'eau gèle su' les wipers. Pleins de glace, y laissent des barres d'eau pis tu vois mal. Arrête à bonne place, pis pèse sur « Fais claquer tes wipers ».
+
 ## Le calendrier
 
 Au garage, onglet « Calendrier ». La carrière suit les vraies saisons, sur le chemin vide, le secondaire pis le grand chemin : l'hiver du 1er décembre à la fin mars, le dégel jusqu'au 8 mai (le transport arrête), l'été, pis l'automne. Tes trois tours de la semaine sont marqués. Tu peux passer au mois suivant. En mode libre, chaque chemin garde sa saison à lui.
