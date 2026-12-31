@@ -225,6 +225,14 @@ T'as pris le fossé, ou ben t'es viré sur le côté ? Pèse sur « Chus dans l'
 
 Le chemin le plus dur, copié à l'oeil d'un vrai trajet de nuit. Les virages pis les distances sont estimés. Après la pelle pis les buttes de terre, tu sors à gauche dans un petit chemin de terre.
 
+## Les détours serrés
+
+Six nouveaux chemins, plus trois en carrière : Les épingles, Le serpent, Le tour du lac, Les lacets d'la montagne, Trail du labyrinthe, Le croche. Les épingles se prennent en 5, à 27 km/h. Une pancarte jaune te montre la vitesse à prendre, pis le jeu t'avertit à temps pour freiner. À droite, prends large : ton trailer coupe.
+
+## La côte à loader
+
+À des places, c'est trop à pic (14 %) : chargé, ton camion est pas assez fort. Le loader attend en bas. Arrête à côté de lui, prends ta 1re ou ta 1 haute, pis donne du gaz quand y te touche. Y te pousse jusqu'en haut. En 2 ou plus haut, ça monte pas. Vide, a se monte toute seule. C'est dans « Les côtes à loader », pis dans « Chemin de la grosse butte » en carrière.
+
 ## Les côtes
 
 La carte montre le profil des 500 mètres en avant : orange, ça monte. Rouge, ça monte en masse.

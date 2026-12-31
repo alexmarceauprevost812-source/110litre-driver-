@@ -10,8 +10,11 @@ const LIEUX=[[0,'Chemin de coupe du 42',[[0,1,170],[26,110,90],[-40,85,100],[34,
  [3,'Chemin du lac, dans la brume',[[0,1,170],[-32,100,90],[44,80,100],[-26,120,90],[-38,90,110],[50,75,80],[-30,110,120],[36,90,90],[-46,80,100],[22,200,400]]],
  [8,'Chemin du nord, au petit jour',[[0,1,170],[30,95,100],[36,85,90],[-48,80,100],[28,115,110],[-34,95,90],[42,85,100],[-26,120,110],[38,90,90],[20,200,400]]],
  [5,'Chemin d\'hiver, en pleine nuit',[[0,1,170],[30,110,90],[-36,90,100],[28,120,100],[-44,85,100],[38,95,90],[-28,110,110],[42,85,90],[-30,100,100],[22,200,400]],{sky:7,nuit:1}],
+ [0,'Chemin des épingles',[[0,1,190],[30,110,110],[-115,26,130],[100,27,140],[-40,80,120],[120,26,140],[-105,27,130],[35,100,130],[-90,29,130],[110,26,140],[-30,110,120],[20,200,400]],{serre:1}],
+ [3,'Chemin du p\'tit serpent',[[0,1,190],[-55,45,80],[80,32,90],[-85,30,110],[60,38,100],[-95,28,120],[75,32,100],[-60,40,110],[90,29,120],[-70,34,110],[45,60,120],[20,200,400]],{serre:1}],
+ [2,'Chemin de la grosse butte',[[0,1,190],[35,100,120],[-110,27,150],[45,90,120],[95,28,260],[-120,26,150],[30,110,120],[-85,30,140],[105,27,150],[20,200,400]],{serre:1,cal:1,main:1,trail:0,gates:0,v:CAMION,step:2,win:24,half:5.6,L:2600,slope:.08}],
  [5,'Chemin d\'hiver, une largeur',[[0,1,170],[-28,110,100],[38,90,90],[-42,85,110],[30,105,90],[34,95,100],[-50,80,90],[26,120,110],[-32,100,90],[20,200,400]]]];
-LIEUX.forEach(([k,nom,script,plus],i)=>{const B=Object.assign({},CH[k],plus);CH['c'+i]=Object.assign({},B,{nom,txt:'Une seule largeur',rond:1,car:1,main:0,suit:0,wet:0,half:3.9,L:2100,ech:10000/2100,slope:.1,win:20,seed:905+i*7,script});
+LIEUX.forEach(([k,nom,script,plus],i)=>{const B=Object.assign({},CH[k],plus);CH['c'+i]=Object.assign({},B,{nom,txt:'Une seule largeur',rond:1,car:1,main:0,suit:0,wet:0,half:3.9,L:2100,ech:10000/2100,slope:plus&&plus.serre?.085:.1,win:20,seed:905+i*7,script});
  CH['f'+i]=Object.assign({},B,{film:1,nom:'Grand chemin, vide',bout:1,sortie:B.L-75,ech:60000/B.L,suit:0,seed:300+i});CH['g'+i]=Object.assign({},B,{nom:'Grand chemin, chargé',ech:60000/B.L,suit:0,seed:300+i})});
 const C=()=>save.car,on=()=>!!(C()&&C().on),lieu=()=>C().n%LIEUX.length;
 let F=null,cash0=0;

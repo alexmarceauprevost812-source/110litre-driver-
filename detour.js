@@ -1,0 +1,13 @@
+/* ---------- Les détours serrés ----------
+   Une pancarte jaune avant chaque épingle, avec la vitesse pour la prendre. La 5e, c'est 27 km/h : un détour de 23 mètres de rayon */
+window.DETOUR=(()=>{
+const TX={},KM=[3,7,12,20,27,36,55];
+function tex(g,v){const k=g+(v>0?'d':'g');if(TX[k])return TX[k];const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.translate(128,128);x.save();x.rotate(PI/4);x.fillStyle='#17150f';x.fillRect(-88,-88,176,176);x.fillStyle='#ffc21f';x.fillRect(-80,-80,160,160);x.restore();
+ x.save();x.scale(v>0?1:-1,1);x.strokeStyle='#17150f';x.lineWidth=17;x.lineCap='butt';x.beginPath();x.moveTo(-26,42);x.lineTo(-26,-24);x.arc(2,-24,28,PI,2*PI);x.lineTo(30,4);x.stroke();x.fillStyle='#17150f';x.beginPath();x.moveTo(8,2);x.lineTo(52,2);x.lineTo(30,32);x.fill();x.restore();
+ x.fillStyle='#17150f';x.font='700 38px system-ui,sans-serif';x.textAlign='center';x.fillText(g+'e',0,84);const t=new T.CanvasTexture(c);t.anisotropy=4;return TX[k]=t}
+function batir(){W.det=[];if(W.c.v!==CAMION)return;const p=W.p,st=W.c.step;let a=null,m=0,sg=0,to=0;
+ for(let i=20;i<p.length&&i*st<W.c.L;i++){const k=p[i].k,s=Math.abs(k)>.0265&&(!a||Math.sign(k)===sg);if(s){if(!a){a=i;m=0;to=0;sg=Math.sign(k)}m=Math.max(m,Math.abs(k));to+=Math.abs(k)*st}else if(a){if(to>.6){const v=Math.sqrt(2.75/m)*3.6;let g=1;for(let j=0;j<KM.length;j++)if(KM[j]<=v)g=j+1;W.det.push({a:a*st,b:i*st,v:sg,g:Math.max(3,g),deg:Math.round(to*57.3)})}a=Math.abs(k)>.0265?i:null;if(a){sg=Math.sign(k);m=0;to=0}}}
+ if(!W.det.length)return;const po=new T.CylinderGeometry(.05,.05,2.6,6),pm=new T.MeshLambertMaterial({color:0x8b8f92}),pl=new T.PlaneGeometry(1.7,1.7);W.own.push(po,pm,pl);
+ W.det.forEach((q,i)=>{const s=Math.max(12,q.a-62,i?W.det[i-1].b+4:0),e=at(W,s,(hAt(W,s)+1.5)),y=groundH(W,e.x,e.z),G=new T.Group(),mt=new T.MeshBasicMaterial({map:tex(q.g,q.v),transparent:true,color:W.c.nuit?0xb9b9b9:0xffffff});W.own.push(mt);const t=new T.Mesh(po,pm);t.position.y=1.3;const f=new T.Mesh(pl,mt);f.position.set(0,2.9,.07);G.add(t,f);G.position.set(e.x,y,e.z);G.rotation.y=-e.h;W.scene.add(G);if(typeof solidAdd==='function')0})}
+function tick(){if(!P||mode!=='play'||V!==CAMION||!W.det||P.over||P.clos||P.vire||P.arr)return;for(const q of W.det){const g=q.a-P.s;if(q.P===P||g<-5)continue;if(g>210)break;const v=P.v,vi=KM[q.g-1]/3.6,br=Math.max(0,v*v-vi*vi)/2.1+38;if(g<br&&v>vi*.85){q.P=P;if(msgT<1.2)say(`${q.deg>115?'Épingle':'Détour ben serré'} à ${q.v>0?'droite':'gauche'} ! En ${q.g}, ${KM[q.g-1]} km/h${q.v>0&&P.logs>LOGS*.3?'. Prends large, ton trailer coupe':''}`,2.8)}break}}
+return{batir,tick}})();
