@@ -508,7 +508,7 @@ const COUL=[0x7d1f1a,0x2c4560,0xa3161b,0xe8e6df,0x17181c,0x1f5a38,0xd9a21b,0x5b2
 let sac=[];
 function autre(r,own,ld,sceau){
  if(!sac.length)sac=COUL.map(c=>[r(),c]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
- const m=r()*3|0,t=MODS2[m](false),tr=makeTrailer(false),g=new T.Group(),c=sac.pop(),lu=glow(LUM[r()*LUM.length|0]);own.push(lu);g.add(t.g,tr.g);
+ const m=r()*3|0,t=MODS2[m](false),tr=makeTrailer(false),g=new T.Group(),c=sac.pop(),lu=glow(LUM[r()*LUM.length|0]);own.push(lu);g.add(t.g,tr.g);if(window.SAT)SAT.pose(t,m);
  t.g.traverse(o=>{if(o.material&&o.material.isMeshPhongMaterial&&!o.material.vertexColors&&BASE.includes(o.material.color.getHex()))o.material.color.setHex(c);if(o.isInstancedMesh||o.material===amberM)o.material=lu});
  const tc=r()<.35?c:COUL[r()*COUL.length|0];tr.g.traverse(o=>{if(o.material&&o.material.isMeshLambertMaterial&&o.material.color.getHex()===0x8a2420)o.material.color.setHex(tc);if(o.material===amberM)o.material=lu});
  if(ld){const n=LOGS*(.82+r()*.18)|0,b=.82+r()*.4,q=new T.InstancedMesh(trailer.inst.geometry,trailer.inst.material,n);q.frustumCulled=false;for(let k=0;k<n;k++){q.setMatrixAt(k,trailer.mats[k]);trailer.inst.getColorAt(k,col);if(sceau&&(k*7)%5<3)col.setRGB(1.5,1.75,2.1);else col.multiplyScalar(b);q.setColorAt(k,col)}tr.g.add(q);own.push(q)}

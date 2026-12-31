@@ -4,11 +4,16 @@
    save.sat : 1 posé. save.mv : {n le tour, to le nouveau chemin, vu}. L'écran s'ouvre juste arrêté ; en roulant, y te lit l'message */
 window.SAT=(()=>{
 const PRX=500,MOIS=110,SERV=250,FUEL=165,box=$('sati'),b=$('bsat'),pn=$('satp'),bg=$('bgarage'),pr=()=>window.PROP&&PROP.on&&PROP.on()&&window.CAR&&CAR.on&&CAR.on(),oui=()=>!!save.sat,hz=a=>a[Math.random()*a.length|0],esc=t=>t.replace(/[<>&]/g,'');
+if(save.sat==null)save.sat=save.car&&save.car.on?0:1;
 let sur=0,note='',ouv=0,neuf=0,L=[];
-/* Le petit plat blanc su'l toit d'la cabine */
-const plat=new T.Mesh(merge([bx(.62,.05,.5,'#f1f2f3',.45,0,0,.1),bx(.5,.06,.36,'#8c9196',.45,-.05,0)]),ph({shininess:40,specular:0x555555}));plat.position.set(0,4.62,-2.75);truck.g.add(plat);let md=null;
-/* Chaque modèle a son toit : on le cherche par en haut */
-function toit(){if(plat.parent!==truck.g){truck.g.add(plat);md=null}const k=(save.mod|0)+'-'+(save.fan|0);if(k===md||!truck.cab)return;md=k;const cv=truck.cab.visible;truck.cab.visible=true;truck.g.updateMatrixWorld(true);const rc=new T.Raycaster();let y=-1;for(const[x,z]of[[.45,-2.65],[.2,-2.85],[.7,-2.5]]){const a=truck.g.localToWorld(new T.Vector3(x,9,z)),d=truck.g.localToWorld(new T.Vector3(x,8,z)).sub(a).normalize();rc.set(a,d);const h=rc.intersectObject(truck.cab,true).find(h=>h.object!==plat&&h.object.visible&&!h.object.isSprite);if(h)y=Math.max(y,truck.g.worldToLocal(h.point.clone()).y)}truck.cab.visible=cv;if(y>2)plat.position.y=y+.16}
+/* Le plat blanc, ben en haut su'l toit, dans l'milieu. Tous les trucks en ont un : le tien quand tu l'as posé, les autres chauffeurs toujours */
+const pg=merge([bx(.78,.055,.6,'#f4f5f6',0,.17,0,.1),bx(.7,.03,.52,'#d5d9dc',0,.135,0,.1),bx(.1,.3,.1,'#6d7277',0,-.02,0),bx(.34,.03,.3,'#6d7277',0,.012,0)]),pm=ph({vertexColors:true,shininess:46,specular:0x666666}),plat=new T.Mesh(pg,pm),YT={};let md=null;
+/* Chaque modèle a son toit : on le cherche par en haut. g le truck, c sa cabine */
+function haut(g,c,sauf){const v=c.visible;c.visible=true;g.updateMatrixWorld(true);const rc=new T.Raycaster(),r=[];for(const z of[-3.3,-3,-2.7,-2.4])for(const x of[-.3,0,.3]){const a=g.localToWorld(new T.Vector3(x,9,z)),d=g.localToWorld(new T.Vector3(x,8,z)).sub(a).normalize();rc.set(a,d);const h=rc.intersectObject(c,true).find(h=>h.object!==sauf&&h.object.visible&&!h.object.isSprite&&!h.object.isInstancedMesh);if(h)r.push([z,g.worldToLocal(h.point.clone()).y])}c.visible=v;
+ let best=[-2.75,4.6],sc=-1e9;for(const z of[-3.15,-2.85,-2.55]){const q=r.filter(p=>Math.abs(p[0]-z)<.5).map(p=>p[1]);if(q.length<6)continue;const m=Math.max(...q),s=m-(m-Math.min(...q))*2;if(s>sc){sc=s;best=[z,m+.13]}}return best}
+function toit(){const k=(save.mod|0)+'';if(plat.parent===truck.g&&k===md||!truck.cab)return;truck.g.add(plat);md=k;const[z,y]=haut(truck.g,truck.cab,plat);plat.position.set(0,y,z)}
+/* Les autres chauffeurs : t le truck, m son modèle */
+function pose(t,m){if(!t.cab)return;const q=YT[m]=YT[m]||haut(t.g,t.cab),p=new T.Mesh(pg,pm);p.position.set(0,q[1],q[0]);t.g.add(p)}
 /* ---------- Le groupe ---------- */
 const nom=i=>CH['c'+i].nom,QUI='Le gars de la chargeuse';
 function voir(n){let m=save.mv;if(m&&m.n===n)return m;m={n};const k=window.MORENE&&save.mor&&save.mor.n===n?save.mor.k:0,l=n%8;if(n>1&&!k&&(window.MVT!=null?MVT:Math.random()<.24)){m.to=(l+1+(Math.random()*6|0))%8;m.vu=0}m.t=Math.random()*3|0;save.mv=m;keep();return m}
@@ -47,4 +52,4 @@ box.onclick=e=>{const q=e.target.closest('button');if(!q)return;note='';if(q.dat
 $('bgar').addEventListener('click',()=>{sur=0;note='';dessine()});dessine();
 const pc=new T.Vector3(),pl=new T.Vector3();
 function camera(){const o=P&&P.gr;if(!o||!(o.k===3&&o.t>4||o.k===4))return false;const w=cam.aspect<1?1.4:1,e=at(W,P.s-33*w,P.d-9*w),l=at(W,P.s-14,P.d);pc.set(e.x,Math.max(groundH(W,e.x,e.z)+4,e.y+5.5*w),e.z);pl.set(l.x,l.y+1.4,l.z);cam.up.set(0,1,0);cam.position.copy(pc);cam.lookAt(pl);cSnap=true;return true}
-return{camera,alt,rate,carte,voir,frais,tick,msg,oui}})();
+return{pose,camera,alt,rate,carte,voir,frais,tick,msg,oui}})();
