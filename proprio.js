@@ -64,6 +64,7 @@ const sansU=()=>{if(save.mot==='ure')return;const s=S();for(const k of['dpf','no
 function turbo(){if(!T)return;S().b.turbo=1;S().e.turbo[0]=0;choc('turbo');keep()}
 function fil(){if(T)T.dep+=FILPRIX}
 function roue(tire){if(!T)return;const e=S().e.pr;T.dep+=JANTE*(tire?1:2);e[0]=Math.max(3,e[0]-25);keep()}
+function alt(){const k='alt',c=PC(k).p[0]*PRIX.taxes;if(!on())return 0;if(T)T.dep+=c;else S().cash-=c;S().e[k][0]=100;S().b[k]=0;keep();return Math.round(c)}
 function flat(n){const c=(PC('pr').p[0]/12+PRIX.garage/2)*n*PRIX.taxes;if(!on())return 0;if(T)T.dep+=c;else S().cash-=c;keep();return Math.round(c)}
 function clos(v){if(T){T.dep+=v?PRIX.recup:PRIX.remorque;if(v)T.vir=1}}
 function depanne(){if(T){T.dep+=PRIX.remorque;}}
@@ -142,5 +143,5 @@ $('affaire').addEventListener('click',e=>{if(GAR.G){GAR.clic(e);return}const b=e
  else if(a==='vend'){if(confirme==='vend'){confirme='';S().camion=null;S().fail=0;keep();dessine();$('affaire').scrollTop=0}else{confirme='vend';dessine();$('affaire').scrollTop=y}}bouton()});
 $('affaire').addEventListener('change',e=>{const t=e.target,v=parseFloat(t.value);if(t.dataset.r==='sect'){const q=PRIX.secteurs[t.value];Object.assign(S().r,{sect:t.value,tour:q.tour,litres:q.litres});keep();dessine();return}if(t.dataset.mp){if(v>0)S().mp[t.dataset.mp]=v;else delete S().mp[t.dataset.mp]}else if(t.dataset.r){const k=t.dataset.r,ok=v>=0&&isFinite(v)&&(k==='chauf'||v>0);if(ok)S().r[k]=k==='km'?clamp(v,1,1500):v;const y=$('affaire').scrollTop;dessine();$('affaire').scrollTop=y}keep()});
 $('bprop').onclick=()=>{if(S()&&S().camion!=null&&!S().on){S().on=1;keep()}ouvre('caisse')};$('baffok').onclick=()=>{show('pick');list()};$('baff').onclick=()=>ouvre(PIECES.some(p=>S().b[p.k])?'pieces':ENTRETIEN.some(x=>ratio(x)>=1)?'entretien':'caisse');
-return{flat,carriere(){achete(1);const s=S();s.passe='normal';s.vu=1;s.r.ryth=4;keep()},on,fil,turbo,rock,debut,tick,fin,bloque,bouton,roue,depanne,clos,ouvre,ratio,get T(){return T}}})();
+return{flat,alt,carriere(){achete(1);const s=S();s.passe='normal';s.vu=1;s.r.ryth=4;keep()},on,fil,turbo,rock,debut,tick,fin,bloque,bouton,roue,depanne,clos,ouvre,ratio,get T(){return T}}})();
 PROP.bouton();

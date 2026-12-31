@@ -20,7 +20,7 @@ const VX=(()=>{const S=window.speechSynthesis,ok=!!(S&&window.SpeechSynthesisUtt
  const cherche=()=>{if(!ok)return;const l=S.getVoices().filter(x=>/^fr/i.test(x.lang)),n=x=>(/ca/i.test(x.lang.slice(3))?4:0)+(/claude|antoine|jean|thierry|nicolas|thomas|henri|male|homme/i.test(x.name)&&!/female/i.test(x.name)?2:0)+(x.localService?1:0);v=l.sort((a,b)=>n(b)-n(a))[0]||null};if(ok){cherche();S.addEventListener&&S.addEventListener('voiceschanged',cherche)}
  const mots=t=>t.replace(/Chus/g,"J'suis").replace(/chus/g,"j'suis").replace(/\bpis\b/g,'pi').replace(/Woh/g,'Wo').replace(/[«»]/g,'').replace(/(\d),(\d)/g,'$1 virgule $2'),non=()=>!ok||save.muet;
  return{ok,get v(){return v},prete(){if(non())return;const u=new SpeechSynthesisUtterance(' ');u.volume=0;S.speak(u)},
-  dit(t,ton=.78,vite=1.08,force=1){if(non()||document.hidden)return;if(force)S.cancel();else if(S.speaking||S.pending)return;const u=new SpeechSynthesisUtterance(mots(t));u.lang=v?v.lang:'fr-CA';if(v)u.voice=v;u.pitch=ton;u.rate=vite;u.volume=1;S.speak(u)},stop(){ok&&S.cancel()}}})();
+  dit(t,ton=.78,vite=1.08,force=1){if(non()||document.hidden||P&&P.cbM&&mode==='play'&&!P.ch&&!P.arr&&!P.dc)return;if(force)S.cancel();else if(S.speaking||S.pending)return;const u=new SpeechSynthesisUtterance(mots(t));u.lang=v?v.lang:'fr-CA';if(v)u.voice=v;u.pitch=ton;u.rate=vite;u.volume=1;S.speak(u)},stop(){ok&&S.cancel()}}})();
 const volTxt=()=>'Grand chemin : '+(save.vol?'je conduis':'je regarde l\'animation');
 const vxTxt=()=>!VX.ok?'Voix : pas disponible ici':save.muet?'Voix à la radio : fermées':'Voix à la radio : ouvertes';
 /* Trois sortes de virées. Dans la vraie vie, des fois elles sont de la marde */
@@ -65,7 +65,10 @@ function gcFin(over){const a=gcA;if(!a)return;inp.gaz=0;if(over){P.gc=0;mode='fi
 $('fcon').onclick=()=>{if(!F||F.fin)return;F.fin=1;const{ld,apres}=F,k=W.ci;fondu(()=>{F=null;VX.stop();$('frad').textContent=$('fav').textContent='';grand(ld,apres,k)})};
 function vide(){const z=new T.Matrix4().makeScale(0,0,0);for(let i=0;i<LOGS;i++)trailer.inst.setMatrixAt(i,z);trailer.inst.instanceMatrix.needsUpdate=true;P.logs=0}
 /* L'animation : le camion suit le chemin, la caméra change de place */
-function film(k,ld,dur,apres){build(k);reset();if(!ld)vide();mode='film';$('menu').hidden=true;$('hud').hidden=true;$('film').hidden=false;$('ftit').textContent=ld?'Chargé, vers le moulin':'Vide, vers le bois';$('fpas').textContent=ld?'Passe au moulin':'Prends le volant';
+function film(k,ld,dur,apres){
+ // rare : dans l'animation, on tombe sur un truck en panne. Là tu prends le volant
+ if(window.PANNE&&PANNE.tombe()){grand(ld,apres,k);if(PANNE.auto())return}
+ build(k);reset();if(!ld)vide();mode='film';$('menu').hidden=true;$('hud').hidden=true;$('film').hidden=false;$('ftit').textContent=ld?'Chargé, vers le moulin':'Vide, vers le bois';$('fpas').textContent=ld?'Passe au moulin':'Prends le volant';
  const v=ld?15:17,e=W.ents.find(e=>e.kind==='truck'),s=W.moul?W.c.L+44-(dur-6)*v:clamp(e?e.s0-(v+14)*8:120,60,W.c.L-dur*v-60);if(W.moul&&e)e.s=s+(v+14)*6;F={s,v,t:0,ld,dur,apres,k:-1,dit:0};filmTick(0);size()}
 // [moment, qui, quoi] : 0 toi, 1 un camion, 2 le chargeur
 const L1=[[1,0,()=>`Vide au ${kmTxt(P.s)}, j'm'en va charger`],[4,2,()=>`10-4. Chus au bout du ${LIEUX[lieu()][1].split(',')[0].toLowerCase()}. À matin, c'est de l${/^[aeiouéè]/.test(PL.bois)?'\'':'e '}${PL.bois==='bouleau'||PL.bois==='sapin'||PL.bois==='tremble'||PL.bois==='pin gris'?PL.bois:PL.bois}`.replace('de le ','du ')],

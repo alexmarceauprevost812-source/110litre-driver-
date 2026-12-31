@@ -145,6 +145,30 @@ Pèse sur « Débarque » : serre tes roues, vérifie tes pneus (tu peux sauver 
 
 Quand un truck s'en vient, la jase à la radio arrête pis le jeu te le dit avec son kilomètre pis la loupe qui te reste. Dans la loupe, y te dit si ton derrière dépasse encore dans l'chemin pis de combien de pieds avancer, pour pas finir nez à nez.
 
+## Truck en panne dans le grand chemin
+
+C'est rare, au volant comme dans l'animation. Arrête, débarque faire le tour, pis dis au CB c'qu'y a de brisé. Après : baisse tes pattes, débranche l'air, tire ta pin, pinne son trailer juste pour le tasser su'l bord, dépinne-le, pis retourne chercher le tien. Ou ben attends la dépanneuse, ça prend quinze minutes.
+
+## Réparer dans l'bord du chemin
+
+L'alternateur : quand ta lumière de batterie allume, arrête-toi à bonne place : tasser la strap, 4 bolts, 2 fils. Le plus long, c'est sortir les outils. Le tuyau d'antigel : quand ça boucane blanc, c'est deux collets pis un tuyau à changer. Si t'attends trop, le moteur meurt.
+
+## Le chemin défonce
+
+À force de passer chargé, surtout quand y mouille, le bord droit défonce. Trop défoncé, tu verses : passe à côté, tranquillement, pis dis-le à la niveleuse au CB. Au prochain voyage, c'est réparé.
+
+## L'antenne du CB
+
+Des fois ton antenne tombe, des fois y a de l'eau dans l'contact, surtout quand y mouille. Tu pognes pus personne pis y t'entendent pas. Arrête à bonne place : sèche le contact, ou visse ton antenne de spare, ça prend deux minutes. T'en as une dans l'truck.
+
+## La sableuse
+
+L'hiver, appelle la sableuse au CB : a sable les côtes pis les détours. Les boutes drettes, a les laisse de même.
+
+## La chaleur
+
+La température est en haut de l'écran. À 22 °C pis plus, chargé, reste à 60, sinon tes pneus chauffent pis y pètent.
+
 ## Les trois chaînes
 
 Une fois chargé, tu passes une chaîne par arrime : en avant, dans l'milieu, en arrière. Pour chacune, sors le p'tit bras en bas de ton trailer, la chargeuse passe la chaîne par-dessus ton bois, pis barre ton tendeur en deux coups (bouton orange, ou Entrée). Si tu pars avant d'avoir fini, tu perds du bois pis t'as un avis ; plus y te manque de chaînes, plus t'en perds. Au moulin, ôte tes trois chaînes avant de te faire vider.

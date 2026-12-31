@@ -16,7 +16,7 @@ function dessine(){const t=W.c.snow?'222,228,234':W.c.wet?'112,92,72':'158,134,1
 function lance(k){if(!(la()||lave())||o)return;o={k,t:0,n:0,P};ouv=0;P.fait2=P.fait2||{};say({roues:'Tu prends ta clé à roues pis tu fais le tour',pneus:'Tu donnes un coup de pied dans chaque pneu',vitres:'Un coup d\'squeegee dans l\'pare-brise, pis les miroirs',lumieres:'Tu passes la guenille sur tes lumières'}[k],2.6)}
 function finit(){const k=o.k;o=null;fin=2.6;P.fait2[k]=1;if(k!=='pneus'||P.fait2.roues)P.net=(P.net||0)+1;
  if(k==='roues'){const n=P.roue<.2?0:1+(P.roue*7|0);P.roue=0;P.wob=0;save.roue=0;keep();say(n?`${n} nut${n>1?'s':''} de slaque, resserrée${n>1?'s':''}. T'es correct`:'Tes nuts ont pas bougé, tout est serré',3)}
- else if(k==='pneus'){if(P.fl&&!P.fl.vu)PNEU.regarde();else if(P.fl)say('T\'as encore ton flat. Lève l\'essieu avec ta chaîne quand t\'es attaché',3);else if(P.flS){P.flS=0;say('Y en avait un qui perdait de l\'air ! Tu l\'as soufflé, t\'as sauvé un flat',3.4)}else say('Tes pneus sont ben durs, pas de flat',2.6)}
+ else if(k==='pneus'){if(P.fl&&!P.fl.vu)PNEU.regarde();else if(P.fl)say('T\'as encore ton flat. Lève l\'essieu avec ta chaîne quand t\'es attaché',3);else if(P.flS){P.flS=0;say('Y en avait un qui perdait de l\'air ! Tu l\'as soufflé, t\'as sauvé un flat',3.4)}else say('Tes pneus sont ben durs, 120 livres à frette. Pas de flat',2.6)}
  else if(k==='lumieres'){save.salL=0;keep();say('Tes lumières éclairent comme du monde',2.6)}
  else{save.sale=0;keep();say('Tes vitres sont propres, tu vois clair',2.6)}}
 function tick(dt){if(P!==der){der=P;o=null;ouv=0;P&&(P.fait2={})}if(!P||!W)return;fin-=dt;

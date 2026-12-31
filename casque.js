@@ -23,9 +23,12 @@ const JAS=[
  [/(bye|bonne nuit|bonne route|a plus)/,['Bonne route mon chum','À prochaine, fais attention à toi']]];
 function repond(t,l){const n=window.RADIO?RADIO.numero(W.ents.find(e=>e.kind==='truck'&&!e.done)||{no:317}):317,o=P;setTimeout(()=>{if(P===o&&mode==='play')RADIO.dit(n,l)},1100+t.length*12)}
 /* Ce que t'as dit fait la même job que le bon bouton */
-function entend(t){t=(t||'').trim();if(!t||!P||mode!=='play')return'';const p=plat(t),fait=f=>{f();toi(t)};
+function entend(t){t=(t||'').trim();if(!t||!P||mode!=='play')return'';if(window.ANTENNE&&ANTENNE.mort()){toi(t);return'mort'}const p=plat(t),fait=f=>{f();toi(t)};
  if(P.clos&&!P.clos.k){fait(()=>CLOS.dis());return'clos'}
+ if(/(sable|glissant|glace vive)/.test(p)&&W.sab&&!W.sabP&&!P.sabD){fait(()=>CHEMIN.appelle());return'sable'}
+ if(/(defonce|niveleuse|reparer le chemin|magane)/.test(p)&&W.def&&W.def.length&&!P.defD){fait(()=>CHEMIN.dis());return'niveleuse'}
  if(/(bloque|dans l chemin|dans le chemin|tassez|attendez)/.test(p)&&window.ATTENTE&&ATTENTE.averti()){toi(t);return'bloque'}
+ if(P.pan&&P.pan.k===3){fait(()=>PANNE.infos());return'panne'}
  if(P.rd&&!P.rde){fait(()=>RECUL.appel());return'recul'}
  if(P.pris&&!P.pou&&!P.rde&&/(pouss|manqu|pris|pogne|charge|aide|viens|monte)/.test(p)){fait(()=>COTE.appel());return'pousse'}
  if(window.JASE&&JASE.entend(t))return'chargeur';

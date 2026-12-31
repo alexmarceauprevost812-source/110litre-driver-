@@ -10,6 +10,8 @@ A.add(new T.Mesh(bx0(),lam()));function bx0(){return merge([bx(2,.16,.16,'#2a282
 const C=new T.Group(),mg=new T.TorusGeometry(.06,.02,5,8),mm=ph({color:0xc3c7cc,shininess:120,specular:0xffffff});trailer.g.add(C);C.visible=false;
 for(const s of[-1,1])for(let k=0;k<9;k++){const q=new T.Mesh(mg,mm);q.scale.y=1.5;q.position.set(s*.62,.64+k*.088,Z-.12);q.rotation.y=k%2?PI/2:0;C.add(q)}
 const b=$('bpn'),n2=$('bpn2'),dit=(t,d=3)=>window.CAR?CAR.boss(t,d):say(t,d),cote=f=>f.sd<0?'à gauche':'à droite',ch=()=>P&&P.logs>LOGS*.2;
+/* 120 livres d'air à frette dans un pneu : quand ça pète, tout l'bois l'entend */
+const boum=()=>{snd.boum();shake=Math.max(shake,1.1);P.bump=1;for(let i=0;i<9;i++){const h=P.Ht,z=12.4,x=(P.fl?P.fl.sd:1)*1.3,n=boucane(P.x-Math.sin(h)*z+Math.cos(h)*x,P.y+.7,P.z+Math.cos(h)*z+Math.sin(h)*x,.5);if(n){n.no=1.5;n.m.material.color.set(W.c.snow?'#f0f4f8':W.A.road);n.v.set((Math.random()-.5)*7,1+Math.random()*2,(Math.random()-.5)*7)}}const o=P;setTimeout(()=>{if(P===o&&mode==='play')cb('Woh ! C\'tait-tu un pneu, ça ? J\'l\'ai entendu d\'icitte',0)},2300)};
 const hasard=(p)=>window.FLAT===0?false:Math.random()<p;
 function garde(){save.flat=P.fl?{n:P.fl.n,sd:P.fl.sd,c:P.fl.c,vu:P.fl.vu}:0;keep()}
 function creve(vu){P.fl={n:1,sd:Math.random()<.5?-1:1,c:0,vu,ch:0,pas:0};garde()}
@@ -36,9 +38,14 @@ function tick(dt){if(!P)return;pose();const f=P.fl,v=Math.abs(P.v),play=mode==='
  else if(play&&V===CAMION&&ch()&&!P.ch&&!P.over&&!P.clos&&!P.dc){
   if(P.flS&&!f&&P.s>P.flS&&P.s<W.c.L&&v>5){P.flS=0;creve(0);snd.thud(.5);P.bump=Math.max(P.bump,.2)}
   if(f&&!f.c&&v>1){if(!f.vu&&!f.cb&&(f.d=(f.d||0)+v*dt)>500){f.cb=1;f.vu=1;garde();cb('Heille, t\'as un flat en arrière sur ta trailer. Arrête pis chaîne ton essieu',0)}
-   if(f.n<2){f.ch+=v*dt/Math.max(700,W.c.L*.45);if(f.ch>.6&&!f.av){f.av=1;say('Le pneu d\'à côté chauffe, y porte toute la charge !',3)}if(f.ch>=1){f.n=2;garde();shake=Math.max(shake,.5);snd.thud(1);avis('','flat');say('BANG ! Un 2e flat sur le même essieu. Va-t\'en tranquillement',4.5)}}
+   if(f.n<2){f.ch+=v*dt/Math.max(700,W.c.L*.45);if(f.ch>.6&&!f.av){f.av=1;say('Le pneu d\'à côté chauffe, y porte toute la charge !',3)}if(f.ch>=1){f.n=2;garde();shake=Math.max(shake,.5);boum();avis('','flat');say('BOUM ! Un 2e flat sur le même essieu. Va-t\'en tranquillement',4.5)}}
    P.vib=Math.max(P.vib,Math.min(f.n>1?.6:.2,v/(f.n>1?9:40)))}
   if(f&&f.n>1&&v>6)P.v*=Math.exp(-dt*.05)}
+ // l'été, chargé, passé 60 : les pneus chauffent, pis y pètent
+ if(!o&&play&&V===CAMION&&ch()&&!P.over){const x=(v*3.6-61)/20;P.pnC=clamp((P.pnC||0)+dt*(W.temp>=22&&x>0?x*.05*(1+(W.temp-25)*.06):-.014+.02*Math.min(0,x)),0,1);
+  if(P.pnC>.02&&!P.pnA&&msgT<=0){P.pnA=1;say(`Y fait ${W.temp} dehors. Chargé, reste à 60, sinon tes pneus vont chauffer`,3.4)}
+  if(P.pnC>.6&&!P.pnB){P.pnB=1;say('Ça sent l\'caoutchouc ! Ralentis en bas de 60, tes pneus vont péter',3.4)}else if(P.pnC<.3)P.pnB=0;
+  if(P.pnC>=1){P.pnC=.35;P.pnB=0;shake=Math.max(shake,.5);boum();if(P.fl){P.fl.n=2;P.fl.vu=1;P.fl.c=0;garde()}else creve(1);avis('','flat');say(P.fl.n>1?'BOUM ! Un 2e pneu de pété. T\'allais trop vite pour la chaleur':'BOUM ! 120 livres d\'air qui pètent, y a trop chauffé. Arrête, lève l\'essieu avec ta chaîne',4.5)}}
  let t='',u='';if(o&&play&&v<.3){t=o.k<4?TOURP[o.k]:o.k===4?(P.fl?'Va au garage, change-le':'Remonte dans ton truck'):o.k===6?'Remonte dans ton truck':'';if(o.k<=4&&(o.k<4||P.fl))u=P.fl&&P.fl.vu?'Remonte avec ton flat':'Pas le temps, pars'}
  else if(!o&&peut())t=P.fl.pas?'Lève l\'essieu un peu':'Passe ta chaîne sur l\'essieu';
  if(b.hidden!==!t)b.hidden=!t;if(t&&b.textContent!==t)b.textContent=t;if(n2.hidden!==!u)n2.hidden=!u;if(u&&n2.textContent!==u)n2.textContent=u}
