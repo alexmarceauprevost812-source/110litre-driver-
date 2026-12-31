@@ -2,6 +2,20 @@
 
 Jeu de camion de bois en 3D, en québécois. 110 000 livres de bois, un vrai bras de vitesse, des côtes, de la bouette pis de la neige.
 
+![Un camion chargé passe entre les roules de bois, dans la grande coupe](images/grande-coupe.jpg)
+
+## Des images du jeu
+
+| | |
+|---|---|
+| ![Dans la cabine, les roules de bois su'l bord](images/cabine.jpg)<br>Dans la cabine, les roules de bois su'l bord | ![La chargeuse met la première arrime en avant](images/chargement.jpg)<br>La chargeuse met la première arrime en avant |
+| ![La grosse montagne, en 3 avec les 6 têtes de Jacob](images/montagne.jpg)<br>La grosse montagne, en 3 avec les 6 têtes de Jacob | ![Trop à pic : le loader te pousse jusqu'en haut](images/cote-a-loader.jpg)<br>Trop à pic : le loader te pousse jusqu'en haut |
+| ![Le bûcher d'hiver, à -18](images/hiver.jpg)<br>Le bûcher d'hiver, à -18 | ![Rendu au moulin, la balance en avant](images/moulin.jpg)<br>Rendu au moulin, la balance en avant |
+
+Au garage, le calendrier suit les vraies saisons :
+
+![Le calendrier du garage, en septembre](images/calendrier.jpg)
+
 ## Installer sur ton ordinateur
 
 **Windows 11 :** ouvre PowerShell, colle ça, pis fais Entrée :
