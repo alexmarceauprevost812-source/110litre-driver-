@@ -341,3 +341,9 @@ Une seule largeur, des côtes à 13 %, des camions qui s'en viennent. Écoute le
 
 ## Partir en back dans une côte glacée
 Chargé, la côte est à glace vive pis t'arrêtes dedans : même les brakes au fond, le truck part à reculons, pis vite. Lâche le frein, garde-lé drette dans tes miroirs, y r'pogne en bas ou su'l sable. L'essieu levé ou une côte sablée, ça aide.
+
+## Le temps d'la chasse
+- L'automne, du 15 septembre à la fin octobre en carrière, ou su'l chemin **Le temps d'la chasse** en mode libre : des pickups de chasseurs dans les détours. La plupart ont pas d'CB pis sont pas su'a carte. Garde ta droite, ça passe à quelques pieds.
+- Y en a qui roulent le nez dans l'bois, y en a d'arrêtés su'l bord. Klaxonne.
+- **Y prend l'bois** : des fois le pickup se tire dans l'bois pour pas te frapper. Arrête en avant de lui, sors ta p'tite chaîne, attache-la après l'trailer pis tire ben doucement. Trop vite, la chaîne casse.
+- **Le pickup est fini** : des fois y évite l'face à face, mais y fesse un arbre ou une roche. Tout l'monde est correct, la towing vient chercher le reste.

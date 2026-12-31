@@ -18,13 +18,14 @@ const JASE=[
  [[0,'Vendredi midi, chus à maison'],[1,'Pas avant d\'avoir graissé ton truck']],
  [[0,'La niveleuse a-tu passé ?'],[1,'Ça paraît. Dis-y merci si tu la rencontres']],
  [[0,'Ton block tourne-tu encore ?'],[1,'Y tourne, touche du bois'],[0,'T\'en as plein ton trailer !']]];
-const SAISON=[[c=>c.nuit,[[0,'Vois-tu quelque chose, toi ?'],[1,'Avec mes lumières neuves, j\'vois jusqu\'au moulin']]],[c=>c.nuit,[[0,'Garde les yeux ouverts, les orignaux sortent la nuit'],[1,'10-4, j\'ouvre l\'œil']]],[c=>c.snow,[[0,'C\'est glissant icitte'],[1,'Vas-y mollo sur le volant, pis garde ton Jacob bas']]],[c=>c.wet,[[0,'C\'est rendu de la soupe, ce chemin-là'],[1,'Garde ton Jacob, ton devant va moins flotter']]]];
+const SAISON=[[c=>c.chas,[[0,'As-tu vu l\'orignal, toi ?'],[1,'Rien que des pickups. Y en a un dans chaque détour']]],[c=>c.chas,[[0,'Les chasseurs ont encore pas d\'CB'],[1,'Ouais, faut klaxonner dans les détours']]],[c=>c.chas,[[0,'J\'en ai rencontré un nez à nez à matin'],[1,'T\'as-tu eu d\'la place ?'],[0,'Une chance qu\'y avait du lousse de côté']]],[c=>c.nuit,[[0,'Vois-tu quelque chose, toi ?'],[1,'Avec mes lumières neuves, j\'vois jusqu\'au moulin']]],[c=>c.nuit,[[0,'Garde les yeux ouverts, les orignaux sortent la nuit'],[1,'10-4, j\'ouvre l\'œil']]],[c=>c.snow,[[0,'C\'est glissant icitte'],[1,'Vas-y mollo sur le volant, pis garde ton Jacob bas']]],[c=>c.wet,[[0,'C\'est rendu de la soupe, ce chemin-là'],[1,'Garde ton Jacob, ton devant va moins flotter']]]];
 /* Le vrai chemin en avant */
 function vrai(){const c=W.c,l=[],s0=P.s+140,pr=P.s+900,num=pige(NOS);
  const p=W.ponts.find(([a])=>a>s0&&a<pr);if(p)l.push(['pont'+(p[0]|0),`Le pont est au ${kmTxt(p[0])}. 30, pis tes béquilles à terre`]);
  if(c.snow){const g=(W.mud||[]).find(([a])=>a>s0&&a<pr);if(g)l.push(['glace'+(g[0]|0),`Fais attention, y a de la glace au ${kmTxt(g[0])}`])}
  const h=W.holes.filter(h=>h.s>s0&&h.s<pr&&h.m.visible);if(h.length>1)l.push(['trou'+(h[0].s|0),`Y a des trous au ${kmTxt(h[0].s)}, ralentis un peu`]);
  const so=camions().find(e=>e.sourd&&!e.face&&!e.vu&&e.s>P.s+260);if(so&&c.car)l.push(['sourd'+numero(so),`Y en a un qui répond pas. J'l'ai vu au ${kmTxt(so.s)}, prends pas de chance`]);
+ const ch=W.ents.find(e=>e.kind==='chas'&&!e.done&&!e.on&&e.s>s0+120&&e.s<pr);if(ch)l.push(['chas'+(ch.s|0),`Pickup de chasseurs au ${kmTxt(ch.s)}, y a pas d'CB. Tasse-toi`]);
  const o=(W.insp||[]).find(o=>!o.fait&&o.s>s0&&o.s<pr);if(o)l.push(['insp'+(o.s|0),`Oublie pas de resserrer tes roues au ${kmTxt(o.s)}`]);
  return l.filter(x=>!P.jd.includes(x[0]))}
 /* On te parle : deux réponses au choix. ok : ce qui arrive après */
