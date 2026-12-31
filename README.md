@@ -16,7 +16,7 @@ irm https://raw.githubusercontent.com/alexmarceauprevost812-source/110litre-driv
 curl -fsSL https://raw.githubusercontent.com/alexmarceauprevost812-source/110litre-driver-/main/installer.sh | bash
 ```
 
-Un raccourci « Voyage de bois » apparaît sur ton bureau. Une fois installé, le jeu part même sans Internet. Pour le mettre à jour, colle la même commande encore. Pour l'enlever, efface le raccourci pis le dossier `%LOCALAPPDATA%\VoyageDeBois` (Windows) ou `~/.local/share/voyage-de-bois` (Linux).
+Un raccourci « Voyage de bois » apparaît sur ton bureau. Une fois installé, le jeu part même sans Internet. Pour le mettre à jour, double-clique sur « Mettre a jour Voyage de bois », ou colle la même commande encore. Pour l'enlever, efface le raccourci pis le dossier `%LOCALAPPDATA%\VoyageDeBois` (Windows) ou `~/.local/share/voyage-de-bois` (Linux).
 
 ## Jouer
 

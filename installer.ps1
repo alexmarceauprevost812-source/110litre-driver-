@@ -47,6 +47,17 @@
       $lnk.Description = 'Voyage de bois'
       $lnk.Save()
     }
+    # Deuxieme raccourci : un double-clic pour ramasser les mises a jour.
+    $bureau = [Environment]::GetFolderPath('Desktop')
+    if ($bureau) {
+      $maj = $shell.CreateShortcut((Join-Path $bureau 'Mettre a jour Voyage de bois.lnk'))
+      $maj.TargetPath = 'powershell.exe'
+      $maj.Arguments = '-NoProfile -Command "irm https://raw.githubusercontent.com/alexmarceauprevost812-source/110litre-driver-/main/installer.ps1 | iex; Start-Sleep 4"'
+      $maj.WorkingDirectory = $dir
+      $maj.IconLocation = (Join-Path $dir 'icone.ico') + ',0'
+      $maj.Description = 'Mettre a jour Voyage de bois'
+      $maj.Save()
+    }
     Write-Host "C'est fait ! Clique sur Voyage de bois, sur ton bureau. Bonne route !" -ForegroundColor Green
   } catch {
     Write-Host ("Ca a pas marche : " + $_.Exception.Message) -ForegroundColor Red

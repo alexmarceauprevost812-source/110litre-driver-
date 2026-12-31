@@ -27,6 +27,10 @@ J
     printf '[Desktop Entry]\nType=Application\nName=Voyage de bois\nComment=Jeu de camion de bois\nExec="%s"\nIcon=%s\nTerminal=false\nCategories=Game;Simulation;\n' "$dir/jouer.sh" "$dir/icone.png" > "$f"
     chmod +x "$f"
   done
+  f="$bureau/voyage-de-bois-maj.desktop"
+  printf '[Desktop Entry]\nType=Application\nName=Mettre à jour Voyage de bois\nExec=bash "%s"\nIcon=%s\nTerminal=true\nCategories=Game;\n' "$dir/maj.sh" "$dir/icone.png" > "$f"; chmod +x "$f"
+  printf '#!/usr/bin/env bash\ncurl -fsSL https://raw.githubusercontent.com/alexmarceauprevost812-source/110litre-driver-/main/installer.sh | bash\nsleep 4\n' > "$dir/maj.sh"
+  command -v gio >/dev/null && gio set "$f" metadata::trusted true 2>/dev/null || true
   command -v gio >/dev/null && gio set "$bureau/voyage-de-bois.desktop" metadata::trusted true 2>/dev/null || true
   echo "C'est fait ! Voyage de bois est sur ton bureau. Bonne route !"
 }
